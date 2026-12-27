@@ -163,4 +163,39 @@ function checkQuiz(btn,c,a){ if(c===a){btn.classList.add('correct'); sfxCorrect(
 function renderCountGame(){ const n=Math.floor(Math.random()*9)+1,em=['🍎','⭐','🎈','🐥','🍓'][Math.floor(Math.random()*5)],opts=[n]; while(opts.length<4){const r=Math.floor(Math.random()*10)+1; if(!opts.includes(r))opts.push(r);} opts.sort(()=>Math.random()-0.5); document.getElementById('gameContainer').innerHTML=`<div class="learn-card"><h3>How many?</h3><div style="font-size:44px;margin:14px 0;">${em.repeat(n)}</div><div class="quiz-options">${opts.map(o=>`<button class="opt-btn" onclick="checkQuiz(this,'${o}','${n}')">${o}</button>`).join('')}</div></div>`; }
 let mF=null,mL=false,mM=0;
 function renderMemory(){ const d=['🦁','🍎','🚗','⭐','🎈','🐶']; const deck=[...d,...d].sort(()=>Math.random()-0.5); mF=null; mL=false; mM=0; document.getElementById('gameContainer').innerHTML=`<div class="learn-card"><h3>Find Pairs! 🃏</h3><div class="mem-grid">${deck.map(ic=>`<div class="mem-card" data-ic="${ic}" onclick="flipMem(this)">?</div>`).join('')}</div></div>`; }
-function flipMem(el){ if(mL||el.classList.contains('open')||el.classList.contains('matched'))return; sfxClick(); el.classList.add('open'); el.textContent=el.dataset.ic; if(!mF){mF=el;return;} if(mF.dataset.ic===el.dataset.ic){sfxCorrect(); mF.classList.add('matched'); el.classList.add('matched'); mF=null; mM+=2; if(mM===12){addReward(3,30); toast('You Won! +3 ⭐'); setTimeout(renderMemory,1200);}} else {mL=true; setTimeout(()=>{mF.classList.remove('open');mF.textContent='?';el.classList.remove('open');el.textContent='?';mF=null;mL=false;},650)
+function flipMem(el){
+  if(ml || el.classList.contains('open') || el.classList.contains('matched')) return;
+  sfxClick();
+  el.classList.add('open');
+  el.textContent = el.dataset.v;
+  if(!mf){
+    mf = el;
+  } else {
+    ml = true;
+    if(mf.dataset.v === el.dataset.v){
+      sfxCorrect();
+      mf.classList.add('matched');
+      el.classList.add('matched');
+      m++;
+      mf = null;
+      ml = false;
+      if(m === 8){
+        addReward(3, 30);
+        toast('All Matched! 🎉');
+      }
+    } else {
+      sfxWrong();
+      setTimeout(() => {
+        mf.classList.remove('open');
+        el.classList.remove('open');
+        mf.textContent = '❓';
+        el.textContent = '❓';
+        mf = null;
+        ml = false;
+      }, 600);
+    }
+  }
+}
+</script>
+</body>
+</html>
