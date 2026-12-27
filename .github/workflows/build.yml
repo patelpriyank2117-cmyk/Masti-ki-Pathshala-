@@ -21,15 +21,43 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
-      - name: Setup Capacitor Project
+      - name: Setup Capacitor & AdMob
         run: |
           mkdir -p www
           cp index.html www/
           npm init -y
-          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npm install @capacitor/core @capacitor/cli @capacitor/android @capacitor-community/admob
           npx cap init "Masti Pathshala" "com.mastipathshala.game" --web-dir www
           npx cap add android
           npx cap sync android
+
+      - name: Inject AdMob App ID into AndroidManifest.xml
+        run: |
+          sed -i 's|</application>|    <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-6015581606899806~7280972912"/>\n    </application>|g' android/app/src/main/AndroidManifest.xml
+
+      - name: Inject AdMob Banner Script into index.html
+        run: |
+          cat << 'EOF' >> www/index.html
+          <script>
+            document.addEventListener('DOMContentLoaded', async function() {
+              try {
+                if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AdMob) {
+                  const { AdMob, BannerAdSize, BannerAdPosition } = window.Capacitor.Plugins.AdMob;
+                  await AdMob.initialize({ requestTrackingAuthorization: false });
+                  await AdMob.showBanner({
+                    adId: 'ca-app-pub-6015581606899806/4080094500',
+                    adSize: BannerAdSize.ADAPTIVE_BANNER,
+                    position: BannerAdPosition.BOTTOM_CENTER,
+                    margin: 0
+                  });
+                }
+              } catch (e) {
+                console.log('AdMob init error:', e);
+              }
+            });
+          </script>
+          EOF
+          npx cap copy android
 
       - name: Build Debug APK
         run: |
