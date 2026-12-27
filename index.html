@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="theme-color" content="#FF6B6B" />
+<title>Masti Pathshala 2.0</title>
+<style>
+  :root {
+    --bg: #FFF9E6; --card: #FFFFFF; --primary: #FF6B6B; --secondary: #4ECDC4;
+    --accent: #FFD93D; --text: #2D3436; --shadow: 0 8px 0 rgba(0,0,0,0.12);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+  body { margin: 0; font-family: 'Segoe UI', system-ui, sans-serif; background: linear-gradient(180deg, #A8EDEA 0%, #FED6E3 100%); min-height: 100vh; color: var(--text); overflow-x: hidden; }
+  #splash { position: fixed; inset: 0; z-index: 999; background: linear-gradient(135deg, #FF6B6B, #FFD93D, #4ECDC4); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px; color: #fff; }
+  .splash-logo { font-size: 92px; animation: bounce 1.2s infinite; }
+  .splash-title { font-size: 32px; font-weight: 900; margin: 10px 0; }
+  @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-18px); } }
+  header { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.92); padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 4px 14px rgba(0,0,0,0.08); }
+  .stat-pill { background: #FFF3CD; border: 2px solid #FFD93D; border-radius: 999px; padding: 5px 12px; font-weight: 800; font-size: 14px; }
+  .icon-btn { border: none; background: #F1F5F9; width: 42px; height: 42px; border-radius: 14px; font-size: 20px; display: grid; place-items: center; cursor: pointer; }
+  .screen { display: none; padding: 14px; max-width: 520px; margin: 0 auto; padding-bottom: 90px; }
+  .screen.active { display: block; }
+  .banner { background: linear-gradient(135deg, #667EEA, #764BA2); color: #fff; border-radius: 22px; padding: 16px; margin-bottom: 14px; box-shadow: var(--shadow); display: flex; align-items: center; justify-content: space-between; }
+  .btn-3d { border: none; border-radius: 18px; padding: 14px 18px; font-size: 16px; font-weight: 800; color: #fff; cursor: pointer; box-shadow: 0 6px 0 rgba(0,0,0,0.18); }
+  .mode-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .mode-card { background: var(--card); border-radius: 22px; padding: 14px 10px; text-align: center; cursor: pointer; box-shadow: var(--shadow); }
+  .mode-icon { font-size: 42px; display: block; margin-bottom: 6px; }
+  .mode-title { font-size: 14px; font-weight: 800; }
+  .learn-card { background: #fff; border-radius: 28px; padding: 24px 16px; text-align: center; box-shadow: 0 12px 0 rgba(0,0,0,0.1); margin: 10px 0 16px; }
+  .big-symbol { font-size: 92px; font-weight: 900; }
+  .big-emoji { font-size: 86px; margin: 6px 0; }
+  .item-label { font-size: 26px; font-weight: 900; color: var(--primary); margin: 6px 0; }
+  .nav-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .num-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .num-btn { background: #fff; border: 2px solid #4ECDC4; border-radius: 14px; padding: 12px 0; font-size: 18px; font-weight: 900; cursor: pointer; }
+  .quiz-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 14px; }
+  .opt-btn { background: #fff; border: 3px solid #E2E8F0; border-radius: 20px; padding: 18px 10px; font-size: 24px; font-weight: 900; cursor: pointer; }
+  .opt-btn.correct { background: #D1FAE5; border-color: #10B981; }
+  .opt-btn.wrong { background: #FEE2E2; border-color: #EF4444; }
+  .mem-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 12px; }
+  .mem-card { aspect-ratio: 1/1; background: #FF6B6B; border-radius: 16px; display: grid; place-items: center; font-size: 32px; color: #fff; cursor: pointer; }
+  .mem-card.open, .mem-card.matched { background: #fff; color: #2D3436; border: 3px solid #4ECDC4; }
+  nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 100; background: #fff; display: flex; justify-content: space-around; padding: 8px 6px 12px; box-shadow: 0 -4px 16px rgba(0,0,0,0.08); }
+  .nav-item { border: none; background: none; display: flex; flex-direction: column; align-items: center; font-size: 11px; font-weight: 800; color: #636E72; cursor: pointer; }
+  .nav-item span { font-size: 22px; }
+  .nav-item.active { color: var(--primary); }
+  #toast { position: fixed; top: 70px; left: 50%; transform: translateX(-50%); background: #2D3436; color: #fff; padding: 10px 18px; border-radius: 999px; font-weight: 800; font-size: 14px; display: none; z-index: 500; }
+  .lang-pills { display: flex; gap: 8px; margin-bottom: 12px; }
+  .lang-pill { flex: 1; padding: 10px; border-radius: 14px; border: 2px solid #CBD5E1; background: #fff; font-weight: 800; cursor: pointer; }
+  .lang-pill.active { background: #FFD93D; border-color: #F59E0B; }
+</style>
+</head>
+<body>
+<div id="splash">
+  <div class="splash-logo">🎓🦁</div>
+  <div class="splash-title">MASTI PATHSHALA 2.0</div>
+  <p>Play • Learn • Grow • Offline</p>
+  <button class="btn-3d" style="background:#00BB7E; font-size:20px; padding:16px 34px;" onclick="startApp()">▶️ START PLAYING</button>
+</div>
+<div id="toast"></div>
+<header>
+  <div style="display:flex; align-items:center; gap:8px;">
+    <button class="icon-btn" id="backBtn" onclick="goHome()" style="display:none;">⬅️</button>
+    <div style="font-weight:900; font-size:17px; color:var(--primary);">Masti Pathshala</div>
+  </div>
+  <div style="display:flex; align-items:center; gap:8px;">
+    <div class="stat-pill">⭐ <span id="starCount">0</span></div>
+    <button class="icon-btn" id="muteBtn" onclick="toggleMute()">🔊</button>
+  </div>
+</header>
+<div id="screen-home" class="screen active">
+  <div class="banner">
+    <div><h2 id="greeting">Hello Champion! 👋</h2><p id="dailyText">Tap to claim today's reward!</p></div>
+    <button class="btn-3d" style="background:#FFD93D; color:#2D3436; padding:10px 14px;" onclick="claimDaily()">🎁</button>
+  </div>
+  <div class="lang-pills">
+    <button class="lang-pill active" id="lang-en" onclick="setLang('en')">English</button>
+    <button class="lang-pill" id="lang-hi" onclick="setLang('hi')">हिन्दी</button>
+    <button class="lang-pill" id="lang-gu" onclick="setLang('gu')">ગુજરાતી</button>
+  </div>
+  <div class="mode-grid" id="modeGrid"></div>
+</div>
+<div id="screen-learn" class="screen"><div id="learnContainer"></div></div>
+<div id="screen-game" class="screen"><div id="gameContainer"></div></div>
+<div id="screen-rewards" class="screen">
+  <div class="banner" style="background:linear-gradient(135deg,#F59E0B,#EF4444);">
+    <div><h2>🏆 My Rewards</h2><p>Keep learning to unlock trophies!</p></div><div style="font-size:40px;">🎖️</div>
+  </div>
+  <div class="mode-grid" id="badgeGrid"></div>
+</div>
+<div id="screen-progress" class="screen">
+  <div class="learn-card">
+    <div style="font-size:48px;">📊</div><h2>Your Progress</h2>
+    <p><strong>Total Stars:</strong> <span id="progStars">0</span></p>
+    <p><strong>Total Points:</strong> <span id="progPoints">0</span></p>
+    <p><strong>Quizzes Won:</strong> <span id="progQuizzes">0</span></p>
+    <p><strong>Daily Streak:</strong> <span id="progStreak">0</span> days 🔥</p>
+  </div>
+</div>
+<div id="screen-settings" class="screen">
+  <div class="learn-card" style="text-align:left;">
+    <h2>⚙️ Settings & Parent Zone</h2>
+    <p><strong>Background Music:</strong> <button class="btn-3d" style="background:#4ECDC4; padding:8px 14px; font-size:14px;" onclick="toggleMute()" id="setMuteBtn">ON</button></p>
+    <p><strong>Voice Volume:</strong><br/><input type="range" min="0" max="1" step="0.1" value="1" onchange="setVolume(this.value)" style="width:100%;" /></p>
+    <hr/>
+    <p style="font-size:14px; color:#636E72;">• Offline-friendly • No login • No personal data collected • Progress saved on device.</p>
+    <button class="btn-3d" style="background:#EF4444; width:100%;" onclick="resetProgress()">🗑️ Reset All Progress</button>
+  </div>
+</div>
+<nav>
+  <button class="nav-item active" onclick="showTab('home', this)"><span>🏠</span>Home</button>
+  <button class="nav-item" onclick="showTab('rewards', this)"><span>🏆</span>Rewards</button>
+  <button class="nav-item" onclick="showTab('progress', this)"><span>📊</span>Progress</button>
+  <button class="nav-item" onclick="showTab('settings', this)"><span>⚙️</span>Parents</button>
+</nav>
+<script>
+const DATA = {
+  gu: [{s:'ક',e:'🪷',n:'કમળ (Kamal)'},{s:'ખ',e:'🐇',n:'ખટારો / સસલું'},{s:'ગ',e:'🐄',n:'ગાય (Gaay)'},{s:'ઘ',e:'🏠',n:'ઘર (Ghar)'},{s:'ચ',e:'🐦',n:'ચકલી (Chakli)'},{s:'છ',e:'☂️',n:'છત્રી (Chhatri)'},{s:'જ',e:'🚢',n:'જહાજ (Jahaaj)'},{s:'ટ',e:'🍅',n:'ટમેટું (Tametu)'},{s:'ડ',e:'🥁',n:'ડમરું (Damru)'},{s:'ત',e:'⭐',n:'તારો (Taaro)'},{s:'ન',e:'🚰',n:'નળ (Nal)'},{s:'પ',e:'🪁',n:'પતંગ (Patang)'},{s:'ફ',e:'🍎',n:'ફળ (Phal)'},{s:'બ',e:'🐐',n:'બકરી (Bakri)'},{s:'મ',e:'🐟',n:'માછલી (Machhli)'},{s:'હ',e:'🐘',n:'હાથી (Hathi)'}],
+  en: [{s:'A',e:'🍎',n:'Apple'},{s:'B',e:'⚽',n:'Ball'},{s:'C',e:'🐱',n:'Cat'},{s:'D',e:'🐶',n:'Dog'},{s:'E',e:'🐘',n:'Elephant'},{s:'F',e:'🐟',n:'Fish'},{s:'G',e:'🍇',n:'Grapes'},{s:'H',e:'🏠',n:'House'},{s:'I',e:'🍦',n:'Ice Cream'},{s:'K',e:'🪁',n:'Kite'},{s:'L',e:'🦁',n:'Lion'},{s:'M',e:'🥭',n:'Mango'},{s:'O',e:'🍊',n:'Orange'},{s:'P',e:'🦜',n:'Parrot'},{s:'S',e:'☀️',n:'Sun'},{s:'T',e:'🐯',n:'Tiger'},{s:'U',e:'☂️',n:'Umbrella'},{s:'Z',e:'🦓',n:'Zebra'}],
+  hi: [{s:'अ',e:'🍎',n:'अनार (Anaar)'},{s:'आ',e:'🥭',n:'आम (Aam)'},{s:'क',e:'🕊️',n:'कबूतर (Kabootar)'},{s:'ख',e:'🐇',n:'खरगोश (Khargosh)'},{s:'ग',e:'🏺',n:'गमला (Gamla)'},{s:'घ',e:'🏠',n:'घर (Ghar)'},{s:'छ',e:'☂️',n:'छतरी (Chhatri)'},{s:'ज',e:'🚢',n:'जहाज (Jahaz)'},{s:'ट',e:'🍅',n:'टमाटर (Tamatar)'},{s:'त',e:'🍉',n:'तरबूज (Tarbooj)'},{s:'प',e:'🪁',n:'पतंग (Patang)'},{s:'म',e:'🐟',n:'मछली (Machhli)'},{s:'ह',e:'🐘',n:'हाथी (Haathi)'}],
+  colors: [{s:'Red',e:'🔴',n:'Red / लाल / લાલ',c:'#EF4444'},{s:'Blue',e:'🔵',n:'Blue / नीला / વાદળી',c:'#3B82F6'},{s:'Green',e:'🟢',n:'Green / हरा / લીલો',c:'#10B981'},{s:'Yellow',e:'🟡',n:'Yellow / पीला / પીળો',c:'#FACC15'},{s:'Orange',e:'🟠',n:'Orange / नारंगी / નારંગી',c:'#F97316'},{s:'Purple',e:'🟣',n:'Purple / बैंगनी / જાંબલી',c:'#9333EA'}],
+  shapes: [{s:'Circle',e:'⭕',n:'Circle / गोला / વર્તુળ'},{s:'Square',e:'⬛',n:'Square / वर्ग / ચોરસ'},{s:'Triangle',e:'🔺',n:'Triangle / त्रिभुज / ત્રિકોણ'},{s:'Star',e:'⭐',n:'Star / तारा / તારો'},{s:'Heart',e:'❤️',n:'Heart / दिल / હૃદય'},{s:'Diamond',e:'🔷',n:'Diamond / हीरा / હીરો'}],
+  animals: [{s:'Lion',e:'🦁',n:'Lion',sound:'Roar!'},{s:'Cow',e:'🐄',n:'Cow',sound:'Moo!'},{s:'Dog',e:'🐶',n:'Dog',sound:'Woof woof!'},{s:'Cat',e:'🐱',n:'Cat',sound:'Meow!'},{s:'Elephant',e:'🐘',n:'Elephant',sound:'Trumpet!'},{s:'Duck',e:'🦆',n:'Duck',sound:'Quack quack!'}],
+  fruits: [{s:'Apple',e:'🍎',n:'Apple / सेब / સફરજન'},{s:'Mango',e:'🥭',n:'Mango / आम / કેરી'},{s:'Banana',e:'🍌',n:'Banana / केला / કેળું'},{s:'Grapes',e:'🍇',n:'Grapes / अंगूर / દ્રાક્ષ'},{s:'Carrot',e:'🥕',n:'Carrot / गाजर / ગાજર'},{s:'Tomato',e:'🍅',n:'Tomato / टमाटर / ટમેટું'}]
+};
+const MODES = [
+  {id:'gu',icon:'અ',title:'Gujarati ABC',bg:'#FFE5EC',act:'learn'},{id:'en',icon:'🔤',title:'English ABC',bg:'#E0F2FE',act:'learn'},
+  {id:'hi',icon:'अ',title:'Hindi Varnamala',bg:'#FEF3C7',act:'learn'},{id:'nums',icon:'💯',title:'Numbers 1-100',bg:'#DCFCE7',act:'nums'},
+  {id:'colors',icon:'🎨',title:'Colors',bg:'#FCE7F3',act:'learn'},{id:'shapes',icon:'🔺',title:'Shapes',bg:'#EDE9FE',act:'learn'},
+  {id:'animals',icon:'🦁',title:'Animals & Sounds',bg:'#FFEDD5',act:'learn'},{id:'fruits',icon:'🍎',title:'Fruits & Veg',bg:'#ECFCCB',act:'learn'},
+  {id:'match',icon:'🧩',title:'Matching Game',bg:'#CFFAFE',act:'match'},{id:'memory',icon:'🃏',title:'Memory Cards',bg:'#FAE8FF',act:'memory'},
+  {id:'pic',icon:'🖼️',title:'Picture Quiz',bg:'#FFE4E6',act:'quiz'},{id:'quiz',icon:'❓',title:'Fun Quiz',bg:'#FEF9C3',act:'quiz'},
+  {id:'count',icon:'🔢',title:'Counting Game',bg:'#DBEAFE',act:'count'},{id:'mini',icon:'🎮',title:'Star Catcher',bg:'#D1FAE5',act:'mini'}
+];
+let state = JSON.parse(localStorage.getItem('mp2_state')) || {stars:0,points:0,quizzes:0,streak:0,lastDaily:'',lang:'en',muted:false,vol:1};
+let curMode='en', curIndex=0, audioCtx;
+function saveState(){ localStorage.setItem('mp2_state',JSON.stringify(state)); ['starCount','progStars'].forEach(id=>document.getElementById(id).textContent=state.stars); document.getElementById('progPoints').textContent=state.points; document.getElementById('progQuizzes').textContent=state.quizzes; document.getElementById('progStreak').textContent=state.streak; }
+function initAudio(){ if(!audioCtx) audioCtx=new(window.AudioContext||window.webkitAudioContext)(); }
+function playTone(f,d=0.12,t='sine'){ if(state.muted)return; initAudio(); const o=audioCtx.createOscillator(),g=audioCtx.createGain(); o.type=t; o.frequency.value=f; g.gain.value=0.12*state.vol; o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime+d); }
+function sfxClick(){playTone(520,0.08,'triangle');}
+function sfxCorrect(){playTone(660,0.12); setTimeout(()=>playTone(880,0.18),110);}
+function sfxWrong(){playTone(200,0.22,'sawtooth');}
+function speak(text,l){ if(state.muted||!('speechSynthesis'in window))return; window.speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(text); u.lang=l||(state.lang==='gu'?'gu-IN':state.lang==='hi'?'hi-IN':'en-IN'); u.volume=state.vol; u.rate=0.88; window.speechSynthesis.speak(u); }
+function startApp(){ sfxClick(); document.getElementById('splash').style.display='none'; document.getElementById('modeGrid').innerHTML=MODES.map(m=>`<div class="mode-card" style="background:${m.bg}" onclick="openMode('${m.id}','${m.act}')"><span class="mode-icon">${m.icon}</span><div class="mode-title">${m.title}</div></div>`).join(''); saveState(); }
+function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.style.display='block'; setTimeout(()=>t.style.display='none',1800); }
+function setLang(l){ state.lang=l; sfxClick(); saveState(); ['en','hi','gu'].forEach(x=>document.getElementById('lang-'+x).classList.toggle('active',x===l)); }
+function toggleMute(){ state.muted=!state.muted; document.getElementById('muteBtn').textContent=state.muted?'🔇':'🔊'; document.getElementById('setMuteBtn').textContent=state.muted?'OFF':'ON'; saveState(); }
+function setVolume(v){ state.vol=parseFloat(v); saveState(); }
+function claimDaily(){ const today=new Date().toDateString(); if(state.lastDaily===today){toast('Already claimed today! 🌟');return;} state.lastDaily=today; state.stars+=5; state.points+=50; state.streak+=1; sfxCorrect(); saveState(); toast('Daily Reward: +5 Stars! 🎁'); }
+function resetProgress(){ if(confirm('Reset all progress?')){localStorage.removeItem('mp2_state'); location.reload();} }
+function showTab(tab,btn){ sfxClick(); document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active')); document.getElementById('screen-'+tab).classList.add('active'); document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active')); if(btn)btn.classList.add('active'); document.getElementById('backBtn').style.display=(tab==='home')?'none':'grid'; if(tab==='rewards')renderBadges(); }
+function goHome(){ showTab('home',document.querySelectorAll('.nav-item')[0]); }
+function openMode(id,act){ sfxClick(); curMode=id; curIndex=0; document.getElementById('backBtn').style.display='grid'; document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active')); if(act==='learn'||act==='nums'){ document.getElementById('screen-learn').classList.add('active'); act==='nums'?renderNumbers():renderLearn(); } else { document.getElementById('screen-game').classList.add('active'); if(act==='quiz')renderQuiz(); if(act==='count')renderCountGame(); if(act==='memory')renderMemory(); if(act==='match')renderMatch(); if(act==='mini')renderMiniGame(); } }
+function renderLearn(){ const list=DATA[curMode],item=list[curIndex]; document.getElementById('learnContainer').innerHTML=`<div class="learn-card" style="${item.c?'border:6px solid '+item.c:''}"><div>${curIndex+1}/${list.length}</div><div class="big-symbol" style="${item.c?'color:'+item.c:''}">${item.s}</div><div class="big-emoji">${item.e}</div><div class="item-label">${item.n}</div><div class="nav-row" style="margin-top:14px;"><button class="btn-3d" style="background:#4ECDC4;" onclick="prevItem()">⬅️</button><button class="btn-3d" style="background:#FF6B6B;" onclick="speakCurrent()">🔊 Listen</button><button class="btn-3d" style="background:#00BB7E;" onclick="nextItem()">➡️</button></div></div>`; speakCurrent(); }
+function speakCurrent(){ const item=DATA[curMode][curIndex]; speak(item.sound?`${item.n}. ${item.sound}`:`${item.s}, ${item.n}`,curMode==='gu'?'gu-IN':curMode==='hi'?'hi-IN':'en-IN'); }
+function nextItem(){ sfxClick(); curIndex=(curIndex+1)%DATA[curMode].length; state.points+=2; saveState(); renderLearn(); }
+function prevItem(){ sfxClick(); curIndex=(curIndex-1+DATA[curMode].length)%DATA[curMode].length; renderLearn(); }
+function renderNumbers(){ let b=''; for(let i=1;i<=100;i++)b+=`<button class="num-btn" onclick="speak('${i}','en-IN');playTone(${300+i*4},0.06);">${i}</button>`; document.getElementById('learnContainer').innerHTML=`<h3 style="text-align:center;">Tap any Number (1–100) 🔊</h3><div class="num-grid">${b}</div>`; }
+function addReward(s=1,p=10){ state.stars+=s; state.points+=p; saveState(); }
+function renderQuiz(){ const pool=[...DATA.animals,...DATA.fruits,...DATA.colors],ans=pool[Math.floor(Math.random()*pool.length)],opts=[ans]; while(opts.length<4){const r=pool[Math.floor(Math.random()*pool.length)]; if(!opts.includes(r))opts.push(r);} opts.sort(()=>Math.random()-0.5); document.getElementById('gameContainer').innerHTML=`<div class="learn-card"><h3>Which one is <strong>${ans.s}</strong>?</h3><div class="big-emoji">❓</div><div class="quiz-options">${opts.map(o=>`<button class="opt-btn" onclick="checkQuiz(this,'${o.s}','${ans.s}')">${o.e}<br/><small style="font-size:14px;">${o.s}</small></button>`).join('')}</div></div>`; }
+function checkQuiz(btn,c,a){ if(c===a){btn.classList.add('correct'); sfxCorrect(); state.quizzes++; addReward(2,20); toast('Great Job! +2 ⭐'); setTimeout(renderQuiz,900);} else {btn.classList.add('wrong'); sfxWrong(); toast('Try again!');} }
+function renderCountGame(){ const n=Math.floor(Math.random()*9)+1,em=['🍎','⭐','🎈','🐥','🍓'][Math.floor(Math.random()*5)],opts=[n]; while(opts.length<4){const r=Math.floor(Math.random()*10)+1; if(!opts.includes(r))opts.push(r);} opts.sort(()=>Math.random()-0.5); document.getElementById('gameContainer').innerHTML=`<div class="learn-card"><h3>How many?</h3><div style="font-size:44px;margin:14px 0;">${em.repeat(n)}</div><div class="quiz-options">${opts.map(o=>`<button class="opt-btn" onclick="checkQuiz(this,'${o}','${n}')">${o}</button>`).join('')}</div></div>`; }
+let mF=null,mL=false,mM=0;
+function renderMemory(){ const d=['🦁','🍎','🚗','⭐','🎈','🐶']; const deck=[...d,...d].sort(()=>Math.random()-0.5); mF=null; mL=false; mM=0; document.getElementById('gameContainer').innerHTML=`<div class="learn-card"><h3>Find Pairs! 🃏</h3><div class="mem-grid">${deck.map(ic=>`<div class="mem-card" data-ic="${ic}" onclick="flipMem(this)">?</div>`).join('')}</div></div>`; }
+function flipMem(el){ if(mL||el.classList.contains('open')||el.classList.contains('matched'))return; sfxClick(); el.classList.add('open'); el.textContent=el.dataset.ic; if(!mF){mF=el;return;} if(mF.dataset.ic===el.dataset.ic){sfxCorrect(); mF.classList.add('matched'); el.classList.add('matched'); mF=null; mM+=2; if(mM===12){addReward(3,30); toast('You Won! +3 ⭐'); setTimeout(renderMemory,1200);}} else {mL=true; setTimeout(()=>{mF.classList.remove('open');mF.textContent='?';el.classList.remove('open');el.textContent='?';mF=null;mL=false;},650);} }
+function renderMatch(){ const p=DATA.fruits.slice(0
