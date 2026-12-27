@@ -39,10 +39,11 @@ jobs:
         run: |
           cat << 'EOF' >> www/index.html
           <script>
-            document.addEventListener('DOMContentLoaded', async function() {
+          window.addEventListener('load', async function() {
+            setTimeout(async function() {
               try {
                 if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AdMob) {
-                  const { AdMob, BannerAdSize, BannerAdPosition } = window.Capacitor.Plugins.AdMob;
+                  const { AdMob, BannerAdSize, BannerAdPosition } = window.Capacitor.Plugins;
                   await AdMob.initialize({ requestTrackingAuthorization: false });
                   await AdMob.showBanner({
                     adId: 'ca-app-pub-6015581606899806/4080094500',
@@ -54,7 +55,8 @@ jobs:
               } catch (e) {
                 console.log('AdMob init error:', e);
               }
-            });
+            }, 2000);
+          });
           </script>
           EOF
           npx cap copy android
