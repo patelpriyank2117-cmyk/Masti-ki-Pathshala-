@@ -1,616 +1,421 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="gu">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<meta name="theme-color" content="#FF6B6B" />
-<title>Masti Pathshala 2.0</title>
+<meta name="theme-color" content="#0D2235" />
+<title>મસ્તી પાઠશાળા</title>
 <style>
   :root {
-    --bg: #FFF9E6; --card: #FFFFFF; --primary: #FF6B6B; --secondary: #4ECDC4;
-    --accent: #FFD93D; --text: #2D3436; --shadow: 0 8px 0 rgba(0,0,0,0.12);
+    --bg: #0D2235; --card: #16324A; --card-2: #1E3F5B;
+    --yellow: #FFD23F; --yellow-shadow: #C79B00;
+    --orange: #FF8C1A; --orange-shadow: #C46000;
+    --text: #FFFFFF; --green: #22C55E; --red: #EF4444;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
-  body { margin: 0; font-family: 'Segoe UI', system-ui, sans-serif; background: linear-gradient(180deg, #A8EDEA 0%, #FED6E3 100%); min-height: 100vh; color: var(--text); overflow-x: hidden; }
-  #splash { position: fixed; inset: 0; z-index: 999; background: linear-gradient(135deg, #FF6B6B, #FFD93D, #4ECDC4); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px; color: #fff; }
-  .splash-logo { font-size: 92px; animation: bounce 1.2s infinite; }
-  .splash-title { font-size: 32px; font-weight: 900; margin: 10px 0; text-shadow: 0 4px 10px rgba(0,0,0,0.18); }
-  @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-18px); } }
-  header { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.92); backdrop-filter: blur(6px); padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 4px 14px rgba(0,0,0,0.08); }
-  .stat-pill { background: #FFF3CD; border: 2px solid #FFD93D; border-radius: 999px; padding: 5px 12px; font-weight: 800; font-size: 14px; }
-  .icon-btn { border: none; background: #F1F5F9; width: 42px; height: 42px; border-radius: 14px; font-size: 20px; display: grid; place-items: center; cursor: pointer; }
-  .screen { display: none; padding: 14px; max-width: 520px; margin: 0 auto; padding-bottom: 95px; }
+  body {
+    margin: 0; font-family: 'Noto Sans Gujarati', 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden;
+  }
+  .screen { display: none; padding: 14px; max-width: 480px; margin: 0 auto; padding-bottom: 40px; }
   .screen.active { display: block; }
-  .banner { background: linear-gradient(135deg, #667EEA, #764BA2); color: #fff; border-radius: 22px; padding: 16px; margin-bottom: 14px; box-shadow: var(--shadow); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .btn-3d { border: none; border-radius: 18px; padding: 12px 18px; font-size: 16px; font-weight: 800; color: #fff; cursor: pointer; box-shadow: 0 6px 0 rgba(0,0,0,0.18); transition: transform 0.08s; }
-  .btn-3d:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,0.18); }
-  .mode-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-  .mode-card { background: var(--card); border-radius: 22px; padding: 16px 10px; text-align: center; cursor: pointer; box-shadow: var(--shadow); }
-  .mode-card:active { transform: translateY(3px); }
-  .mode-icon { font-size: 42px; display: block; margin-bottom: 6px; }
-  .mode-title { font-size: 14px; font-weight: 800; }
-  .learn-card { background: #fff; border-radius: 28px; padding: 24px 16px; text-align: center; box-shadow: 0 12px 0 rgba(0,0,0,0.1); margin: 10px 0 16px; }
-  .big-symbol { font-size: 86px; font-weight: 900; line-height: 1.1; }
-  .big-emoji { font-size: 84px; margin: 8px 0; }
-  .item-label { font-size: 28px; font-weight: 900; color: var(--primary); margin: 6px 0; }
-  .item-sub { font-size: 16px; font-weight: 700; color: #636E72; margin-bottom: 10px; }
-  .nav-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
-  .num-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 10px; }
-  .num-btn { background: #fff; border: 2px solid #4ECDC4; border-radius: 14px; padding: 12px 0; font-size: 18px; font-weight: 900; cursor: pointer; color: #2D3436; box-shadow: 0 4px 0 rgba(78,205,196,0.35); }
-  .num-btn:active, .num-btn.active { background: #4ECDC4; color: #fff; transform: translateY(2px); }
-  .num-preview { background: linear-gradient(135deg, #FF9A9E, #FECFEF); border-radius: 22px; padding: 16px; text-align: center; margin-bottom: 12px; box-shadow: 0 6px 0 rgba(0,0,0,0.08); }
-  .num-preview-big { font-size: 64px; font-weight: 900; color: #fff; text-shadow: 0 3px 8px rgba(0,0,0,0.18); line-height: 1; }
-  .num-preview-txt { font-size: 18px; font-weight: 800; color: #2D3436; margin-top: 4px; }
-  .quiz-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 14px; }
-  .opt-btn { background: #fff; border: 3px solid #E2E8F0; border-radius: 20px; padding: 18px 10px; font-size: 22px; font-weight: 900; cursor: pointer; }
-  .opt-btn.correct { background: #D1FAE5; border-color: #10B981; }
-  .opt-btn.wrong { background: #FEE2E2; border-color: #EF4444; }
-  .mem-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 12px; }
-  .mem-card { aspect-ratio: 1/1; background: #FF6B6B; border-radius: 16px; display: grid; place-items: center; font-size: 30px; color: #fff; cursor: pointer; font-weight: 900; box-shadow: 0 5px 0 rgba(0,0,0,0.12); }
-  .mem-card.open, .mem-card.matched { background: #fff; color: #2D3436; border: 3px solid #4ECDC4; }
-  nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 100; background: #fff; display: flex; justify-content: space-around; padding: 8px 6px 12px; box-shadow: 0 -4px 16px rgba(0,0,0,0.08); }
-  .nav-item { border: none; background: none; display: flex; flex-direction: column; align-items: center; font-size: 11px; font-weight: 800; color: #636E72; cursor: pointer; }
-  .nav-item span { font-size: 22px; }
-  .nav-item.active { color: var(--primary); }
-  #toast { position: fixed; top: 70px; left: 50%; transform: translateX(-50%); background: #2D3436; color: #fff; padding: 10px 18px; border-radius: 999px; font-weight: 800; font-size: 14px; display: none; z-index: 500; white-space: nowrap; }
-  .lang-pills { display: flex; gap: 8px; margin-bottom: 12px; }
-  .lang-pill { flex: 1; padding: 10px; border-radius: 14px; border: 2px solid #CBD5E1; background: #fff; font-weight: 800; cursor: pointer; font-size: 14px; }
-  .lang-pill.active { background: #FFD93D; border-color: #F59E0B; }
+  .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; gap: 8px; }
+  .btn-back {
+    background: var(--orange); color: #fff; border: none; border-radius: 14px;
+    padding: 10px 14px; font-size: 15px; font-weight: 800; cursor: pointer;
+    box-shadow: 0 4px 0 var(--orange-shadow); display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn-back:active { transform: translateY(2px); }
+  .level-badge { font-size: 16px; font-weight: 800; color: #E2ECF5; }
+
+  .hero { text-align: center; padding: 6px 0; }
+  .logo-box {
+    width: 92px; height: 92px; margin: 0 auto 8px; border-radius: 24px;
+    background: linear-gradient(135deg, #2563EB, #38BDF8);
+    display: grid; place-items: center; font-size: 52px; overflow: hidden;
+    box-shadow: 0 8px 24px rgba(37,99,235,0.45); border: 3px solid rgba(255,255,255,0.25);
+  }
+  .logo-box img { width: 100%; height: 100%; object-fit: cover; }
+  .app-title { font-size: 28px; font-weight: 900; margin: 0 0 10px; }
+
+  .lang-row { display: flex; justify-content: center; gap: 8px; margin-bottom: 12px; }
+  .lang-btn {
+    background: var(--card); color: #fff; border: 2px solid #2A4F6E;
+    border-radius: 12px; padding: 7px 14px; font-weight: 800; font-size: 14px; cursor: pointer;
+  }
+  .lang-btn.active { background: var(--yellow); color: #1E293B; border-color: var(--yellow); }
+
+  .avatar-row { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 12px; font-size: 14px; font-weight: 700; }
+  .av-btn {
+    width: 42px; height: 42px; border-radius: 50%; border: 2px solid transparent;
+    background: var(--card-2); font-size: 22px; cursor: pointer; display: grid; place-items: center;
+  }
+  .av-btn.active { background: #fff; border-color: var(--yellow); transform: scale(1.08); }
+
+  .stats-row { display: flex; justify-content: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  .pill {
+    background: var(--card); border: 1.5px solid #2A4F6E; border-radius: 999px;
+    padding: 7px 14px; font-weight: 800; font-size: 14px;
+  }
+
+  .reward-box {
+    background: var(--card); border: 2px solid var(--yellow); border-radius: 16px;
+    padding: 12px; text-align: center; margin-bottom: 12px; font-weight: 800; font-size: 15px;
+  }
+  .reward-track { height: 8px; background: #0B1B2A; border-radius: 99px; overflow: hidden; margin-top: 8px; }
+  .reward-fill { height: 100%; background: var(--yellow); width: 0%; transition: width 0.3s; }
+
+  .btn-yellow {
+    width: 100%; background: var(--yellow); color: #1E293B; border: none; border-radius: 18px;
+    padding: 14px; font-size: 17px; font-weight: 900; cursor: pointer; margin-bottom: 12px;
+    box-shadow: 0 5px 0 var(--yellow-shadow);
+  }
+  .btn-yellow:active { transform: translateY(2px); }
+
+  .cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
+  .cat-card {
+    background: var(--card); border: 1.5px solid #234766; border-radius: 16px;
+    padding: 14px 8px; text-align: center; font-size: 16px; font-weight: 800;
+    cursor: pointer; box-shadow: 0 4px 0 #081623;
+  }
+  .cat-card:active { transform: translateY(2px); }
+
+  .ch-card {
+    background: var(--card); border: 1.5px solid #234766; border-radius: 16px;
+    padding: 13px; margin-bottom: 10px; cursor: pointer; position: relative; overflow: hidden;
+    display: flex; align-items: center; gap: 12px; box-shadow: 0 4px 0 #081623;
+  }
+  .ch-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--bar, #FF6B6B); }
+  .ch-icon { font-size: 26px; }
+  .ch-info { flex: 1; }
+  .ch-title { font-size: 16px; font-weight: 800; margin-bottom: 4px; }
+  .ch-prog { height: 6px; background: #0B1B2A; border-radius: 99px; overflow: hidden; }
+  .ch-fill { height: 100%; background: var(--bar, #FF6B6B); border-radius: 99px; }
+
+  .learn-title { text-align: center; font-size: 22px; font-weight: 900; margin: 4px 0 12px; }
+  .item-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .item-tile {
+    background: var(--card); border: 2px solid #234766; border-radius: 18px;
+    padding: 14px 6px; text-align: center; cursor: pointer; box-shadow: 0 4px 0 #081623;
+  }
+  .tile-big { font-size: 30px; font-weight: 900; margin-bottom: 4px; }
+  .tile-emoji { font-size: 38px; line-height: 1.1; }
+  .tile-lbl { font-size: 14px; font-weight: 800; margin-top: 6px; color: #E2ECF5; }
+  .color-dot { width: 44px; height: 44px; border-radius: 50%; margin: 0 auto 8px; }
+  .shape-svg { width: 50px; height: 50px; margin: 0 auto; display: block; fill: #6366F1; }
+
+  .num-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .num-tile {
+    background: var(--card); border: 2px solid #234766; border-radius: 14px;
+    padding: 12px 4px; text-align: center; font-size: 20px; font-weight: 900; cursor: pointer;
+  }
+  .num-tile:active { background: var(--yellow); color: #1E293B; }
+
+  .teacher-card {
+    background: var(--card); border: 2px solid #284D6E; border-radius: 22px;
+    padding: 12px 14px; display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 16px;
+  }
+  .teacher-av { font-size: 38px; }
+  .teacher-msg { font-size: 17px; font-weight: 800; }
+
+  .q-prompt { text-align: center; font-size: 24px; font-weight: 900; margin: 6px 0 10px; }
+  .q-big { text-align: center; font-size: 48px; font-weight: 900; margin: 6px 0 16px; }
+  .opts-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .opt-card {
+    border: none; border-radius: 22px; padding: 20px 10px; text-align: center;
+    cursor: pointer; font-size: 28px; font-weight: 900; color: #1E293B;
+    box-shadow: 0 5px 0 rgba(0,0,0,0.22); min-height: 104px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .opt-c0 { background: #FEF3A3; } .opt-c1 { background: #FFD6E0; }
+  .opt-c2 { background: #D1F7DC; } .opt-c3 { background: #E3DBFF; }
+  .opt-card.correct { background: #4ADE80 !important; }
+  .opt-card.wrong { background: #334155 !important; opacity: 0.6; }
+
+  .mem-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .mem-card {
+    aspect-ratio: 1 / 1; background: var(--card); border: 2px solid #2A4F6E;
+    border-radius: 18px; display: grid; place-items: center; font-size: 36px;
+    color: #EF4444; font-weight: 900; cursor: pointer;
+  }
+  .mem-card.open, .mem-card.matched { background: #264B6B; color: #fff; border-color: var(--yellow); }
+
+  .lvl-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .lvl-btn {
+    background: var(--card); border: 2px solid #234766; border-radius: 14px;
+    padding: 12px 0; text-align: center; font-size: 16px; font-weight: 900; color: #64748B; cursor: pointer;
+  }
+  .lvl-btn.done { background: #14532D; border-color: #22C55E; color: #fff; }
+  .lvl-btn.cur { background: #1D4ED8; border-color: #60A5FA; color: #fff; }
+
+  #toast {
+    position: fixed; top: 18px; left: 50%; transform: translateX(-50%);
+    background: var(--yellow); color: #1E293B; padding: 10px 20px; border-radius: 999px;
+    font-weight: 900; font-size: 16px; display: none; z-index: 999;
+  }
 </style>
 </head>
 <body>
-
-<div id="splash">
-  <div class="splash-logo">🎓🦁</div>
-  <div class="splash-title">MASTI PATHSHALA 2.0</div>
-  <p style="font-weight:700;opacity:0.95;">Play • Learn • Grow • Offline</p>
-  <button class="btn-3d" style="background:#00B894; font-size:20px; padding:16px 34px; margin-top:14px;" onclick="startApp()">▶ START PLAYING</button>
-</div>
-
 <div id="toast"></div>
 
-<header>
-  <div style="display:flex; align-items:center; gap:8px;">
-    <button class="icon-btn" id="backBtn" onclick="goHome()" style="display:none;">⬅️</button>
-    <div style="font-weight:900; font-size:17px; color:var(--primary);">Masti Pathshala</div>
-  </div>
-  <div style="display:flex; align-items:center; gap:8px;">
-    <div class="stat-pill">⭐ <span id="starCount">0</span></div>
-    <button class="icon-btn" id="muteBtn" onclick="toggleMute()">🔊</button>
-  </div>
-</header>
-
 <div id="screen-home" class="screen active">
-  <div class="banner">
-    <div>
-      <h2 id="greeting" style="margin:0 0 4px;">Hello Champion! 👋</h2>
-      <p id="dailyText" style="margin:0; font-size:13px; opacity:0.9;">Tap to claim today's reward!</p>
+  <div class="hero">
+    <div class="logo-box">
+      <img src="icon.png" alt="Lion" onerror="this.style.display='none';this.parentNode.textContent='🦁';" />
     </div>
-    <button class="btn-3d" style="background:#FFD93D; color:#2D3436; padding:10px 14px;" onclick="claimDaily()">🎁</button>
+    <h1 class="app-title" id="appTitle">મસ્તી પાઠશાળા</h1>
   </div>
 
-  <div class="lang-pills">
-    <button class="lang-pill active" id="lang-en" onclick="setLang('en')">English</button>
-    <button class="lang-pill" id="lang-hi" onclick="setLang('hi')">हिन्दी</button>
-    <button class="lang-pill" id="lang-gu" onclick="setLang('gu')">ગુજરાતી</button>
+  <div class="lang-row">
+    <button class="lang-btn active" id="lb-gu" onclick="setLang('gu')">ગુજરાતી</button>
+    <button class="lang-btn" id="lb-hi" onclick="setLang('hi')">हिन्दी</button>
+    <button class="lang-btn" id="lb-en" onclick="setLang('en')">English</button>
   </div>
 
-  <div class="mode-grid" id="modeGrid"></div>
+  <div class="avatar-row">
+    <span id="whoLbl">કોણ રમે છે?</span>
+    <button class="av-btn" onclick="setAv('🐯', this)">🐯</button>
+    <button class="av-btn active" onclick="setAv('🐰', this)">🐰</button>
+    <button class="av-btn" onclick="setAv('🐼', this)">🐼</button>
+  </div>
+
+  <div class="stats-row">
+    <div class="pill">⭐ <span id="ptsVal">0</span> <span id="ptsLbl">પોઇન્ટ</span></div>
+    <div class="pill">🔥 <span id="streakVal">0</span> <span id="dayLbl">દિવસ</span></div>
+    <div class="pill" style="cursor:pointer;" onclick="toggleMusic()" id="musBtn">🎵 ON</div>
+  </div>
+
+  <div class="reward-box">
+    🎁 <span id="rewardTxt">100 પોઇન્ટ પર પહેલું ઇનામ!</span>
+    <div class="reward-track"><div class="reward-fill" id="rewardBar"></div></div>
+  </div>
+
+  <div class="cat-grid">
+    <div class="cat-card" onclick="openLearn('kakko')" id="cKakko">🔤 કક્કો</div>
+    <div class="cat-card" onclick="openLearn('animals')" id="cAnim">🐶 પ્રાણીઓ</div>
+    <div class="cat-card" onclick="openLearn('nums')" id="cNums">🔢 ૧ થી ૧૦૦</div>
+    <div class="cat-card" onclick="openLearn('colors')" id="cCol">🌈 રંગ</div>
+    <div class="cat-card" onclick="openLearn('shapes')" id="cShape">🔺 આકાર</div>
+    <div class="cat-card" onclick="openMemory()" id="cMem">🧠 જોડી રમત</div>
+  </div>
+
+  <button class="btn-yellow" onclick="openChallenge('daily')" id="dailyBtn">🎯 આજની ચેલેન્જ</button>
+  <div id="challengeList"></div>
 </div>
 
-<div id="screen-learn" class="screen"><div id="learnContainer"></div></div>
-<div id="screen-game" class="screen"><div id="gameContainer"></div></div>
-
-<div id="screen-rewards" class="screen">
-  <div class="banner" style="background:linear-gradient(135deg,#F59E0B,#EF4444);">
-    <div>
-      <h2 style="margin:0 0 4px;">My Rewards</h2>
-      <p style="margin:0; font-size:13px;">Keep learning to unlock trophies!</p>
-    </div>
-    <div style="font-size:40px;">🏆</div>
+<div id="screen-learn" class="screen">
+  <div class="topbar">
+    <button class="btn-back" onclick="goHome()">🏠 ઘર</button>
+    <button class="btn-back" style="background:#2563EB;box-shadow:0 4px 0 #1E40AF;" onclick="speak(document.getElementById('learnTitle').textContent)">🔊 સાંભળો</button>
   </div>
-  <div class="mode-grid" id="badgeGrid"></div>
+  <div class="learn-title" id="learnTitle">કક્કો</div>
+  <button class="btn-yellow" onclick="playFromLearn()">🎮 રમો</button>
+  <div id="learnBody"></div>
 </div>
 
-<div id="screen-progress" class="screen">
-  <div class="learn-card">
-    <div style="font-size:48px;">📊</div>
-    <h2>Your Progress</h2>
-    <p><strong>Total Stars:</strong> <span id="progStars">0</span></p>
-    <p><strong>Total Points:</strong> <span id="progPoints">0</span></p>
-    <p><strong>Quizzes Won:</strong> <span id="progQuizzes">0</span></p>
-    <p><strong>Daily Streak:</strong> <span id="progStreak">0</span> days 🔥</p>
+<div id="screen-game" class="screen">
+  <div class="topbar">
+    <button class="btn-back" onclick="goHome()">⬅️ પાછા</button>
+    <div class="level-badge" id="levelBadge">લેવલ 1 / 100</div>
   </div>
+  <div class="teacher-card">
+    <div class="teacher-av">👩🏻‍🏫</div>
+    <div class="teacher-msg" id="teacherMsg">ચાલો, જવાબ શોધો</div>
+  </div>
+  <div id="gameBody"></div>
 </div>
 
-<div id="screen-settings" class="screen">
-  <div class="learn-card" style="text-align:left;">
-    <h2>Settings &amp; Parent Zone</h2>
-    <p style="display:flex; justify-content:space-between; align-items:center;">
-      <strong>Background Music:</strong>
-      <button class="btn-3d" style="background:#4ECDC4; padding:8px 16px; font-size:14px;" onclick="toggleMusic()" id="musicBtn">ON 🎵</button>
-    </p>
-    <p>
-      <strong>Voice Volume:</strong><br/>
-      <input type="range" min="0" max="1" step="0.1" value="1" onchange="setVolume(this.value)" style="width:100%; margin-top:8px;" />
-    </p>
-    <p style="font-size:13px; color:#636E72;">Offline-friendly • No login • No personal data collected • Progress saved on device.</p>
-    <button class="btn-3d" style="background:#EF4444; width:100%;" onclick="resetProgress()">Reset All Progress</button>
+<div id="screen-map" class="screen">
+  <div class="topbar">
+    <button class="btn-back" onclick="goHome()">⬅️ પાછા</button>
+    <div class="level-badge">🧩 પઝલ</div>
   </div>
+  <div class="lvl-grid" id="lvlGrid"></div>
 </div>
-
-<nav>
-  <button class="nav-item active" onclick="showTab('home', this)"><span>🏠</span>Home</button>
-  <button class="nav-item" onclick="showTab('rewards', this)"><span>🏆</span>Rewards</button>
-  <button class="nav-item" onclick="showTab('progress', this)"><span>📊</span>Progress</button>
-  <button class="nav-item" onclick="showTab('settings', this)"><span>⚙️</span>Parents</button>
-</nav>
 
 <script>
-const UI = {
-  en: {
-    hello: 'Hello Champion! 👋', daily: "Tap to claim today's reward!", listen: 'Listen',
-    tapNum: 'Tap any Number (1–100)', numHint: 'Tap a number to hear it!',
-    findPairs: 'Find Pairs! 🃏', allMatched: 'All Matched! 🎉', whichOne: 'Which one is', howMany: 'How many?',
-    badges: [
-      { id:'b1', icon:'🌟', t:'First Star', req:1 },
-      { id:'b2', icon:'🏅', t:'10 Stars', req:10 },
-      { id:'b3', icon:'👑', t:'25 Stars', req:25 },
-      { id:'b4', icon:'🎓', t:'Super Learner', req:50 }
-    ]
-  },
-  hi: {
-    hello: 'नमस्ते चैंपियन! 👋', daily: 'आज का इनाम लेने के लिए टैप करें!', listen: 'सुनें',
-    tapNum: 'कोई भी नंबर टैप करें (1–100)', numHint: 'नंबर सुनने के लिए टैप करें!',
-    findPairs: 'जोड़ी ढूंढो! 🃏', allMatched: 'सब मिल गया! 🎉', whichOne: 'इनमें से कौन सा है:', howMany: 'कितने हैं?',
-    badges: [
-      { id:'b1', icon:'🌟', t:'पहला सितारा', req:1 },
-      { id:'b2', icon:'🏅', t:'10 सितारे', req:10 },
-      { id:'b3', icon:'👑', t:'25 सितारे', req:25 },
-      { id:'b4', icon:'🎓', t:'सुपर लर्नर', req:50 }
-    ]
-  },
-  gu: {
-    hello: 'નમસ્તે ચેમ્પિયન! 👋', daily: 'આજનું ઇનામ લેવા ટચ કરો!', listen: 'સાંભળો',
-    tapNum: 'કોઈ પણ નંબર ટચ કરો (1–100)', numHint: 'નંબર સાંભળવા ટચ કરો!',
-    findPairs: 'જોડી શોધો! 🃏', allMatched: 'બધી જોડી મળી ગઈ! 🎉', whichOne: 'આમાંથી કયું છે:', howMany: 'કેટલા છે?',
-    badges: [
-      { id:'b1', icon:'🌟', t:'પહેલો સ્ટાર', req:1 },
-      { id:'b2', icon:'🏅', t:'10 સ્ટાર', req:10 },
-      { id:'b3', icon:'👑', t:'25 સ્ટાર', req:25 },
-      { id:'b4', icon:'🎓', t:'સુપર લર્નર', req:50 }
-    ]
-  }
-};
-
-const DATA = {
-  en: [
-    {s:'A', e:'🍎', n:'Apple', say:'A for Apple'}, {s:'B', e:'⚽', n:'Ball', say:'B for Ball'},
-    {s:'C', e:'🐱', n:'Cat', say:'C for Cat'}, {s:'D', e:'🐶', n:'Dog', say:'D for Dog'},
-    {s:'E', e:'🐘', n:'Elephant', say:'E for Elephant'}, {s:'F', e:'🐟', n:'Fish', say:'F for Fish'},
-    {s:'G', e:'🍇', n:'Grapes', say:'G for Grapes'}, {s:'H', e:'🏠', n:'House', say:'H for House'},
-    {s:'I', e:'🍦', n:'Ice Cream', say:'I for Ice Cream'}, {s:'J', e:'🧃', n:'Juice', say:'J for Juice'},
-    {s:'K', e:'🪁', n:'Kite', say:'K for Kite'}, {s:'L', e:'🦁', n:'Lion', say:'L for Lion'},
-    {s:'M', e:'🥭', n:'Mango', say:'M for Mango'}, {s:'N', e:'🪹', n:'Nest', say:'N for Nest'},
-    {s:'O', e:'🍊', n:'Orange', say:'O for Orange'}, {s:'P', e:'🦜', n:'Parrot', say:'P for Parrot'},
-    {s:'Q', e:'👑', n:'Queen', say:'Q for Queen'}, {s:'R', e:'🌈', n:'Rainbow', say:'R for Rainbow'},
-    {s:'S', e:'☀️', n:'Sun', say:'S for Sun'}, {s:'T', e:'🐯', n:'Tiger', say:'T for Tiger'},
-    {s:'U', e:'☂️', n:'Umbrella', say:'U for Umbrella'}, {s:'V', e:'🚐', n:'Van', say:'V for Van'},
-    {s:'W', e:'🍉', n:'Watermelon', say:'W for Watermelon'}, {s:'X', e:'🎄', n:'Xmas Tree', say:'X for Xmas Tree'},
-    {s:'Y', e:'🧶', n:'Yarn', say:'Y for Yarn'}, {s:'Z', e:'🦓', n:'Zebra', say:'Z for Zebra'}
-  ],
-  hi: [
-    {s:'अ', e:'🍎', n:'अनार', say:'अ से अनार'}, {s:'आ', e:'🥭', n:'आम', say:'आ से आम'},
-    {s:'इ', e:'🍇', n:'इमली', say:'इ से इमली'}, {s:'ई', e:'🍬', n:'ईख', say:'ई से ईख'},
-    {s:'उ', e:'🦉', n:'उल्लू', say:'उ से उल्लू'}, {s:'क', e:'🐦', n:'कबूतर', say:'क से कबूतर'},
-    {s:'ख', e:'🐰', n:'खरगोश', say:'ख से खरगोश'}, {s:'ग', e:'🐄', n:'गाय', say:'ग से गाय'},
-    {s:'घ', e:'🏠', n:'घर', say:'घ से घर'}, {s:'च', e:'🥄', n:'चम्मच', say:'च से चम्मच'},
-    {s:'छ', e:'☂️', n:'छाता', say:'छ से छाता'}, {s:'ज', e:'⛵', n:'जहाज', say:'ज से जहाज'},
-    {s:'त', e:'🍉', n:'तरबूज', say:'त से तरबूज'}, {s:'म', e:'🐟', n:'मछली', say:'म से मछली'}
-  ],
-  gu: [
-    {s:'અ', e:'🍍', n:'અનાનસ', say:'અ થી અનાનસ'}, {s:'આ', e:'🚂', n:'આગગાડી', say:'આ થી આગગાડી'},
-    {s:'ઇ', e:'🏢', n:'ઇમારત', say:'ઇ થી ઇમારત'}, {s:'ઉ', e:'🐀', n:'ઉંદર', say:'ઉ થી ઉંદર'},
-    {s:'ક', e:'🪷', n:'કમળ', say:'ક થી કમળ'}, {s:'ખ', e:'🐿️', n:'ખિસકોલી', say:'ખ થી ખિસકોલી'},
-    {s:'ગ', e:'🐄', n:'ગાય', say:'ગ થી ગાય'}, {s:'ઘ', e:'🏠', n:'ઘર', say:'ઘ થી ઘર'},
-    {s:'ચ', e:'🐦', n:'ચકલી', say:'ચ થી ચકલી'}, {s:'છ', e:'☂️', n:'છત્રી', say:'છ થી છત્રી'},
-    {s:'જ', e:'🚢', n:'જહાજ', say:'જ થી જહાજ'}, {s:'પ', e:'🪁', n:'પતંગ', say:'પ થી પતંગ'},
-    {s:'મ', e:'🐟', n:'માછલી', say:'મ થી માછલી'}, {s:'સ', e:'☀️', n:'સૂરજ', say:'સ થી સૂરજ'}
-  ],
-  colors: [
-    {e:'🔴', en:'Red', hi:'लाल', gu:'લાલ'}, {e:'🔵', en:'Blue', hi:'नीला', gu:'વાદળી'},
-    {e:'🟢', en:'Green', hi:'हरा', gu:'લીલો'}, {e:'🟡', en:'Yellow', hi:'पीला', gu:'પીળો'},
-    {e:'🟠', en:'Orange', hi:'नारंगी', gu:'નારંગી'}, {e:'🟣', en:'Purple', hi:'बैंगनी', gu:'જાંબલી'}
-  ],
-  shapes: [
-    {e:'⭕', en:'Circle', hi:'गोला', gu:'વર્તુળ'}, {e:'🟥', en:'Square', hi:'वर्ग', gu:'ચોરસ'},
-    {e:'🔺', en:'Triangle', hi:'त्रिकोण', gu:'ત્રિકોણ'}, {e:'⭐', en:'Star', hi:'तारा', gu:'તારો'},
-    {e:'❤️', en:'Heart', hi:'दिल', gu:'હૃદય'}, {e:'💎', en:'Diamond', hi:'हीरा', gu:'હીરો'}
-  ],
-  animals: [
-    {e:'🦁', en:'Lion', hi:'शेर', gu:'સિંહ', sound:'Roar'}, {e:'🐄', en:'Cow', hi:'गाय', gu:'ગાય', sound:'Moo'},
-    {e:'🐶', en:'Dog', hi:'कुत्ता', gu:'કૂતરો', sound:'Woof'}, {e:'🐱', en:'Cat', hi:'बिल्ली', gu:'બિલાડી', sound:'Meow'},
-    {e:'🐘', en:'Elephant', hi:'हाथी', gu:'હાથી', sound:'Trumpet'}, {e:'🦜', en:'Parrot', hi:'तोता', gu:'પોપટ', sound:'Squawk'}
-  ],
-  fruits: [
-    {e:'🍎', en:'Apple', hi:'सेब', gu:'સફરજન'}, {e:'🥭', en:'Mango', hi:'आम', gu:'કેરી'},
-    {e:'🍌', en:'Banana', hi:'केला', gu:'કેળું'}, {e:'🍇', en:'Grapes', hi:'अंगूर', gu:'દ્રાક્ષ'},
-    {e:'🍉', en:'Watermelon', hi:'तरबूज', gu:'તરબૂચ'}, {e:'🍊', en:'Orange', hi:'संतरा', gu:'સંતરું'}
-  ]
-};
-
-const MODES = [
-  { id:'en', icon:'🔤', bg:'#EDF2FE', act:'learn', title:{ en:'English ABC', hi:'अंग्रेज़ी ABC', gu:'અંગ્રેજી ABC' } },
-  { id:'hi', icon:'अ', bg:'#FEF3C7', act:'learn', title:{ en:'Hindi Varnamala', hi:'हिन्दी वर्णमाला', gu:'હિન્દી કક્કો' } },
-  { id:'gu', icon:'અ', bg:'#FFF5EC', act:'learn', title:{ en:'Gujarati ABC', hi:'गुजराती कक्को', gu:'ગુજરાતી કક્કો' } },
-  { id:'nums', icon:'💯', bg:'#E6FFFA', act:'nums', title:{ en:'Numbers 1–100', hi:'गिनती 1–100', gu:'એકડા 1–100' } },
-  { id:'colors', icon:'🎨', bg:'#FCE7F3', act:'learn', title:{ en:'Colors', hi:'रंग', gu:'રંગો' } },
-  { id:'shapes', icon:'🔺', bg:'#EDE9FE', act:'learn', title:{ en:'Shapes', hi:'आकार', gu:'આકારો' } },
-  { id:'animals', icon:'🦁', bg:'#FFE8D6', act:'learn', title:{ en:'Animals', hi:'जानवर', gu:'પ્રાણીઓ' } },
-  { id:'fruits', icon:'🍎', bg:'#E8F8E5', act:'learn', title:{ en:'Fruits', hi:'फल', gu:'ફળો' } },
-  { id:'quiz', icon:'❓', bg:'#FEF9C3', act:'quiz', title:{ en:'Fun Quiz', hi:'मजेदार क्विज़', gu:'મજેદાર ક્વિઝ' } },
-  { id:'count', icon:'🔢', bg:'#DBEAFE', act:'count', title:{ en:'Counting Game', hi:'गिनती गेम', gu:'ગણતરી ગેમ' } },
-  { id:'memory', icon:'🃏', bg:'#FFE4E6', act:'memory', title:{ en:'Memory Cards', hi:'मेमोरी गेम', gu:'મેમરી ગેમ' } }
+const KAKKO = [
+  {l:'ક', e:'🍌', w:'કેળું'}, {l:'ખ', e:'🚚', w:'ખટારો'}, {l:'ગ', e:'🐄', w:'ગાય'},
+  {l:'ઘ', e:'🏠', w:'ઘર'}, {l:'ચ', e:'🐦', w:'ચકલી'}, {l:'છ', e:'☂️', w:'છત્રી'},
+  {l:'જ', e:'🚢', w:'જહાજ'}, {l:'ઝ', e:'🚩', w:'ઝંડો'}, {l:'ટ', e:'🍅', w:'ટામેટું'},
+  {l:'ડ', e:'🥁', w:'ડમરુ'}, {l:'ત', e:'🍉', w:'તરબૂચ'}, {l:'દ', e:'🚪', w:'દરવાજો'},
+  {l:'ન', e:'🚰', w:'નળ'}, {l:'પ', e:'🪁', w:'પતંગ'}, {l:'ફ', e:'🍎', w:'ફળ'},
+  {l:'બ', e:'🐐', w:'બકરી'}, {l:'મ', e:'🐟', w:'માછલી'}, {l:'ર', e:'🚗', w:'રથ'},
+  {l:'લ', e:'🧄', w:'લસણ'}, {l:'સ', e:'🐰', w:'સસલું'}, {l:'હ', e:'🐘', w:'હાથી'}
+];
+const ANIMALS = [
+  {e:'🐶', gu:'કૂતરો', hi:'कुत्ता', en:'Dog'}, {e:'🐱', gu:'બિલાડી', hi:'बिल्ली', en:'Cat'},
+  {e:'🐄', gu:'ગાય', hi:'गाय', en:'Cow'}, {e:'🐐', gu:'બકરી', hi:'बकरी', en:'Goat'},
+  {e:'🐴', gu:'ઘોડો', hi:'घोड़ा', en:'Horse'}, {e:'🐘', gu:'હાથી', hi:'हाथी', en:'Elephant'},
+  {e:'🦁', gu:'સિંહ', hi:'शेर', en:'Lion'}, {e:'🐒', gu:'વાંદરો', hi:'बंदर', en:'Monkey'},
+  {e:'🐸', gu:'દેડકો', hi:'मेंढक', en:'Frog'}, {e:'🦆', gu:'બતક', hi:'बत्तख', en:'Duck'}
+];
+const COLORS = [
+  {gu:'લાલ', hi:'लाल', en:'Red', c:'#EF4444'}, {gu:'વાદળી', hi:'नीला', en:'Blue', c:'#2563EB'},
+  {gu:'લીલો', hi:'हरा', en:'Green', c:'#22C55E'}, {gu:'પીળો', hi:'पीला', en:'Yellow', c:'#FACC15'},
+  {gu:'નારંગી', hi:'नारंगी', en:'Orange', c:'#F97316'}, {gu:'જાંબલી', hi:'बैंगनी', en:'Purple', c:'#9333EA'}
+];
+const SHAPES = [
+  {gu:'વર્તુળ', hi:'गोला', en:'Circle', svg:'<circle cx="50" cy="50" r="42"/>'},
+  {gu:'ચોરસ', hi:'वर्ग', en:'Square', svg:'<rect x="12" y="12" width="76" height="76" rx="6"/>'},
+  {gu:'ત્રિકોણ', hi:'त्रिभुज', en:'Triangle', svg:'<polygon points="50,10 90,86 10,86"/>'},
+  {gu:'તારો', hi:'तारा', en:'Star', svg:'<polygon points="50,6 63,36 96,38 71,60 79,92 50,74 21,92 29,60 4,38 37,36"/>'}
+];
+const ABCD = [
+  {l:'A', e:'🍎', w:'Apple'}, {l:'B', e:'⚽', w:'Ball'}, {l:'C', e:'🐱', w:'Cat'},
+  {l:'D', e:'🐶', w:'Dog'}, {l:'E', e:'🐘', w:'Elephant'}, {l:'F', e:'🐟', w:'Fish'},
+  {l:'G', e:'🍇', w:'Grapes'}, {l:'H', e:'🏠', w:'House'}, {l:'L', e:'🦁', w:'Lion'},
+  {l:'M', e:'🥭', w:'Mango'}, {l:'S', e:'☀️', w:'Sun'}
+];
+const PAIRS = [
+  {q:'જાડું', a:'પાતળું', o:['પાછળ','પાતળું','જૂનું','ટૂંકું']},
+  {q:'મોટું', a:'નાનું', o:['ઊંચું','નાનું','કાળું','નવું']},
+  {q:'દિવસ', a:'રાત', o:['રાત','સવાર','સાંજ','ગરમ']},
+  {q:'ગરમ', a:'ઠંડું', o:['મીઠું','ઠંડું','કડવું','લાલ']}
+];
+const CHALLENGES = [
+  {id:'picture', icon:'🖼️', title:{gu:'ચિત્ર ઓળખો',hi:'चित्र पहचानो',en:'Identify Picture'}, max:100, bar:'#FF4D6D'},
+  {id:'count', icon:'🔢', title:{gu:'ગણતરી',hi:'गिनती',en:'Counting Game'}, max:100, bar:'#38BDF8'},
+  {id:'kakko', icon:'🔤', title:{gu:'ક ખ ગ',hi:'क ख ग',en:'Gujarati Quiz'}, max:52, bar:'#60A5FA'},
+  {id:'puzzle', icon:'🧩', title:{gu:'પઝલ',hi:'पहेली',en:'Puzzle Map'}, max:70, bar:'#4ADE80'},
+  {id:'match', icon:'🔗', title:{gu:'જોડકાં',hi:'जोड़ी मिलाओ',en:'Match Pairs'}, max:70, bar:'#A78BFA'},
+  {id:'abcd', icon:'🅰️', title:{gu:'A B C D',hi:'A B C D',en:'ABC Quiz'}, max:52, bar:'#F472B6'}
 ];
 
-let state = JSON.parse(localStorage.getItem('mp2_state')) || {
-  stars:0, points:0, quizzes:0, streak:0, lastDaily:'', lang:'en', muted:false, musicOn:true, vol:1
+let state = JSON.parse(localStorage.getItem('mp_all_v1')) || {
+  pts:0, streak:0, av:'🐰', lang:'gu', musicOn:true,
+  prog:{picture:0, count:0, kakko:0, puzzle:0, match:0, abcd:0}
 };
-let curMode = 'en', curIndex = 0, audioCtx = null, bgmTimer = null;
+let curLearn='kakko', curCh='picture', audioCtx=null, bgmTimer=null, melIdx=0;
+const MELODY = [261.6, 329.6, 392.0, 329.6, 293.7, 349.2, 440.0, 349.2];
 
-function saveState(){
-  localStorage.setItem('mp2_state', JSON.stringify(state));
-  ['starCount','progStars'].forEach(id => { const el=document.getElementById(id); if(el) el.textContent = state.stars; });
-  const pp = document.getElementById('progPoints'); if(pp) pp.textContent = state.points;
-  const pq = document.getElementById('progQuizzes'); if(pq) pq.textContent = state.quizzes;
-  const ps = document.getElementById('progStreak'); if(ps) ps.textContent = state.streak;
-  renderBadges();
+function save(){
+  localStorage.setItem('mp_all_v1', JSON.stringify(state));
+  document.getElementById('ptsVal').textContent = state.pts;
+  document.getElementById('streakVal').textContent = state.streak;
+
+  const rb = document.getElementById('rewardBar');
+  const rt = document.getElementById('rewardTxt');
+  if(rb && rt){
+    const p = state.pts;
+    const target = p < 100 ? 100 : (p < 200 ? 200 : 500);
+    rb.style.width = Math.min(100, Math.round((p / target) * 100)) + '%';
+    rt.textContent = p < 100 ? `${100 - p} પોઇન્ટ બાકી (પહેલું ઇનામ 🎁)` :
+                     p < 200 ? `${200 - p} પોઇન્ટ બાકી (ગોલ્ડ મેડલ 🥇)` :
+                     p < 500 ? `${500 - p} પોઇન્ટ બાકી (સુપર ચેમ્પિયન 👑)` :
+                     `તમે સુપર ચેમ્પિયન છો! 👑`;
+  }
+  renderChallenges();
 }
 
-function initAudio(){
-  if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-  if(audioCtx.state === 'suspended') audioCtx.resume();
+function setLang(l){
+  state.lang = l; sfx(520);
+  ['gu','hi','en'].forEach(k=>document.getElementById('lb-'+k).classList.toggle('active', k===l));
+  document.getElementById('appTitle').textContent = l==='gu'?'મસ્તી પાઠશાળા':(l==='hi'?'मस्ती पाठशाला':'Masti Pathshala');
+  document.getElementById('whoLbl').textContent = l==='gu'?'કોણ રમે છે?':(l==='hi'?'कौन खेल रहा है?':'Who is playing?');
+  document.getElementById('ptsLbl').textContent = l==='gu'?'પોઇન્ટ':(l==='hi'?'पॉइंट':'Points');
+  document.getElementById('dayLbl').textContent = l==='gu'?'દિવસ':(l==='hi'?'दिन':'Days');
+  document.getElementById('dailyBtn').textContent = l==='gu'?'🎯 આજની ચેલેન્જ':(l==='hi'?'🎯 आज की चुनौती':'🎯 Daily Challenge');
+  save();
 }
 
-function playTone(freq, dur=0.14, type='sine', vol=0.16){
-  if(state.muted) return;
+function setAv(av, btn){
+  state.av = av; sfx(520);
+  document.querySelectorAll('.av-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active'); save();
+}
+
+function sfx(freq=500, dur=0.1, type='triangle'){
   try {
-    initAudio();
-    const o = audioCtx.createOscillator();
-    const g = audioCtx.createGain();
-    o.type = type; o.frequency.value = freq;
-    g.gain.setValueAtTime(vol * (state.vol || 1), audioCtx.currentTime);
-    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if(audioCtx.state === 'suspended') audioCtx.resume();
+    const o=audioCtx.createOscillator(), g=audioCtx.createGain();
+    o.type=type; o.frequency.value=freq;
+    g.gain.setValueAtTime(0.11, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime+dur);
     o.connect(g); g.connect(audioCtx.destination);
-    o.start(); o.stop(audioCtx.currentTime + dur);
+    o.start(); o.stop(audioCtx.currentTime+dur);
   } catch(e){}
 }
-function sfxClick(){ playTone(520, 0.08, 'triangle', 0.14); }
-function sfxCorrect(){ playTone(587, 0.12, 'sine', 0.18); setTimeout(()=>playTone(880, 0.2, 'sine', 0.18), 110); }
-function sfxWrong(){ playTone(200, 0.22, 'sawtooth', 0.1); }
 
-// Soft built-in kids background music loop (no external mp3 needed!)
-const MELODY = [261.6, 329.6, 392.0, 329.6, 293.7, 349.2, 440.0, 349.2, 329.6, 392.0, 523.3, 392.0, 293.7, 349.2, 392.0, 0];
-let melIdx = 0;
-function startMusic(){
-  if(bgmTimer) clearInterval(bgmTimer);
-  if(!state.musicOn || state.muted) return;
-  bgmTimer = setInterval(()=>{
-    if(!state.musicOn || state.muted) return;
-    const f = MELODY[melIdx % MELODY.length];
-    if(f > 0) playTone(f, 0.35, 'sine', 0.045);
-    melIdx++;
-  }, 480);
-}
 function toggleMusic(){
   state.musicOn = !state.musicOn;
-  document.getElementById('musicBtn').textContent = state.musicOn ? 'ON 🎵' : 'OFF 🔇';
-  saveState();
+  document.getElementById('musBtn').textContent = state.musicOn ? '🎵 ON' : '🔇 OFF';
   if(state.musicOn) startMusic(); else if(bgmTimer) clearInterval(bgmTimer);
+  save();
+}
+function startMusic(){
+  if(bgmTimer) clearInterval(bgmTimer);
+  if(!state.musicOn) return;
+  bgmTimer = setInterval(()=>{
+    if(!state.musicOn) return;
+    sfx(MELODY[melIdx % MELODY.length], 0.25, 'sine'); melIdx++;
+  }, 550);
 }
 
-function speak(text, langOverride){
-  if(state.muted) return;
+function speak(text){
+  const msg = String(text);
+  const lc = state.lang==='hi'?'hi-IN':(state.lang==='en'?'en-IN':'gu-IN');
   try {
-    if(!('speechSynthesis' in window)) return;
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    const l = langOverride || state.lang;
-    u.lang = l === 'hi' ? 'hi-IN' : (l === 'gu' ? 'gu-IN' : 'en-US');
-    u.rate = 0.85;
-    u.pitch = 1.15;
-    u.volume = state.vol !== undefined ? state.vol : 1;
-    window.speechSynthesis.speak(u);
+    if(window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.TextToSpeech){
+      window.Capacitor.Plugins.TextToSpeech.speak({text:msg, lang:lc, rate:0.88, pitch:1.05});
+      return;
+    }
+  } catch(e){}
+  try {
+    if('speechSynthesis' in window){
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(msg);
+      u.lang = lc; u.rate = 0.88; u.pitch = 1.1;
+      window.speechSynthesis.speak(u);
+    }
   } catch(e){}
 }
 
 function toast(msg){
   const t = document.getElementById('toast');
   t.textContent = msg; t.style.display = 'block';
-  clearTimeout(t._tm);
-  t._tm = setTimeout(()=>t.style.display='none', 1800);
+  clearTimeout(t._t); t._t = setTimeout(()=>t.style.display='none', 1300);
 }
-
-function startApp(){
-  document.getElementById('splash').style.display = 'none';
-  try {
-    document.getElementById('muteBtn').textContent = state.muted ? '🔇' : '🔊';
-    document.getElementById('musicBtn').textContent = state.musicOn ? 'ON 🎵' : 'OFF 🔇';
-    setLang(state.lang || 'en');
-    saveState();
-    initAudio();
-    sfxClick();
-    startMusic();
-    speak('Welcome to Masti Pathshala', 'en');
-  } catch(e){}
+function setTeacher(msg){ document.getElementById('teacherMsg').textContent = msg; }
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
 }
+function goHome(){ sfx(420); showScreen('screen-home'); }
 
-function setLang(l){
-  state.lang = l; sfxClick(); saveState();
-  ['en','hi','gu'].forEach(k=>{
-    const el = document.getElementById('lang-'+k);
-    if(el) el.classList.toggle('active', k === l);
-  });
-  document.getElementById('greeting').textContent = UI[l].hello;
-  document.getElementById('dailyText').textContent = UI[l].daily;
-  renderModes();
-}
-
-function renderModes(){
-  const g = document.getElementById('modeGrid');
-  g.innerHTML = MODES.map(m => `
-    <div class="mode-card" style="background:${m.bg}" onclick="openMode('${m.id}','${m.act}')">
-      <span class="mode-icon">${m.icon}</span>
-      <span class="mode-title">${m.title[state.lang]}</span>
-    </div>
-  `).join('');
-}
-
-function renderBadges(){
-  const g = document.getElementById('badgeGrid');
-  if(!g) return;
-  g.innerHTML = UI[state.lang].badges.map(b => {
-    const ok = state.stars >= b.req;
-    return `<div class="mode-card" style="opacity:${ok?1:0.45}">
-      <span class="mode-icon">${b.icon}</span>
-      <span class="mode-title">${b.t}</span>
+function renderChallenges(){
+  document.getElementById('challengeList').innerHTML = CHALLENGES.map(c => {
+    const p = state.prog[c.id] || 0;
+    const pct = Math.min(100, Math.round((p/c.max)*100));
+    return `<div class="ch-card" style="--bar:${c.bar}" onclick="openChallenge('${c.id}')">
+      <div class="ch-icon">${c.icon}</div>
+      <div class="ch-info">
+        <div class="ch-title">${c.title[state.lang]} (${p}/${c.max})</div>
+        <div class="ch-prog"><div class="ch-fill" style="width:${pct}%"></div></div>
+      </div>
     </div>`;
   }).join('');
 }
 
-function toggleMute(){
-  state.muted = !state.muted;
-  document.getElementById('muteBtn').textContent = state.muted ? '🔇' : '🔊';
-  saveState();
-  if(!state.muted && state.musicOn) startMusic();
-}
-
-function setVolume(v){ state.vol = parseFloat(v); saveState(); }
-
-function claimDaily(){
-  const today = new Date().toDateString();
-  if(state.lastDaily === today){ toast('Already claimed today! ✅'); return; }
-  state.lastDaily = today; state.streak++;
-  addReward(5, 50);
-  sfxCorrect();
-  toast('+5 Stars Daily Reward! 🎁');
-}
-
-function resetProgress(){
-  if(confirm('Reset all progress?')){ localStorage.removeItem('mp2_state'); location.reload(); }
-}
-
-function showTab(tab, btn){
-  sfxClick();
-  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
-  document.getElementById('screen-'+tab).classList.add('active');
-  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
-  if(btn) btn.classList.add('active');
-  document.getElementById('backBtn').style.display = tab === 'home' ? 'none' : 'grid';
-}
-
-function goHome(){ showTab('home', document.querySelectorAll('.nav-item')[0]); }
-
-function openMode(id, act){
-  sfxClick(); curMode = id; curIndex = 0;
-  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
-  document.getElementById('backBtn').style.display = 'grid';
-  if(act === 'learn'){
-    document.getElementById('screen-learn').classList.add('active');
-    renderLearn();
-  } else if(act === 'nums'){
-    document.getElementById('screen-learn').classList.add('active');
-    renderNumbers();
-  } else {
-    document.getElementById('screen-game').classList.add('active');
-    if(act === 'quiz') renderQuiz();
-    else if(act === 'count') renderCountGame();
-    else if(act === 'memory') renderMemory();
-  }
-}
-
-function renderLearn(){
-  const list = DATA[curMode];
-  const item = list[curIndex];
-  const isLangList = (curMode === 'en' || curMode === 'hi' || curMode === 'gu');
-  const title = isLangList ? item.n : item[state.lang];
-  const symbol = isLangList ? `<div class="big-symbol">${item.s}</div>` : '';
-  const listenText = UI[state.lang].listen;
-  document.getElementById('learnContainer').innerHTML = `
-    <div class="learn-card">
-      <div style="font-weight:800; color:#636E72;">${curIndex+1} / ${list.length}</div>
-      ${symbol}
-      <div class="big-emoji">${item.e}</div>
-      <div class="item-label">${title}</div>
-      <div class="nav-row">
-        <button class="btn-3d" style="background:#4ECDC4" onclick="prevItem()">⬅️</button>
-        <button class="btn-3d" style="background:#FF6B6B" onclick="speakCurrent()">🔊 ${listenText}</button>
-        <button class="btn-3d" style="background:#00B894" onclick="nextItem()">➡️</button>
-      </div>
-    </div>
-  `;
-  speakCurrent();
-}
-
-function speakCurrent(){
-  const item = DATA[curMode][curIndex];
-  if(curMode === 'en' || curMode === 'hi' || curMode === 'gu'){
-    speak(item.say, curMode);
-  } else if(curMode === 'animals'){
-    const name = item[state.lang];
-    speak(state.lang === 'en' ? `${name}, sound is ${item.sound}` : name, state.lang);
-  } else {
-    speak(item[state.lang], state.lang);
-  }
-}
-
-function nextItem(){
-  sfxClick();
-  curIndex = (curIndex + 1) % DATA[curMode].length;
-  addReward(0, 2);
-  renderLearn();
-}
-function prevItem(){
-  sfxClick();
-  curIndex = (curIndex - 1 + DATA[curMode].length) % DATA[curMode].length;
-  renderLearn();
-}
-
-function renderNumbers(){
-  const btns = [];
-  for(let i=1; i<=100; i++){
-    btns.push(`<button class="num-btn" id="nb-${i}" onclick="pickNum(${i})">${i}</button>`);
-  }
-  document.getElementById('learnContainer').innerHTML = `
-    <div class="num-preview">
-      <div class="num-preview-big" id="numBig">1</div>
-      <div class="num-preview-txt" id="numTxt">${UI[state.lang].numHint}</div>
-    </div>
-    <h3 style="text-align:center; margin:6px 0;">${UI[state.lang].tapNum} 🔊</h3>
-    <div class="num-grid">${btns.join('')}</div>
-  `;
-}
-
-function pickNum(n){
-  playTone(400 + (n % 12) * 35, 0.12, 'triangle', 0.15);
-  document.querySelectorAll('.num-btn.active').forEach(b=>b.classList.remove('active'));
-  const btn = document.getElementById('nb-'+n);
-  if(btn) btn.classList.add('active');
-  document.getElementById('numBig').textContent = n;
-  document.getElementById('numTxt').textContent = `${n}`;
-  speak(String(n), state.lang);
-}
-
-function addReward(s, p){ state.stars += s; state.points += p; saveState(); }
-
-function renderQuiz(){
-  const pool = [...DATA.animals, ...DATA.fruits, ...DATA.colors, ...DATA.shapes];
-  const ans = pool[Math.floor(Math.random()*pool.length)];
-  const opts = [ans];
-  while(opts.length < 4){
-    const r = pool[Math.floor(Math.random()*pool.length)];
-    if(!opts.includes(r)) opts.push(r);
-  }
-  opts.sort(()=>Math.random()-0.5);
-  const ansName = ans[state.lang];
-  document.getElementById('gameContainer').innerHTML = `
-    <div class="learn-card">
-      <h3>${UI[state.lang].whichOne} ${ansName}?</h3>
-      <div style="font-size:64px; margin:10px 0;">❓</div>
-      <div class="quiz-options">
-        ${opts.map(o=>`<button class="opt-btn" onclick="checkQuiz(this,'${o[state.lang]}','${ansName}')">
-          <div style="font-size:38px;">${o.e}</div>
-          <div style="font-size:15px; margin-top:4px;">${o[state.lang]}</div>
-        </button>`).join('')}
-      </div>
-    </div>
-  `;
-  speak(`${UI[state.lang].whichOne} ${ansName}`, state.lang);
-}
-
-function checkQuiz(btn, c, a){
-  if(c === a){
-    btn.classList.add('correct'); sfxCorrect();
-    state.quizzes++; addReward(2, 20);
-    toast('Great Job! ⭐ +2');
-    setTimeout(()=>{ if(curMode==='quiz') renderQuiz(); else renderCountGame(); }, 900);
-  } else {
-    btn.classList.add('wrong'); sfxWrong();
-    toast('Try again!');
-  }
-}
-
-function renderCountGame(){
-  const n = Math.floor(Math.random()*8)+1;
-  const emojis = ['🍎','⭐','🎈','🚗','🐶','🌸'];
-  const em = emojis[Math.floor(Math.random()*emojis.length)];
-  const opts = [n];
-  while(opts.length < 4){
-    const r = Math.floor(Math.random()*9)+1;
-    if(!opts.includes(r)) opts.push(r);
-  }
-  opts.sort(()=>Math.random()-0.5);
-  document.getElementById('gameContainer').innerHTML = `
-    <div class="learn-card">
-      <h3>${UI[state.lang].howMany}</h3>
-      <div style="font-size:44px; margin:14px 0; line-height:1.3;">${em.repeat(n)}</div>
-      <div class="quiz-options">
-        ${opts.map(o=>`<button class="opt-btn" onclick="checkQuiz(this,'${o}','${n}')">${o}</button>`).join('')}
-      </div>
-    </div>
-  `;
-  speak(UI[state.lang].howMany, state.lang);
-}
-
-let mF=null, mL=false, mM=0;
-function renderMemory(){
-  const d = ['🦁','🍎','🚗','⭐','🎈','🐶'];
-  const deck = [...d, ...d].sort(()=>Math.random()-0.5);
-  mF = null; mL = false; mM = 0;
-  document.getElementById('gameContainer').innerHTML = `
-    <div class="learn-card">
-      <h3>${UI[state.lang].findPairs}</h3>
-      <div class="mem-grid">
-        ${deck.map(ic=>`<div class="mem-card" data-ic="${ic}" onclick="flipMem(this)">?</div>`).join('')}
-      </div>
-    </div>
-  `;
-}
-
-function flipMem(el){
-  if(mL || el.classList.contains('open') || el.classList.contains('matched')) return;
-  sfxClick();
-  el.classList.add('open');
-  el.textContent = el.dataset.ic;
-  if(!mF){
-    mF = el;
-  } else {
-    mL = true;
-    if(mF.dataset.ic === el.dataset.ic){
-      sfxCorrect();
-      mF.classList.add('matched');
-      el.classList.add('matched');
-      mM++;
-      mF = null;
-      mL = false;
-      if(mM === 6){
-        addReward(3, 30);
-        toast(UI[state.lang].allMatched);
-        setTimeout(renderMemory, 1500);
-      }
-    } else {
-      sfxWrong();
-      setTimeout(()=>{
-        mF.classList.remove('open');
-        el.classList.remove('open');
-        mF.textContent = '?';
-        el.textContent = '?';
-        mF = null;
-        mL = false;
-      }, 650);
-    }
-  }
-}
-</script>
-</body>
-</html>
+function openLearn(type){
+  sfx(500); curLearn = type; showScreen('screen-learn');
+  const body = document.getElementById('learnBody');
+  const title = document.getElementById('learnTitle');
+  const l = state.lang;
+  if(type==='kakko'){
+    title.textContent='🔤 કક્કો';
+    body.innerHTML=`<div class="item-grid-3">${KAKKO.map(x=>
+      `<div class="item-tile" onclick="sfx(560);speak('${x.l} ${x.w}')">
+        <div class="tile-big">${x.l}</div><div class="tile-emoji">${x.e}</div>
+      </div>`).join('')}</div>`;
+  } else if(type==='animals'){
+    title.textContent=l==='gu'?'🐶 પ્રાણીઓ':(l==='hi'?'🐶 जानवर':'🐶 Animals');
+    body.innerHTML=`<div class="item-grid-3">${ANIMALS.map(x=>
+      `<div class="item-tile" onclick="sfx(560);speak('${x[l]}')">
+        <div class="tile-emoji">${x.e}</div><div class="tile-lbl">${x[l]}</div>
+      </div>`).join('')}</div>`;
+  } else if(type==='colors'){
+    title.textContent=l==='gu'?'🌈 રંગ':(l==='hi'?'🌈 रंग':'🌈 Colors');
+    body.innerHTML=`<div class="item-grid-3">${COLORS.map(x=>
+      `<div 
