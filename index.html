@@ -7,83 +7,155 @@
 <title>મસ્તી પાઠશાળા</title>
 <style>
   :root {
-    --bg: #0D2235; --card: #16324A; --card-2: #1E3F5B;
-    --yellow: #FFD23F; --yellow-shadow: #C79B00;
-    --orange: #FF8C1A; --orange-shadow: #C46000;
-    --text: #FFFFFF; --green: #22C55E; --red: #EF4444;
+    --bg: #0D2235;
+    --card: #16324A;
+    --card-2: #1E3F5B;
+    --yellow: #FFD23F;
+    --yellow-shadow: #C79B00;
+    --orange: #FF8C1A;
+    --orange-shadow: #C46000;
+    --text: #FFFFFF;
+    --green: #22C55E;
+    --red: #EF4444;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
   body {
-    margin: 0; font-family: 'Noto Sans Gujarati', 'Segoe UI', system-ui, sans-serif;
-    background: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden;
+    margin: 0;
+    font-family: 'Noto Sans Gujarati', 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
   }
   .screen { display: none; padding: 14px; max-width: 480px; margin: 0 auto; padding-bottom: 40px; }
   .screen.active { display: block; }
   .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; gap: 8px; }
   .btn-back {
-    background: var(--orange); color: #fff; border: none; border-radius: 14px;
-    padding: 10px 14px; font-size: 15px; font-weight: 800; cursor: pointer;
-    box-shadow: 0 4px 0 var(--orange-shadow); display: inline-flex; align-items: center; gap: 6px;
+    background: var(--orange);
+    color: #fff;
+    border: none;
+    border-radius: 14px;
+    padding: 10px 14px;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--orange-shadow);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
   }
   .btn-back:active { transform: translateY(2px); }
   .level-badge { font-size: 16px; font-weight: 800; color: #E2ECF5; }
 
   .hero { text-align: center; padding: 6px 0; }
   .logo-box {
-    width: 92px; height: 92px; margin: 0 auto 8px; border-radius: 24px;
+    width: 92px;
+    height: 92px;
+    margin: 0 auto 8px;
+    border-radius: 24px;
     background: linear-gradient(135deg, #2563EB, #38BDF8);
-    display: grid; place-items: center; font-size: 52px; overflow: hidden;
-    box-shadow: 0 8px 24px rgba(37,99,235,0.45); border: 3px solid rgba(255,255,255,0.25);
+    display: grid;
+    place-items: center;
+    font-size: 52px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(37,99,235,0.45);
+    border: 3px solid rgba(255,255,255,0.25);
   }
   .logo-box img { width: 100%; height: 100%; object-fit: cover; }
   .app-title { font-size: 28px; font-weight: 900; margin: 0 0 10px; }
 
   .lang-row { display: flex; justify-content: center; gap: 8px; margin-bottom: 12px; }
   .lang-btn {
-    background: var(--card); color: #fff; border: 2px solid #2A4F6E;
-    border-radius: 12px; padding: 7px 14px; font-weight: 800; font-size: 14px; cursor: pointer;
+    background: var(--card);
+    color: #fff;
+    border: 2px solid #2A4F6E;
+    border-radius: 12px;
+    padding: 7px 14px;
+    font-weight: 800;
+    font-size: 14px;
+    cursor: pointer;
   }
   .lang-btn.active { background: var(--yellow); color: #1E293B; border-color: var(--yellow); }
 
   .avatar-row { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 12px; font-size: 14px; font-weight: 700; }
   .av-btn {
-    width: 42px; height: 42px; border-radius: 50%; border: 2px solid transparent;
-    background: var(--card-2); font-size: 22px; cursor: pointer; display: grid; place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    background: var(--card-2);
+    font-size: 22px;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
   }
   .av-btn.active { background: #fff; border-color: var(--yellow); transform: scale(1.08); }
 
   .stats-row { display: flex; justify-content: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
   .pill {
-    background: var(--card); border: 1.5px solid #2A4F6E; border-radius: 999px;
-    padding: 7px 14px; font-weight: 800; font-size: 14px;
+    background: var(--card);
+    border: 1.5px solid #2A4F6E;
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-weight: 800;
+    font-size: 14px;
   }
 
   .reward-box {
-    background: var(--card); border: 2px solid var(--yellow); border-radius: 16px;
-    padding: 12px; text-align: center; margin-bottom: 12px; font-weight: 800; font-size: 15px;
+    background: var(--card);
+    border: 2px solid var(--yellow);
+    border-radius: 16px;
+    padding: 12px;
+    text-align: center;
+    margin-bottom: 12px;
+    font-weight: 800;
+    font-size: 15px;
   }
   .reward-track { height: 8px; background: #0B1B2A; border-radius: 99px; overflow: hidden; margin-top: 8px; }
   .reward-fill { height: 100%; background: var(--yellow); width: 0%; transition: width 0.3s; }
 
   .btn-yellow {
-    width: 100%; background: var(--yellow); color: #1E293B; border: none; border-radius: 18px;
-    padding: 14px; font-size: 17px; font-weight: 900; cursor: pointer; margin-bottom: 12px;
+    width: 100%;
+    background: var(--yellow);
+    color: #1E293B;
+    border: none;
+    border-radius: 18px;
+    padding: 14px;
+    font-size: 17px;
+    font-weight: 900;
+    cursor: pointer;
+    margin-bottom: 12px;
     box-shadow: 0 5px 0 var(--yellow-shadow);
   }
   .btn-yellow:active { transform: translateY(2px); }
 
   .cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
   .cat-card {
-    background: var(--card); border: 1.5px solid #234766; border-radius: 16px;
-    padding: 14px 8px; text-align: center; font-size: 16px; font-weight: 800;
-    cursor: pointer; box-shadow: 0 4px 0 #081623;
+    background: var(--card);
+    border: 1.5px solid #234766;
+    border-radius: 16px;
+    padding: 14px 8px;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #081623;
   }
   .cat-card:active { transform: translateY(2px); }
 
   .ch-card {
-    background: var(--card); border: 1.5px solid #234766; border-radius: 16px;
-    padding: 13px; margin-bottom: 10px; cursor: pointer; position: relative; overflow: hidden;
-    display: flex; align-items: center; gap: 12px; box-shadow: 0 4px 0 #081623;
+    background: var(--card);
+    border: 1.5px solid #234766;
+    border-radius: 16px;
+    padding: 13px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 4px 0 #081623;
   }
   .ch-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--bar, #FF6B6B); }
   .ch-icon { font-size: 26px; }
@@ -95,8 +167,13 @@
   .learn-title { text-align: center; font-size: 22px; font-weight: 900; margin: 4px 0 12px; }
   .item-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
   .item-tile {
-    background: var(--card); border: 2px solid #234766; border-radius: 18px;
-    padding: 14px 6px; text-align: center; cursor: pointer; box-shadow: 0 4px 0 #081623;
+    background: var(--card);
+    border: 2px solid #234766;
+    border-radius: 18px;
+    padding: 14px 6px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #081623;
   }
   .tile-big { font-size: 30px; font-weight: 900; margin-bottom: 4px; }
   .tile-emoji { font-size: 38px; line-height: 1.1; }
@@ -106,14 +183,27 @@
 
   .num-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
   .num-tile {
-    background: var(--card); border: 2px solid #234766; border-radius: 14px;
-    padding: 12px 4px; text-align: center; font-size: 20px; font-weight: 900; cursor: pointer;
+    background: var(--card);
+    border: 2px solid #234766;
+    border-radius: 14px;
+    padding: 12px 4px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: 900;
+    cursor: pointer;
   }
   .num-tile:active { background: var(--yellow); color: #1E293B; }
 
   .teacher-card {
-    background: var(--card); border: 2px solid #284D6E; border-radius: 22px;
-    padding: 12px 14px; display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 16px;
+    background: var(--card);
+    border: 2px solid #284D6E;
+    border-radius: 22px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 16px;
   }
   .teacher-av { font-size: 38px; }
   .teacher-msg { font-size: 17px; font-weight: 800; }
@@ -122,36 +212,70 @@
   .q-big { text-align: center; font-size: 48px; font-weight: 900; margin: 6px 0 16px; }
   .opts-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
   .opt-card {
-    border: none; border-radius: 22px; padding: 20px 10px; text-align: center;
-    cursor: pointer; font-size: 28px; font-weight: 900; color: #1E293B;
-    box-shadow: 0 5px 0 rgba(0,0,0,0.22); min-height: 104px;
-    display: flex; align-items: center; justify-content: center;
+    border: none;
+    border-radius: 22px;
+    padding: 20px 10px;
+    text-align: center;
+    cursor: pointer;
+    font-size: 28px;
+    font-weight: 900;
+    color: #1E293B;
+    box-shadow: 0 5px 0 rgba(0,0,0,0.22);
+    min-height: 104px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
-  .opt-c0 { background: #FEF3A3; } .opt-c1 { background: #FFD6E0; }
-  .opt-c2 { background: #D1F7DC; } .opt-c3 { background: #E3DBFF; }
+  .opt-c0 { background: #FEF3A3; }
+  .opt-c1 { background: #FFD6E0; }
+  .opt-c2 { background: #D1F7DC; }
+  .opt-c3 { background: #E3DBFF; }
   .opt-card.correct { background: #4ADE80 !important; }
   .opt-card.wrong { background: #334155 !important; opacity: 0.6; }
 
   .mem-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
   .mem-card {
-    aspect-ratio: 1 / 1; background: var(--card); border: 2px solid #2A4F6E;
-    border-radius: 18px; display: grid; place-items: center; font-size: 36px;
-    color: #EF4444; font-weight: 900; cursor: pointer;
+    aspect-ratio: 1 / 1;
+    background: var(--card);
+    border: 2px solid #2A4F6E;
+    border-radius: 18px;
+    display: grid;
+    place-items: center;
+    font-size: 36px;
+    color: #EF4444;
+    font-weight: 900;
+    cursor: pointer;
   }
   .mem-card.open, .mem-card.matched { background: #264B6B; color: #fff; border-color: var(--yellow); }
 
   .lvl-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
   .lvl-btn {
-    background: var(--card); border: 2px solid #234766; border-radius: 14px;
-    padding: 12px 0; text-align: center; font-size: 16px; font-weight: 900; color: #64748B; cursor: pointer;
+    background: var(--card);
+    border: 2px solid #234766;
+    border-radius: 14px;
+    padding: 12px 0;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 900;
+    color: #64748B;
+    cursor: pointer;
   }
   .lvl-btn.done { background: #14532D; border-color: #22C55E; color: #fff; }
   .lvl-btn.cur { background: #1D4ED8; border-color: #60A5FA; color: #fff; }
 
   #toast {
-    position: fixed; top: 18px; left: 50%; transform: translateX(-50%);
-    background: var(--yellow); color: #1E293B; padding: 10px 20px; border-radius: 999px;
-    font-weight: 900; font-size: 16px; display: none; z-index: 999;
+    position: fixed;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--yellow);
+    color: #1E293B;
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-weight: 900;
+    font-size: 16px;
+    display: none;
+    z-index: 999;
   }
 </style>
 </head>
@@ -234,7 +358,7 @@
 </div>
 
 <script>
-const KAKKO = [
+var KAKKO = [
   {l:'ક', e:'🍌', w:'કેળું'}, {l:'ખ', e:'🚚', w:'ખટારો'}, {l:'ગ', e:'🐄', w:'ગાય'},
   {l:'ઘ', e:'🏠', w:'ઘર'}, {l:'ચ', e:'🐦', w:'ચકલી'}, {l:'છ', e:'☂️', w:'છત્રી'},
   {l:'જ', e:'🚢', w:'જહાજ'}, {l:'ઝ', e:'🚩', w:'ઝંડો'}, {l:'ટ', e:'🍅', w:'ટામેટું'},
@@ -243,37 +367,37 @@ const KAKKO = [
   {l:'બ', e:'🐐', w:'બકરી'}, {l:'મ', e:'🐟', w:'માછલી'}, {l:'ર', e:'🚗', w:'રથ'},
   {l:'લ', e:'🧄', w:'લસણ'}, {l:'સ', e:'🐰', w:'સસલું'}, {l:'હ', e:'🐘', w:'હાથી'}
 ];
-const ANIMALS = [
+var ANIMALS = [
   {e:'🐶', gu:'કૂતરો', hi:'कुत्ता', en:'Dog'}, {e:'🐱', gu:'બિલાડી', hi:'बिल्ली', en:'Cat'},
   {e:'🐄', gu:'ગાય', hi:'गाय', en:'Cow'}, {e:'🐐', gu:'બકરી', hi:'बकरी', en:'Goat'},
   {e:'🐴', gu:'ઘોડો', hi:'घोड़ा', en:'Horse'}, {e:'🐘', gu:'હાથી', hi:'हाथी', en:'Elephant'},
   {e:'🦁', gu:'સિંહ', hi:'शेर', en:'Lion'}, {e:'🐒', gu:'વાંદરો', hi:'बंदर', en:'Monkey'},
   {e:'🐸', gu:'દેડકો', hi:'मेंढक', en:'Frog'}, {e:'🦆', gu:'બતક', hi:'बत्तख', en:'Duck'}
 ];
-const COLORS = [
+var COLORS = [
   {gu:'લાલ', hi:'लाल', en:'Red', c:'#EF4444'}, {gu:'વાદળી', hi:'नीला', en:'Blue', c:'#2563EB'},
   {gu:'લીલો', hi:'हरा', en:'Green', c:'#22C55E'}, {gu:'પીળો', hi:'पीला', en:'Yellow', c:'#FACC15'},
   {gu:'નારંગી', hi:'नारंगी', en:'Orange', c:'#F97316'}, {gu:'જાંબલી', hi:'बैंगनी', en:'Purple', c:'#9333EA'}
 ];
-const SHAPES = [
+var SHAPES = [
   {gu:'વર્તુળ', hi:'गोला', en:'Circle', svg:'<circle cx="50" cy="50" r="42"/>'},
   {gu:'ચોરસ', hi:'वर्ग', en:'Square', svg:'<rect x="12" y="12" width="76" height="76" rx="6"/>'},
   {gu:'ત્રિકોણ', hi:'त्रिभुज', en:'Triangle', svg:'<polygon points="50,10 90,86 10,86"/>'},
   {gu:'તારો', hi:'तारा', en:'Star', svg:'<polygon points="50,6 63,36 96,38 71,60 79,92 50,74 21,92 29,60 4,38 37,36"/>'}
 ];
-const ABCD = [
+var ABCD = [
   {l:'A', e:'🍎', w:'Apple'}, {l:'B', e:'⚽', w:'Ball'}, {l:'C', e:'🐱', w:'Cat'},
   {l:'D', e:'🐶', w:'Dog'}, {l:'E', e:'🐘', w:'Elephant'}, {l:'F', e:'🐟', w:'Fish'},
   {l:'G', e:'🍇', w:'Grapes'}, {l:'H', e:'🏠', w:'House'}, {l:'L', e:'🦁', w:'Lion'},
   {l:'M', e:'🥭', w:'Mango'}, {l:'S', e:'☀️', w:'Sun'}
 ];
-const PAIRS = [
+var PAIRS = [
   {q:'જાડું', a:'પાતળું', o:['પાછળ','પાતળું','જૂનું','ટૂંકું']},
   {q:'મોટું', a:'નાનું', o:['ઊંચું','નાનું','કાળું','નવું']},
   {q:'દિવસ', a:'રાત', o:['રાત','સવાર','સાંજ','ગરમ']},
   {q:'ગરમ', a:'ઠંડું', o:['મીઠું','ઠંડું','કડવું','લાલ']}
 ];
-const CHALLENGES = [
+var CHALLENGES = [
   {id:'picture', icon:'🖼️', title:{gu:'ચિત્ર ઓળખો',hi:'चित्र पहचानो',en:'Identify Picture'}, max:100, bar:'#FF4D6D'},
   {id:'count', icon:'🔢', title:{gu:'ગણતરી',hi:'गिनती',en:'Counting Game'}, max:100, bar:'#38BDF8'},
   {id:'kakko', icon:'🔤', title:{gu:'ક ખ ગ',hi:'क ख ग',en:'Gujarati Quiz'}, max:52, bar:'#60A5FA'},
@@ -282,35 +406,41 @@ const CHALLENGES = [
   {id:'abcd', icon:'🅰️', title:{gu:'A B C D',hi:'A B C D',en:'ABC Quiz'}, max:52, bar:'#F472B6'}
 ];
 
-let state = JSON.parse(localStorage.getItem('mp_all_v1')) || {
-  pts:0, streak:0, av:'🐰', lang:'gu', musicOn:true,
-  prog:{picture:0, count:0, kakko:0, puzzle:0, match:0, abcd:0}
-};
-let curLearn='kakko', curCh='picture', audioCtx=null, bgmTimer=null, melIdx=0;
-const MELODY = [261.6, 329.6, 392.0, 329.6, 293.7, 349.2, 440.0, 349.2];
+var state = {pts:0, streak:0, av:'🐰', lang:'gu', musicOn:true, prog:{picture:0, count:0, kakko:0, puzzle:0, match:0, abcd:0}};
+try {
+  var saved = localStorage.getItem('mp_all_v1');
+  if(saved) state = JSON.parse(saved);
+} catch(e){}
+
+var curLearn='kakko', curCh='picture', audioCtx=null, bgmTimer=null, melIdx=0;
+var MELODY = [261.6, 329.6, 392.0, 329.6, 293.7, 349.2, 440.0, 349.2];
 
 function save(){
-  localStorage.setItem('mp_all_v1', JSON.stringify(state));
+  try { localStorage.setItem('mp_all_v1', JSON.stringify(state)); } catch(e){}
   document.getElementById('ptsVal').textContent = state.pts;
   document.getElementById('streakVal').textContent = state.streak;
 
-  const rb = document.getElementById('rewardBar');
-  const rt = document.getElementById('rewardTxt');
+  var rb = document.getElementById('rewardBar');
+  var rt = document.getElementById('rewardTxt');
   if(rb && rt){
-    const p = state.pts;
-    const target = p < 100 ? 100 : (p < 200 ? 200 : 500);
+    var p = state.pts;
+    var target = p < 100 ? 100 : (p < 200 ? 200 : 500);
     rb.style.width = Math.min(100, Math.round((p / target) * 100)) + '%';
-    rt.textContent = p < 100 ? `${100 - p} પોઇન્ટ બાકી (પહેલું ઇનામ 🎁)` :
-                     p < 200 ? `${200 - p} પોઇન્ટ બાકી (ગોલ્ડ મેડલ 🥇)` :
-                     p < 500 ? `${500 - p} પોઇન્ટ બાકી (સુપર ચેમ્પિયન 👑)` :
-                     `તમે સુપર ચેમ્પિયન છો! 👑`;
+    rt.textContent = p < 100 ? (100 - p) + ' પોઇન્ટ બાકી (પહેલું ઇનામ 🎁)' :
+                     p < 200 ? (200 - p) + ' પોઇન્ટ બાકી (ગોલ્ડ મેડલ 🥇)' :
+                     p < 500 ? (500 - p) + ' પોઇન્ટ બાકી (સુપર ચેમ્પિયન 👑)' :
+                     'તમે સુપર ચેમ્પિયન છો! 👑';
   }
   renderChallenges();
 }
 
 function setLang(l){
   state.lang = l; sfx(520);
-  ['gu','hi','en'].forEach(k=>document.getElementById('lb-'+k).classList.toggle('active', k===l));
+  var ks = ['gu','hi','en'];
+  for(var i=0; i<ks.length; i++){
+    var el = document.getElementById('lb-'+ks[i]);
+    if(el) el.classList.toggle('active', ks[i]===l);
+  }
   document.getElementById('appTitle').textContent = l==='gu'?'મસ્તી પાઠશાળા':(l==='hi'?'मस्ती पाठशाला':'Masti Pathshala');
   document.getElementById('whoLbl').textContent = l==='gu'?'કોણ રમે છે?':(l==='hi'?'कौन खेल रहा है?':'Who is playing?');
   document.getElementById('ptsLbl').textContent = l==='gu'?'પોઇન્ટ':(l==='hi'?'पॉइंट':'Points');
@@ -321,15 +451,17 @@ function setLang(l){
 
 function setAv(av, btn){
   state.av = av; sfx(520);
-  document.querySelectorAll('.av-btn').forEach(b=>b.classList.remove('active'));
+  var btns = document.querySelectorAll('.av-btn');
+  for(var i=0; i<btns.length; i++) btns[i].classList.remove('active');
   btn.classList.add('active'); save();
 }
 
-function sfx(freq=500, dur=0.1, type='triangle'){
+function sfx(freq, dur, type){
+  freq = freq || 500; dur = dur || 0.1; type = type || 'triangle';
   try {
     if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     if(audioCtx.state === 'suspended') audioCtx.resume();
-    const o=audioCtx.createOscillator(), g=audioCtx.createGain();
+    var o=audioCtx.createOscillator(), g=audioCtx.createGain();
     o.type=type; o.frequency.value=freq;
     g.gain.setValueAtTime(0.11, audioCtx.currentTime);
     g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime+dur);
@@ -347,15 +479,15 @@ function toggleMusic(){
 function startMusic(){
   if(bgmTimer) clearInterval(bgmTimer);
   if(!state.musicOn) return;
-  bgmTimer = setInterval(()=>{
+  bgmTimer = setInterval(function(){
     if(!state.musicOn) return;
     sfx(MELODY[melIdx % MELODY.length], 0.25, 'sine'); melIdx++;
   }, 550);
 }
 
 function speak(text){
-  const msg = String(text);
-  const lc = state.lang==='hi'?'hi-IN':(state.lang==='en'?'en-IN':'gu-IN');
+  var msg = String(text);
+  var lc = state.lang==='hi'?'hi-IN':(state.lang==='en'?'en-IN':'gu-IN');
   try {
     if(window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.TextToSpeech){
       window.Capacitor.Plugins.TextToSpeech.speak({text:msg, lang:lc, rate:0.88, pitch:1.05});
@@ -365,7 +497,7 @@ function speak(text){
   try {
     if('speechSynthesis' in window){
       window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(msg);
+      var u = new SpeechSynthesisUtterance(msg);
       u.lang = lc; u.rate = 0.88; u.pitch = 1.1;
       window.speechSynthesis.speak(u);
     }
@@ -373,49 +505,35 @@ function speak(text){
 }
 
 function toast(msg){
-  const t = document.getElementById('toast');
+  var t = document.getElementById('toast');
   t.textContent = msg; t.style.display = 'block';
-  clearTimeout(t._t); t._t = setTimeout(()=>t.style.display='none', 1300);
+  clearTimeout(t._t); t._t = setTimeout(function(){ t.style.display='none'; }, 1300);
 }
 function setTeacher(msg){ document.getElementById('teacherMsg').textContent = msg; }
 function showScreen(id){
-  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  var sc = document.querySelectorAll('.screen');
+  for(var i=0; i<sc.length; i++) sc[i].classList.remove('active');
   document.getElementById(id).classList.add('active');
 }
 function goHome(){ sfx(420); showScreen('screen-home'); }
 
 function renderChallenges(){
-  document.getElementById('challengeList').innerHTML = CHALLENGES.map(c => {
-    const p = state.prog[c.id] || 0;
-    const pct = Math.min(100, Math.round((p/c.max)*100));
-    return `<div class="ch-card" style="--bar:${c.bar}" onclick="openChallenge('${c.id}')">
-      <div class="ch-icon">${c.icon}</div>
-      <div class="ch-info">
-        <div class="ch-title">${c.title[state.lang]} (${p}/${c.max})</div>
-        <div class="ch-prog"><div class="ch-fill" style="width:${pct}%"></div></div>
-      </div>
-    </div>`;
-  }).join('');
+  var html = '';
+  for(var i=0; i<CHALLENGES.length; i++){
+    var c = CHALLENGES[i];
+    var p = (state.prog && state.prog[c.id]) || 0;
+    var pct = Math.min(100, Math.round((p/c.max)*100));
+    html += '<div class="ch-card" style="--bar:' + c.bar + '" onclick="openChallenge(\'' + c.id + '\')">' +
+      '<div class="ch-icon">' + c.icon + '</div>' +
+      '<div class="ch-info">' +
+        '<div class="ch-title">' + c.title[state.lang] + ' (' + p + '/' + c.max + ')</div>' +
+        '<div class="ch-prog"><div class="ch-fill" style="width:' + pct + '%"></div></div>' +
+      '</div></div>';
+  }
+  document.getElementById('challengeList').innerHTML = html;
 }
 
 function openLearn(type){
   sfx(500); curLearn = type; showScreen('screen-learn');
-  const body = document.getElementById('learnBody');
-  const title = document.getElementById('learnTitle');
-  const l = state.lang;
-  if(type==='kakko'){
-    title.textContent='🔤 કક્કો';
-    body.innerHTML=`<div class="item-grid-3">${KAKKO.map(x=>
-      `<div class="item-tile" onclick="sfx(560);speak('${x.l} ${x.w}')">
-        <div class="tile-big">${x.l}</div><div class="tile-emoji">${x.e}</div>
-      </div>`).join('')}</div>`;
-  } else if(type==='animals'){
-    title.textContent=l==='gu'?'🐶 પ્રાણીઓ':(l==='hi'?'🐶 जानवर':'🐶 Animals');
-    body.innerHTML=`<div class="item-grid-3">${ANIMALS.map(x=>
-      `<div class="item-tile" onclick="sfx(560);speak('${x[l]}')">
-        <div class="tile-emoji">${x.e}</div><div class="tile-lbl">${x[l]}</div>
-      </div>`).join('')}</div>`;
-  } else if(type==='colors'){
-    title.textContent=l==='gu'?'🌈 રંગ':(l==='hi'?'🌈 रंग':'🌈 Colors');
-    body.innerHTML=`<div class="item-grid-3">${COLORS.map(x=>
-      `<div 
+  var body = document.getElementById('learnBody');
+  var title = document.getElementById('le
