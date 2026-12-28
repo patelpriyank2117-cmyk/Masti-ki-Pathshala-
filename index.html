@@ -1,10 +1,26 @@
+Yeh raha aapka complete, upgraded, error-free index.html code — ek hi file me aapki saari requirements poori tarah se set kar di gayi hain:
+ * Full Categories: Animals (25), Fruits (20), Vehicles (20), Vegetables (15), Birds (15), Full Kakko (34 letters, ક થી જ્ઞ), Full ABCD (26 letters, A thi Z), 1–100 numbers, Colors, Shapes, aur Memory Game.
+ * 100-Level System + Exams: Har game (Picture Quiz, Counting, Kakko Quiz, ABCD Quiz, Puzzle, Match Pairs) me 1 thi 100 levels:
+   * 1–33 (Easy): Seedhe aur simple sawal
+   * 34–49 (Medium): Thode mixed aur tricky sawal
+   * 50 (Mid Exam): 5 sawal ki Mini Exam (+50 Bonus Points & Silver Star)
+   * 51–99 (Hard): Tough aur fast mixed sawal
+   * 100 (Grand Final Exam): 10 sawal ki Final Exam (+100 Bonus Points & Gold Crown)
+ * 100% Language Switch: Gujarati / Hindi / English select karte hi saare buttons, reward bar, labels, match pairs, teacher voice, aur quizzes e j bhasha me badal jayenge.
+ * No Repeat & Hidden Answers: Smart shuffle hai aur Kakko/ABCD quiz me upar shabd (jawab) nahi likha aayega.
+ * Clean JS: Purana const/template-literal error hata kar ekdum safe, compatible JavaScript likha hai.
+Kaise update karein?
+ * Neeche wale code box ke Copy (📋) button par touch karke poora code copy karein.
+ * GitHub me index.html kholkar Pencil (✎) par touch karein → Select all → Delete → ye naya code Paste karein.
+ * Upar right side green Commit changes... par do baar touch karke save karein.
+ * Actions → Build Android APK → Run workflow se nayi APK bana kar (purani app uninstall karke) install kar lein.
 <!DOCTYPE html>
 <html lang="gu">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <meta name="theme-color" content="#0D2235" />
-<title>મસ્તી પાઠશાળા</title>
+<title>Masti Pathshala</title>
 <style>
   :root {
     --bg: #0D2235;
@@ -17,54 +33,55 @@
     --text: #FFFFFF;
     --green: #22C55E;
     --red: #EF4444;
+    --blue: #38BDF8;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
   body {
     margin: 0;
-    font-family: 'Noto Sans Gujarati', 'Segoe UI', system-ui, sans-serif;
+    font-family: 'Noto Sans Gujarati', 'Noto Sans Devanagari', 'Segoe UI', system-ui, sans-serif;
     background: var(--bg);
     color: var(--text);
     min-height: 100vh;
     overflow-x: hidden;
   }
-  .screen { display: none; padding: 14px; max-width: 480px; margin: 0 auto; padding-bottom: 40px; }
+  .screen { display: none; padding: 14px; max-width: 480px; margin: 0 auto; padding-bottom: 44px; }
   .screen.active { display: block; }
-  .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; gap: 8px; }
+  .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 8px; }
   .btn-back {
     background: var(--orange);
     color: #fff;
     border: none;
     border-radius: 14px;
-    padding: 10px 14px;
-    font-size: 15px;
+    padding: 9px 14px;
+    font-size: 14px;
     font-weight: 800;
     cursor: pointer;
     box-shadow: 0 4px 0 var(--orange-shadow);
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
   }
   .btn-back:active { transform: translateY(2px); }
-  .level-badge { font-size: 16px; font-weight: 800; color: #E2ECF5; }
+  .level-badge { font-size: 15px; font-weight: 800; color: #E2ECF5; text-align: right; }
 
-  .hero { text-align: center; padding: 6px 0; }
+  .hero { text-align: center; padding: 4px 0; }
   .logo-box {
-    width: 92px;
-    height: 92px;
+    width: 88px;
+    height: 88px;
     margin: 0 auto 8px;
     border-radius: 24px;
     background: linear-gradient(135deg, #2563EB, #38BDF8);
     display: grid;
     place-items: center;
-    font-size: 52px;
+    font-size: 50px;
     overflow: hidden;
     box-shadow: 0 8px 24px rgba(37,99,235,0.45);
     border: 3px solid rgba(255,255,255,0.25);
   }
   .logo-box img { width: 100%; height: 100%; object-fit: cover; }
-  .app-title { font-size: 28px; font-weight: 900; margin: 0 0 10px; }
+  .app-title { font-size: 27px; font-weight: 900; margin: 0 0 10px; }
 
-  .lang-row { display: flex; justify-content: center; gap: 8px; margin-bottom: 12px; }
+  .lang-row { display: flex; justify-content: center; gap: 8px; margin-bottom: 10px; }
   .lang-btn {
     background: var(--card);
     color: #fff;
@@ -77,42 +94,37 @@
   }
   .lang-btn.active { background: var(--yellow); color: #1E293B; border-color: var(--yellow); }
 
-  .avatar-row { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 12px; font-size: 14px; font-weight: 700; }
+  .avatar-row { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 10px; font-size: 14px; font-weight: 700; }
   .av-btn {
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    border: 2px solid transparent;
-    background: var(--card-2);
-    font-size: 22px;
-    cursor: pointer;
-    display: grid;
-    place-items: center;
+    width: 40px; height: 40px; border-radius: 50%; border: 2px solid transparent;
+    background: var(--card-2); font-size: 22px; cursor: pointer; display: grid; place-items: center;
   }
   .av-btn.active { background: #fff; border-color: var(--yellow); transform: scale(1.08); }
 
-  .stats-row { display: flex; justify-content: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  .stats-row { display: flex; justify-content: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
   .pill {
     background: var(--card);
     border: 1.5px solid #2A4F6E;
     border-radius: 999px;
-    padding: 7px 14px;
+    padding: 6px 13px;
     font-weight: 800;
-    font-size: 14px;
+    font-size: 13px;
   }
 
   .reward-box {
     background: var(--card);
     border: 2px solid var(--yellow);
     border-radius: 16px;
-    padding: 12px;
+    padding: 11px;
     text-align: center;
     margin-bottom: 12px;
     font-weight: 800;
-    font-size: 15px;
+    font-size: 14px;
   }
-  .reward-track { height: 8px; background: #0B1B2A; border-radius: 99px; overflow: hidden; margin-top: 8px; }
+  .reward-track { height: 8px; background: #0B1B2A; border-radius: 99px; overflow: hidden; margin-top: 7px; }
   .reward-fill { height: 100%; background: var(--yellow); width: 0%; transition: width 0.3s; }
+
+  .section-lbl { font-size: 14px; font-weight: 900; color: #94A3B8; margin: 12px 0 8px 2px; text-transform: uppercase; letter-spacing: 0.4px; }
 
   .btn-yellow {
     width: 100%;
@@ -120,7 +132,7 @@
     color: #1E293B;
     border: none;
     border-radius: 18px;
-    padding: 14px;
+    padding: 13px;
     font-size: 17px;
     font-weight: 900;
     cursor: pointer;
@@ -129,14 +141,14 @@
   }
   .btn-yellow:active { transform: translateY(2px); }
 
-  .cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
+  .cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-bottom: 10px; }
   .cat-card {
     background: var(--card);
     border: 1.5px solid #234766;
-    border-radius: 16px;
-    padding: 14px 8px;
+    border-radius: 15px;
+    padding: 12px 6px;
     text-align: center;
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 800;
     cursor: pointer;
     box-shadow: 0 4px 0 #081623;
@@ -147,8 +159,8 @@
     background: var(--card);
     border: 1.5px solid #234766;
     border-radius: 16px;
-    padding: 13px;
-    margin-bottom: 10px;
+    padding: 12px;
+    margin-bottom: 9px;
     cursor: pointer;
     position: relative;
     overflow: hidden;
@@ -160,68 +172,83 @@
   .ch-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--bar, #FF6B6B); }
   .ch-icon { font-size: 26px; }
   .ch-info { flex: 1; }
-  .ch-title { font-size: 16px; font-weight: 800; margin-bottom: 4px; }
-  .ch-prog { height: 6px; background: #0B1B2A; border-radius: 99px; overflow: hidden; }
+  .ch-title { font-size: 15px; font-weight: 800; margin-bottom: 5px; display: flex; justify-content: space-between; }
+  .ch-sub { font-size: 12px; color: #94A3B8; font-weight: 700; }
+  .ch-prog { height: 7px; background: #0B1B2A; border-radius: 99px; overflow: hidden; }
   .ch-fill { height: 100%; background: var(--bar, #FF6B6B); border-radius: 99px; }
 
-  .learn-title { text-align: center; font-size: 22px; font-weight: 900; margin: 4px 0 12px; }
-  .item-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .learn-title { text-align: center; font-size: 22px; font-weight: 900; margin: 4px 0 10px; }
+  .item-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
   .item-tile {
     background: var(--card);
     border: 2px solid #234766;
-    border-radius: 18px;
-    padding: 14px 6px;
+    border-radius: 16px;
+    padding: 12px 5px;
     text-align: center;
     cursor: pointer;
     box-shadow: 0 4px 0 #081623;
   }
-  .tile-big { font-size: 30px; font-weight: 900; margin-bottom: 4px; }
-  .tile-emoji { font-size: 38px; line-height: 1.1; }
-  .tile-lbl { font-size: 14px; font-weight: 800; margin-top: 6px; color: #E2ECF5; }
-  .color-dot { width: 44px; height: 44px; border-radius: 50%; margin: 0 auto 8px; }
-  .shape-svg { width: 50px; height: 50px; margin: 0 auto; display: block; fill: #6366F1; }
+  .item-tile:active { transform: scale(0.96); }
+  .tile-big { font-size: 28px; font-weight: 900; margin-bottom: 2px; }
+  .tile-emoji { font-size: 36px; line-height: 1.1; }
+  .tile-lbl { font-size: 12px; font-weight: 800; margin-top: 5px; color: #E2ECF5; }
+  .color-dot { width: 42px; height: 42px; border-radius: 50%; margin: 0 auto 7px; border: 2px solid rgba(255,255,255,0.2); }
+  .shape-svg { width: 46px; height: 46px; margin: 0 auto; display: block; fill: #6366F1; }
 
   .num-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
   .num-tile {
     background: var(--card);
     border: 2px solid #234766;
-    border-radius: 14px;
-    padding: 12px 4px;
+    border-radius: 13px;
+    padding: 11px 4px;
     text-align: center;
-    font-size: 20px;
+    font-size: 19px;
     font-weight: 900;
     cursor: pointer;
   }
   .num-tile:active { background: var(--yellow); color: #1E293B; }
 
+  .diff-pill {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 900;
+    margin-bottom: 10px;
+  }
+  .diff-easy { background: #14532D; color: #86EFAC; }
+  .diff-med { background: #713F12; color: #FDE047; }
+  .diff-hard { background: #7F1D1D; color: #FCA5A5; }
+  .diff-exam { background: #4C1D95; color: #DDD6FE; border: 1.5px solid #A78BFA; }
+
   .teacher-card {
     background: var(--card);
     border: 2px solid #284D6E;
-    border-radius: 22px;
-    padding: 12px 14px;
+    border-radius: 20px;
+    padding: 11px 13px;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
-    margin-bottom: 16px;
+    margin-bottom: 12px;
   }
-  .teacher-av { font-size: 38px; }
-  .teacher-msg { font-size: 17px; font-weight: 800; }
+  .teacher-av { font-size: 36px; }
+  .teacher-msg { font-size: 16px; font-weight: 800; }
 
-  .q-prompt { text-align: center; font-size: 24px; font-weight: 900; margin: 6px 0 10px; }
-  .q-big { text-align: center; font-size: 48px; font-weight: 900; margin: 6px 0 16px; }
-  .opts-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .q-prompt { text-align: center; font-size: 22px; font-weight: 900; margin: 6px 0 10px; }
+  .q-big { text-align: center; font-size: 46px; font-weight: 900; margin: 6px 0 14px; line-height: 1.3; }
+  .opts-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; }
   .opt-card {
     border: none;
-    border-radius: 22px;
-    padding: 20px 10px;
+    border-radius: 20px;
+    padding: 18px 8px;
     text-align: center;
     cursor: pointer;
-    font-size: 28px;
+    font-size: 24px;
     font-weight: 900;
     color: #1E293B;
     box-shadow: 0 5px 0 rgba(0,0,0,0.22);
-    min-height: 104px;
+    min-height: 98px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -231,14 +258,14 @@
   .opt-c2 { background: #D1F7DC; }
   .opt-c3 { background: #E3DBFF; }
   .opt-card.correct { background: #4ADE80 !important; }
-  .opt-card.wrong { background: #334155 !important; opacity: 0.6; }
+  .opt-card.wrong { background: #475569 !important; color: #fff; opacity: 0.7; }
 
-  .mem-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .mem-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
   .mem-card {
     aspect-ratio: 1 / 1;
     background: var(--card);
     border: 2px solid #2A4F6E;
-    border-radius: 18px;
+    border-radius: 16px;
     display: grid;
     place-items: center;
     font-size: 36px;
@@ -248,34 +275,29 @@
   }
   .mem-card.open, .mem-card.matched { background: #264B6B; color: #fff; border-color: var(--yellow); }
 
-  .lvl-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .map-legend { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; font-size: 11px; font-weight: 800; }
+  .lvl-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
   .lvl-btn {
     background: var(--card);
     border: 2px solid #234766;
-    border-radius: 14px;
-    padding: 12px 0;
+    border-radius: 12px;
+    padding: 11px 0;
     text-align: center;
-    font-size: 16px;
+    font-size: 14px;
     font-weight: 900;
     color: #64748B;
     cursor: pointer;
   }
   .lvl-btn.done { background: #14532D; border-color: #22C55E; color: #fff; }
-  .lvl-btn.cur { background: #1D4ED8; border-color: #60A5FA; color: #fff; }
+  .lvl-btn.cur { background: #1D4ED8; border-color: #60A5FA; color: #fff; box-shadow: 0 0 10px rgba(96,165,250,0.5); }
+  .lvl-btn.exam { border-color: #A78BFA; color: #DDD6FE; background: #2E1065; }
+  .lvl-btn.exam.done { background: #5B21B6; color: #fff; border-color: #FFD23F; }
 
   #toast {
-    position: fixed;
-    top: 18px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: var(--yellow);
-    color: #1E293B;
-    padding: 10px 20px;
-    border-radius: 999px;
-    font-weight: 900;
-    font-size: 16px;
-    display: none;
-    z-index: 999;
+    position: fixed; top: 18px; left: 50%; transform: translateX(-50%);
+    background: var(--yellow); color: #1E293B; padding: 10px 20px;
+    border-radius: 999px; font-weight: 900; font-size: 15px;
+    display: none; z-index: 999; box-shadow: 0 4px 16px rgba(0,0,0,0.4);
   }
 </style>
 </head>
@@ -310,38 +332,62 @@
   </div>
 
   <div class="reward-box">
-    🎁 <span id="rewardTxt">100 પોઇન્ટ પર પહેલું ઇનામ!</span>
+    🎁 <span id="rewardTxt">100 પોઇન્ટ બાકી</span>
     <div class="reward-track"><div class="reward-fill" id="rewardBar"></div></div>
   </div>
 
+  <div class="section-lbl" id="learnSecLbl">📚 શીખો</div>
   <div class="cat-grid">
-    <div class="cat-card" onclick="openLearn('kakko')" id="cKakko">🔤 કક્કો</div>
+    <div class="cat-card" onclick="openLearn('kakko')" id="cKakko">🔤 કક્કો (૩૪)</div>
+    <div class="cat-card" onclick="openLearn('abcd')" id="cAbcd">🅰️ A to Z (26)</div>
     <div class="cat-card" onclick="openLearn('animals')" id="cAnim">🐶 પ્રાણીઓ</div>
+    <div class="cat-card" onclick="openLearn('fruits')" id="cFruit">🍎 ફળો</div>
+    <div class="cat-card" onclick="openLearn('vehicles')" id="cVeh">🚗 વાહનો</div>
+    <div class="cat-card" onclick="openLearn('veggies')" id="cVeg">🥦 શાકભાજી</div>
+    <div class="cat-card" onclick="openLearn('birds')" id="cBird">🦜 પક્ષીઓ</div>
     <div class="cat-card" onclick="openLearn('nums')" id="cNums">🔢 ૧ થી ૧૦૦</div>
     <div class="cat-card" onclick="openLearn('colors')" id="cCol">🌈 રંગ</div>
     <div class="cat-card" onclick="openLearn('shapes')" id="cShape">🔺 આકાર</div>
-    <div class="cat-card" onclick="openMemory()" id="cMem">🧠 જોડી રમત</div>
   </div>
 
-  <button class="btn-yellow" onclick="openChallenge('daily')" id="dailyBtn">🎯 આજની ચેલેન્જ</button>
+  <button class="btn-yellow" onclick="openMemory()" id="memBtn">🧠 જોડી રમત (Memory)</button>
+  <button class="btn-yellow" style="background:#38BDF8;box-shadow:0 5px 0 #0284C7;color:#0F172A;" onclick="openChallenge('daily')" id="dailyBtn">🎯 આજની ચેલેન્જ</button>
+
+  <div class="section-lbl" id="gameSecLbl">🏆 ૧૦૦ લેવલ ગેમ્સ + પરીક્ષા</div>
   <div id="challengeList"></div>
 </div>
 
 <div id="screen-learn" class="screen">
   <div class="topbar">
-    <button class="btn-back" onclick="goHome()">🏠 ઘર</button>
-    <button class="btn-back" style="background:#2563EB;box-shadow:0 4px 0 #1E40AF;" onclick="speak(document.getElementById('learnTitle').textContent)">🔊 સાંભળો</button>
+    <button class="btn-back" onclick="goHome()" id="backHomeBtn">🏠 ઘર</button>
+    <button class="btn-back" style="background:#2563EB;box-shadow:0 4px 0 #1E40AF;" onclick="speak(document.getElementById('learnTitle').textContent)" id="listenBtn">🔊 સાંભળો</button>
   </div>
   <div class="learn-title" id="learnTitle">કક્કો</div>
-  <button class="btn-yellow" onclick="playFromLearn()">🎮 રમો</button>
+  <button class="btn-yellow" onclick="playFromLearn()" id="playLearnBtn">🎮 આની ગેમ રમો</button>
   <div id="learnBody"></div>
+</div>
+
+<div id="screen-map" class="screen">
+  <div class="topbar">
+    <button class="btn-back" onclick="goHome()" id="mapBackBtn">⬅️ પાછા</button>
+    <div class="level-badge" id="mapTitle">100 Levels</div>
+  </div>
+  <div class="map-legend">
+    <span style="color:#86EFAC;">● 1-33 Easy</span>
+    <span style="color:#FDE047;">● 34-49 Med</span>
+    <span style="color:#DDD6FE;">★ 50 Exam</span>
+    <span style="color:#FCA5A5;">● 51-99 Hard</span>
+    <span style="color:#FFD23F;">👑 100 Final</span>
+  </div>
+  <div class="lvl-grid" id="lvlGrid"></div>
 </div>
 
 <div id="screen-game" class="screen">
   <div class="topbar">
-    <button class="btn-back" onclick="goHome()">⬅️ પાછા</button>
-    <div class="level-badge" id="levelBadge">લેવલ 1 / 100</div>
+    <button class="btn-back" onclick="backFromGame()" id="gameBackBtn">⬅️ પાછા</button>
+    <div class="level-badge" id="levelBadge">Level 1 / 100</div>
   </div>
+  <div style="text-align:center;"><span id="diffPill" class="diff-pill diff-easy">EASY</span></div>
   <div class="teacher-card">
     <div class="teacher-av">👩🏻‍🏫</div>
     <div class="teacher-msg" id="teacherMsg">ચાલો, જવાબ શોધો</div>
@@ -349,74 +395,209 @@
   <div id="gameBody"></div>
 </div>
 
-<div id="screen-map" class="screen">
-  <div class="topbar">
-    <button class="btn-back" onclick="goHome()">⬅️ પાછા</button>
-    <div class="level-badge">🧩 પઝલ</div>
-  </div>
-  <div class="lvl-grid" id="lvlGrid"></div>
-</div>
-
 <script>
 var KAKKO = [
   {l:'ક', e:'🍌', w:'કેળું'}, {l:'ખ', e:'🚚', w:'ખટારો'}, {l:'ગ', e:'🐄', w:'ગાય'},
   {l:'ઘ', e:'🏠', w:'ઘર'}, {l:'ચ', e:'🐦', w:'ચકલી'}, {l:'છ', e:'☂️', w:'છત્રી'},
   {l:'જ', e:'🚢', w:'જહાજ'}, {l:'ઝ', e:'🚩', w:'ઝંડો'}, {l:'ટ', e:'🍅', w:'ટામેટું'},
-  {l:'ડ', e:'🥁', w:'ડમરુ'}, {l:'ત', e:'🍉', w:'તરબૂચ'}, {l:'દ', e:'🚪', w:'દરવાજો'},
-  {l:'ન', e:'🚰', w:'નળ'}, {l:'પ', e:'🪁', w:'પતંગ'}, {l:'ફ', e:'🍎', w:'ફળ'},
-  {l:'બ', e:'🐐', w:'બકરી'}, {l:'મ', e:'🐟', w:'માછલી'}, {l:'ર', e:'🚗', w:'રથ'},
-  {l:'લ', e:'🧄', w:'લસણ'}, {l:'સ', e:'🐰', w:'સસલું'}, {l:'હ', e:'🐘', w:'હાથી'}
+  {l:'ઠ', e:'🧊', w:'ઠંડી'}, {l:'ડ', e:'🥁', w:'ડમરુ'}, {l:'ઢ', e:'🛡️', w:'ઢાલ'},
+  {l:'ણ', e:'🦌', w:'હરણ'}, {l:'ત', e:'🍉', w:'તરબૂચ'}, {l:'થ', e:'🎒', w:'થેલી'},
+  {l:'દ', e:'🚪', w:'દરવાજો'}, {l:'ધ', e:'🏹', w:'ધનુષ'}, {l:'ન', e:'🚰', w:'નળ'},
+  {l:'પ', e:'🪁', w:'પતંગ'}, {l:'ફ', e:'🍎', w:'ફળ'}, {l:'બ', e:'🐐', w:'બકરી'},
+  {l:'ભ', e:'🐃', w:'ભેંસ'}, {l:'મ', e:'🐟', w:'માછલી'}, {l:'ય', e:'🔥', w:'યજ્ઞ'},
+  {l:'ર', e:'🚗', w:'રથ'}, {l:'લ', e:'🧄', w:'લસણ'}, {l:'વ', e:'🌳', w:'વડ'},
+  {l:'શ', e:'🐚', w:'શંખ'}, {l:'ષ', e:'⬢', w:'ષટ્કોણ'}, {l:'સ', e:'🐰', w:'સસલું'},
+  {l:'હ', e:'🐘', w:'હાથી'}, {l:'ળ', e:'🍈', w:'નળિયેર'}, {l:'ક્ષ', e:'⚔️', w:'ક્ષત્રિય'},
+  {l:'જ્ઞ', e:'📚', w:'જ્ઞાન'}
 ];
+
+var ABCD = [
+  {l:'A', e:'🍎', w:'Apple'}, {l:'B', e:'⚽', w:'Ball'}, {l:'C', e:'🐱', w:'Cat'},
+  {l:'D', e:'🐶', w:'Dog'}, {l:'E', e:'🐘', w:'Elephant'}, {l:'F', e:'🐟', w:'Fish'},
+  {l:'G', e:'🍇', w:'Grapes'}, {l:'H', e:'🏠', w:'House'}, {l:'I', e:'🍦', w:'Ice cream'},
+  {l:'J', e:'🧃', w:'Juice'}, {l:'K', e:'🪁', w:'Kite'}, {l:'L', e:'🦁', w:'Lion'},
+  {l:'M', e:'🥭', w:'Mango'}, {l:'N', e:'🪺', w:'Nest'}, {l:'O', e:'🍊', w:'Orange'},
+  {l:'P', e:'🦜', w:'Parrot'}, {l:'Q', e:'👑', w:'Queen'}, {l:'R', e:'🐇', w:'Rabbit'},
+  {l:'S', e:'☀️', w:'Sun'}, {l:'T', e:'🐯', w:'Tiger'}, {l:'U', e:'☂️', w:'Umbrella'},
+  {l:'V', e:'🚐', w:'Van'}, {l:'W', e:'⌚', w:'Watch'}, {l:'X', e:'🎄', w:'X-mas'},
+  {l:'Y', e:'🐃', w:'Yak'}, {l:'Z', e:'🦓', w:'Zebra'}
+];
+
 var ANIMALS = [
   {e:'🐶', gu:'કૂતરો', hi:'कुत्ता', en:'Dog'}, {e:'🐱', gu:'બિલાડી', hi:'बिल्ली', en:'Cat'},
-  {e:'🐄', gu:'ગાય', hi:'गाय', en:'Cow'}, {e:'🐐', gu:'બકરી', hi:'बकरी', en:'Goat'},
-  {e:'🐴', gu:'ઘોડો', hi:'घोड़ा', en:'Horse'}, {e:'🐘', gu:'હાથી', hi:'हाथी', en:'Elephant'},
-  {e:'🦁', gu:'સિંહ', hi:'शेर', en:'Lion'}, {e:'🐒', gu:'વાંદરો', hi:'बंदर', en:'Monkey'},
-  {e:'🐸', gu:'દેડકો', hi:'मेंढक', en:'Frog'}, {e:'🦆', gu:'બતક', hi:'बत्तख', en:'Duck'}
+  {e:'🐄', gu:'ગાય', hi:'गाय', en:'Cow'}, {e:'🐃', gu:'ભેંસ', hi:'भैंस', en:'Buffalo'},
+  {e:'🐐', gu:'બકરી', hi:'बकरी', en:'Goat'}, {e:'🐑', gu:'ઘેટું', hi:'भेड़', en:'Sheep'},
+  {e:'🐴', gu:'ઘોડો', hi:'घोड़ा', en:'Horse'}, {e:'🐪', gu:'ઊંટ', hi:'ऊंट', en:'Camel'},
+  {e:'🐘', gu:'હાથી', hi:'हाथी', en:'Elephant'}, {e:'🦁', gu:'સિંહ', hi:'शेर', en:'Lion'},
+  {e:'🐯', gu:'વાઘ', hi:'बाघ', en:'Tiger'}, {e:'🐆', gu:'ચિત્તો', hi:'चीता', en:'Cheetah'},
+  {e:'🐻', gu:'રીંછ', hi:'भालू', en:'Bear'}, {e:'🐼', gu:'પાંડા', hi:'पांडा', en:'Panda'},
+  {e:'🐒', gu:'વાંદરો', hi:'बंदर', en:'Monkey'}, {e:'🐰', gu:'સસલું', hi:'खरगोश', en:'Rabbit'},
+  {e:'🦌', gu:'હરણ', hi:'हिरण', en:'Deer'}, {e:'🦊', gu:'શિયાળ', hi:'लोमड़ी', en:'Fox'},
+  {e:'🐺', gu:'વરુ', hi:'भेड़िया', en:'Wolf'}, {e:'🦓', gu:'ઝીબ્રા', hi:'ज़ेबरा', en:'Zebra'},
+  {e:'🦒', gu:'જિરાફ', hi:'जिराफ़', en:'Giraffe'}, {e:'🦘', gu:'કાંગારુ', hi:'कंगारू', en:'Kangaroo'},
+  {e:'🐸', gu:'દેડકો', hi:'मेंढक', en:'Frog'}, {e:'🐢', gu:'કાચબો', hi:'कछुआ', en:'Turtle'},
+  {e:'🐟', gu:'માછલી', hi:'मछली', en:'Fish'}
 ];
+
+var FRUITS = [
+  {e:'🥭', gu:'કેરી', hi:'आम', en:'Mango'}, {e:'🍎', gu:'સફરજન', hi:'सेब', en:'Apple'},
+  {e:'🍌', gu:'કેળું', hi:'केला', en:'Banana'}, {e:'🍇', gu:'દ્રાક્ષ', hi:'अंगूर', en:'Grapes'},
+  {e:'🍉', gu:'તરબૂચ', hi:'तरबूज', en:'Watermelon'}, {e:'🍊', gu:'નારંગી', hi:'संतरा', en:'Orange'},
+  {e:'🍍', gu:'અનાનસ', hi:'अनानास', en:'Pineapple'}, {e:'🍓', gu:'સ્ટ્રોબેરી', hi:'स्ट्रॉबेरी', en:'Strawberry'},
+  {e:'🍒', gu:'ચેરી', hi:'चेरी', en:'Cherry'}, {e:'🍑', gu:'પીચ', hi:'आड़ू', en:'Peach'},
+  {e:'🍐', gu:'નાસપતી', hi:'नाशपाती', en:'Pear'}, {e:'🥝', gu:'કીવી', hi:'कीवी', en:'Kiwi'},
+  {e:'🥥', gu:'નાળિયેર', hi:'नारियल', en:'Coconut'}, {e:'🍈', gu:'શક્કરટેટી', hi:'खरबूजा', en:'Melon'},
+  {e:'🍋', gu:'લીંબુ', hi:'नींबू', en:'Lemon'}, {e:'🫐', gu:'બ્લુબેરી', hi:'ब्लूबेरी', en:'Blueberry'},
+  {e:'🥑', gu:'એવોકાડો', hi:'एवोकाडो', en:'Avocado'}, {e:'🍏', gu:'લીલું સફરજન', hi:'हरा सेब', en:'Green Apple'},
+  {e:'🍅', gu:'ટામેટું', hi:'टमाटर', en:'Tomato'}, {e:'🫒', gu:'ઓલિવ', hi:'जैतून', en:'Olive'}
+];
+
+var VEHICLES = [
+  {e:'🚗', gu:'કાર', hi:'कार', en:'Car'}, {e:'🚌', gu:'બસ', hi:'बस', en:'Bus'},
+  {e:'🚆', gu:'ટ્રેન', hi:'ट्रेन', en:'Train'}, {e:'✈️', gu:'વિમાન', hi:'हवाई जहाज', en:'Airplane'},
+  {e:'🚁', gu:'હેલિકોપ્ટર', hi:'हेलीकॉप्टर', en:'Helicopter'}, {e:'🚲', gu:'સાયકલ', hi:'साइकिल', en:'Bicycle'},
+  {e:'🏍️', gu:'બાઇક', hi:'बाइक', en:'Bike'}, {e:'🛵', gu:'સ્કૂટર', hi:'स्कूटर', en:'Scooter'},
+  {e:'🛺', gu:'રિક્ષા', hi:'रिक्शा', en:'Rickshaw'}, {e:'🚚', gu:'ટ્રક', hi:'ट्रक', en:'Truck'},
+  {e:'🚜', gu:'ટ્રેક્ટર', hi:'ट्रैक्टर', en:'Tractor'}, {e:'🚑', gu:'એમ્બ્યુલન્સ', hi:'एम्बुलेंस', en:'Ambulance'},
+  {e:'🚒', gu:'ફાયર ટ્રક', hi:'दमकल', en:'Fire Truck'}, {e:'🚓', gu:'પોલીસ કાર', hi:'पुलिस कार', en:'Police Car'},
+  {e:'🚕', gu:'ટેક્સી', hi:'टैक्सी', en:'Taxi'}, {e:'🚐', gu:'વાન', hi:'वैन', en:'Van'},
+  {e:'🚢', gu:'જહાજ', hi:'जहाज', en:'Ship'}, {e:'⛵', gu:'હોડી', hi:'नाव', en:'Boat'},
+  {e:'🚀', gu:'રોકેટ', hi:'रॉकेट', en:'Rocket'}, {e:'🛴', gu:'સ્કૂટી', hi:'किक स्कूटर', en:'Kick Scooter'}
+];
+
+var VEGGIES = [
+  {e:'🥔', gu:'બટાકા', hi:'आलू', en:'Potato'}, {e:'🧅', gu:'ડુંગળી', hi:'प्याज', en:'Onion'},
+  {e:'🥕', gu:'ગાજર', hi:'गाजर', en:'Carrot'}, {e:'🍆', gu:'રીંગણ', hi:'बैंगन', en:'Brinjal'},
+  {e:'🥒', gu:'કાકડી', hi:'खीरा', en:'Cucumber'}, {e:'🌽', gu:'મકાઈ', hi:'मक्का', en:'Corn'},
+  {e:'🥦', gu:'બ્રોકોલી', hi:'ब्रोकली', en:'Broccoli'}, {e:'🥬', gu:'કોબી', hi:'पत्ता गोभी', en:'Cabbage'},
+  {e:'🌶️', gu:'મરચું', hi:'मिर्च', en:'Chilli'}, {e:'🧄', gu:'લસણ', hi:'लहसुन', en:'Garlic'},
+  {e:'🫑', gu:'કેપ્સિકમ', hi:'शिमला मिर्च', en:'Capsicum'}, {e:'🫛', gu:'વટાણા', hi:'मटर', en:'Peas'},
+  {e:'🍠', gu:'શક્કરિયું', hi:'शकरकंद', en:'Sweet Potato'}, {e:'🍄', gu:'મશરૂમ', hi:'मशरूम', en:'Mushroom'},
+  {e:'🎃', gu:'કોળું', hi:'कद्दू', en:'Pumpkin'}
+];
+
+var BIRDS = [
+  {e:'🦚', gu:'મોર', hi:'मोर', en:'Peacock'}, {e:'🦜', gu:'પોપટ', hi:'तोता', en:'Parrot'},
+  {e:'🕊️', gu:'કબૂતર', hi:'कबूतर', en:'Pigeon'}, {e:'🐦', gu:'ચકલી', hi:'चिड़िया', en:'Sparrow'},
+  {e:'🐦‍⬛', gu:'કાગડો', hi:'कौआ', en:'Crow'}, {e:'🦆', gu:'બતક', hi:'बत्तख', en:'Duck'},
+  {e:'🐔', gu:'મરઘી', hi:'मुर्गी', en:'Hen'}, {e:'🐓', gu:'કૂકડો', hi:'मुर्गा', en:'Rooster'},
+  {e:'🦅', gu:'ગરુડ', hi:'गरुड़', en:'Eagle'}, {e:'🦉', gu:'ઘુવડ', hi:'उल्लू', en:'Owl'},
+  {e:'🦢', gu:'હંસ', hi:'हंस', en:'Swan'}, {e:'🦩', gu:'ફ્લેમિંગો', hi:'राजहंस', en:'Flamingo'},
+  {e:'🐧', gu:'પેંગ્વિન', hi:'पेंगुइन', en:'Penguin'}, {e:'🐤', gu:'પીલું', hi:'चूजा', en:'Chick'},
+  {e:'🦃', gu:'ટર્કી', hi:'टर्की', en:'Turkey'}
+];
+
 var COLORS = [
   {gu:'લાલ', hi:'लाल', en:'Red', c:'#EF4444'}, {gu:'વાદળી', hi:'नीला', en:'Blue', c:'#2563EB'},
   {gu:'લીલો', hi:'हरा', en:'Green', c:'#22C55E'}, {gu:'પીળો', hi:'पीला', en:'Yellow', c:'#FACC15'},
-  {gu:'નારંગી', hi:'नारंगी', en:'Orange', c:'#F97316'}, {gu:'જાંબલી', hi:'बैंगनी', en:'Purple', c:'#9333EA'}
+  {gu:'નારંગી', hi:'नारंगी', en:'Orange', c:'#F97316'}, {gu:'જાંબલી', hi:'बैंगनी', en:'Purple', c:'#9333EA'},
+  {gu:'ગુલાબી', hi:'गुलाबी', en:'Pink', c:'#EC4899'}, {gu:'કાળો', hi:'काला', en:'Black', c:'#111827'},
+  {gu:'સફેદ', hi:'सफ़ेद', en:'White', c:'#F8FAFC'}, {gu:'ભૂરો', hi:'भूरा', en:'Brown', c:'#78350F'}
 ];
+
 var SHAPES = [
   {gu:'વર્તુળ', hi:'गोला', en:'Circle', svg:'<circle cx="50" cy="50" r="42"/>'},
   {gu:'ચોરસ', hi:'वर्ग', en:'Square', svg:'<rect x="12" y="12" width="76" height="76" rx="6"/>'},
   {gu:'ત્રિકોણ', hi:'त्रिभुज', en:'Triangle', svg:'<polygon points="50,10 90,86 10,86"/>'},
-  {gu:'તારો', hi:'तारा', en:'Star', svg:'<polygon points="50,6 63,36 96,38 71,60 79,92 50,74 21,92 29,60 4,38 37,36"/>'}
+  {gu:'તારો', hi:'तारा', en:'Star', svg:'<polygon points="50,6 63,36 96,38 71,60 79,92 50,74 21,92 29,60 4,38 37,36"/>'},
+  {gu:'હૃદય', hi:'दिल', en:'Heart', svg:'<path d="M50 86 C20 62, 8 44, 8 28 C8 16, 18 8, 30 8 C39 8, 46 14, 50 22 C54 14, 61 8, 70 8 C82 8, 92 16, 92 28 C92 44, 80 62, 50 86 Z"/>'},
+  {gu:'લંબચોરસ', hi:'आयत', en:'Rectangle', svg:'<rect x="8" y="24" width="84" height="52" rx="6"/>'}
 ];
-var ABCD = [
-  {l:'A', e:'🍎', w:'Apple'}, {l:'B', e:'⚽', w:'Ball'}, {l:'C', e:'🐱', w:'Cat'},
-  {l:'D', e:'🐶', w:'Dog'}, {l:'E', e:'🐘', w:'Elephant'}, {l:'F', e:'🐟', w:'Fish'},
-  {l:'G', e:'🍇', w:'Grapes'}, {l:'H', e:'🏠', w:'House'}, {l:'L', e:'🦁', w:'Lion'},
-  {l:'M', e:'🥭', w:'Mango'}, {l:'S', e:'☀️', w:'Sun'}
-];
+
 var PAIRS = [
-  {q:'જાડું', a:'પાતળું', o:['પાછળ','પાતળું','જૂનું','ટૂંકું']},
-  {q:'મોટું', a:'નાનું', o:['ઊંચું','નાનું','કાળું','નવું']},
-  {q:'દિવસ', a:'રાત', o:['રાત','સવાર','સાંજ','ગરમ']},
-  {q:'ગરમ', a:'ઠંડું', o:['મીઠું','ઠંડું','કડવું','લાલ']}
+  {q:{gu:'જાડું',hi:'मोटा',en:'Thick'}, a:{gu:'પાતળું',hi:'पतला',en:'Thin'}, o:[{gu:'પાછળ',hi:'पीछे',en:'Back'},{gu:'પાતળું',hi:'पतला',en:'Thin'},{gu:'જૂનું',hi:'पुराना',en:'Old'},{gu:'ટૂંકું',hi:'छोटा',en:'Short'}]},
+  {q:{gu:'મોટું',hi:'बड़ा',en:'Big'}, a:{gu:'નાનું',hi:'छोटा',en:'Small'}, o:[{gu:'ઊંચું',hi:'ऊंचा',en:'Tall'},{gu:'નાનું',hi:'छोटा',en:'Small'},{gu:'કાળું',hi:'काला',en:'Black'},{gu:'નવું',hi:'नया',en:'New'}]},
+  {q:{gu:'દિવસ',hi:'दिन',en:'Day'}, a:{gu:'રાત',hi:'रात',en:'Night'}, o:[{gu:'રાત',hi:'रात',en:'Night'},{gu:'સવાર',hi:'सुबह',en:'Morning'},{gu:'સાંજ',hi:'शाम',en:'Evening'},{gu:'ગરમ',hi:'गर्म',en:'Hot'}]},
+  {q:{gu:'ગરમ',hi:'गर्म',en:'Hot'}, a:{gu:'ઠંડું',hi:'ठंडा',en:'Cold'}, o:[{gu:'મીઠું',hi:'मीठा',en:'Sweet'},{gu:'ઠંડું',hi:'ठंडा',en:'Cold'},{gu:'કડવું',hi:'कड़वा',en:'Bitter'},{gu:'લાલ',hi:'लाल',en:'Red'}]},
+  {q:{gu:'ઊંચું',hi:'ऊंचा',en:'Up'}, a:{gu:'નીચું',hi:'नीचा',en:'Down'}, o:[{gu:'આગળ',hi:'आगे',en:'Front'},{gu:'નીચું',hi:'नीचा',en:'Down'},{gu:'બહાર',hi:'बाहर',en:'Out'},{gu:'ડાબું',hi:'बायां',en:'Left'}]},
+  {q:{gu:'અંદર',hi:'अंदर',en:'In'}, a:{gu:'બહાર',hi:'बाहर',en:'Out'}, o:[{gu:'ઉપર',hi:'ऊपर',en:'Top'},{gu:'બહાર',hi:'बाहर',en:'Out'},{gu:'સફેદ',hi:'सफ़ेद',en:'White'},{gu:'ઝડપી',hi:'तेज',en:'Fast'}]},
+  {q:{gu:'ખુશ',hi:'खुश',en:'Happy'}, a:{gu:'દુઃખી',hi:'दुखी',en:'Sad'}, o:[{gu:'નવું',hi:'नया',en:'New'},{gu:'દુઃખી',hi:'दुखी',en:'Sad'},{gu:'મીઠું',hi:'मीठा',en:'Sweet'},{gu:'લાંબુ',hi:'लंबा',en:'Long'}]},
+  {q:{gu:'ઝડપી',hi:'तेज',en:'Fast'}, a:{gu:'ધીમું',hi:'धीमा',en:'Slow'}, o:[{gu:'હલકું',hi:'हल्का',en:'Light'},{gu:'ધીમું',hi:'धीमा',en:'Slow'},{gu:'કાચું',hi:'कच्चा',en:'Raw'},{gu:'સાફ',hi:'साफ',en:'Clean'}]}
 ];
+
+var ALL_PIC_ITEMS = ANIMALS.concat(FRUITS, VEHICLES, VEGGIES, BIRDS);
+
 var CHALLENGES = [
   {id:'picture', icon:'🖼️', title:{gu:'ચિત્ર ઓળખો',hi:'चित्र पहचानो',en:'Identify Picture'}, max:100, bar:'#FF4D6D'},
-  {id:'count', icon:'🔢', title:{gu:'ગણતરી',hi:'गिनती',en:'Counting Game'}, max:100, bar:'#38BDF8'},
-  {id:'kakko', icon:'🔤', title:{gu:'ક ખ ગ',hi:'क ख ग',en:'Gujarati Quiz'}, max:52, bar:'#60A5FA'},
-  {id:'puzzle', icon:'🧩', title:{gu:'પઝલ',hi:'पहेली',en:'Puzzle Map'}, max:70, bar:'#4ADE80'},
-  {id:'match', icon:'🔗', title:{gu:'જોડકાં',hi:'जोड़ी मिलाओ',en:'Match Pairs'}, max:70, bar:'#A78BFA'},
-  {id:'abcd', icon:'🅰️', title:{gu:'A B C D',hi:'A B C D',en:'ABC Quiz'}, max:52, bar:'#F472B6'}
+  {id:'count', icon:'🔢', title:{gu:'ગણતરી ગેમ',hi:'गिनती गेम',en:'Counting Game'}, max:100, bar:'#38BDF8'},
+  {id:'kakko', icon:'🔤', title:{gu:'કક્કો ક્વિઝ',hi:'क ख ग क्विज़',en:'Gujarati Quiz'}, max:100, bar:'#60A5FA'},
+  {id:'abcd', icon:'🅰️', title:{gu:'A B C D ક્વિઝ',hi:'A B C D क्विज़',en:'ABC Quiz'}, max:100, bar:'#F472B6'},
+  {id:'puzzle', icon:'🧩', title:{gu:'નંબર પઝલ',hi:'नंबर पहेली',en:'Number Puzzle'}, max:100, bar:'#4ADE80'},
+  {id:'match', icon:'🔗', title:{gu:'વિરોધી જોડકાં',hi:'विलोम जोड़ी',en:'Match Opposites'}, max:100, bar:'#A78BFA'}
 ];
 
-var state = {pts:0, streak:0, av:'🐰', lang:'gu', musicOn:true, prog:{picture:0, count:0, kakko:0, puzzle:0, match:0, abcd:0}};
+var UI = {
+  gu: {
+    title:'મસ્તી પાઠશાળા', who:'કોણ રમે છે?', pts:'પોઇન્ટ', day:'દિવસ',
+    learnSec:'📚 શીખો', gameSec:'🏆 ૧૦૦ લેવલ ગેમ્સ + પરીક્ષા',
+    kakko:'🔤 કક્કો (૩૪)', abcd:'🅰️ A to Z (26)', anim:'🐶 પ્રાણીઓ', fruit:'🍎 ફળો',
+    veh:'🚗 વાહનો', veg:'🥦 શાકભાજી', bird:'🦜 પક્ષીઓ', nums:'🔢 ૧ થી ૧૦૦',
+    col:'🌈 રંગ', shape:'🔺 આકાર', mem:'🧠 જોડી રમત (Memory)',
+    daily:'🎯 આજની ચેલેન્જ', home:'🏠 ઘર', back:'⬅️ પાછા',
+    listen:'🔊 સાંભળો', playThis:'🎮 આની ગેમ રમો',
+    findAns:'ચાલો, સાચો જવાબ શોધો!', great:'ખૂબ સરસ!', retry:'ફરી પ્રયત્ન કરો!',
+    midExam:'⭐ વચ્ચેની પરીક્ષા (50)', finalExam:'👑 મહા-પરીક્ષા (100)',
+    easy:'સેહલું', med:'થોડું અઘરું', hard:'એકદમ અઘરું',
+    whereIs:'ક્યાં છે?', countQ:'કેટલાં છે? ગણો', matchQ:'વિરોધી જોડી શોધો',
+    bigQ:'સૌથી મોટો આંકડો કયો?', smallQ:'સૌથી નાનો આંકડો કયો?',
+    r1:'પોઇન્ટ બાકી (પહેલું ઇનામ 🎁)', r2:'પોઇન્ટ બાકી (ગોલ્ડ મેડલ 🥇)',
+    r3:'પોઇન્ટ બાકી (સુપર ચેમ્પિયન 👑)', r4:'તમે સુપર ચેમ્પિયન છો! 👑'
+  },
+  hi: {
+    title:'मस्ती पाठशाला', who:'कौन खेल रहा है?', pts:'पॉइंट', day:'दिन',
+    learnSec:'📚 सीखो', gameSec:'🏆 100 लेवल गेम + परीक्षा',
+    kakko:'🔤 कक्को (34)', abcd:'🅰️ A to Z (26)', anim:'🐶 जानवर', fruit:'🍎 फल',
+    veh:'🚗 वाहन', veg:'🥦 सब्जियां', bird:'🦜 पक्षी', nums:'🔢 1 से 100',
+    col:'🌈 रंग', shape:'🔺 आकार', mem:'🧠 जोड़ी गेम (Memory)',
+    daily:'🎯 आज की चुनौती', home:'🏠 घर', back:'⬅️ वापस',
+    listen:'🔊 सुनो', playThis:'🎮 इसका गेम खेलो',
+    findAns:'चलो, सही जवाब ढूंढो!', great:'बहुत बढ़िया!', retry:'फिर कोशिश करो!',
+    midExam:'⭐ मध्य परीक्षा (50)', finalExam:'👑 महा-परीक्षा (100)',
+    easy:'आसान', med:'थोड़ा कठिन', hard:'बहुत कठिन',
+    whereIs:'कहाँ है?', countQ:'कितने हैं? गिनो', matchQ:'विलोम जोड़ी ढूंढो',
+    bigQ:'सबसे बड़ा नंबर कौन सा है?', smallQ:'सबसे छोटा नंबर कौन सा है?',
+    r1:'पॉइंट बाकी (पहला इनाम 🎁)', r2:'पॉइंट बाकी (गोल्ड मेडल 🥇)',
+    r3:'पॉइंट बाकी (सुपर चैंपियन 👑)', r4:'आप सुपर चैंपियन हैं! 👑'
+  },
+  en: {
+    title:'Masti Pathshala', who:'Who is playing?', pts:'Points', day:'Days',
+    learnSec:'📚 Learn', gameSec:'🏆 100-Level Games + Exams',
+    kakko:'🔤 Kakko (34)', abcd:'🅰️ A to Z (26)', anim:'🐶 Animals', fruit:'🍎 Fruits',
+    veh:'🚗 Vehicles', veg:'🥦 Vegetables', bird:'🦜 Birds', nums:'🔢 1 to 100',
+    col:'🌈 Colors', shape:'🔺 Shapes', mem:'🧠 Memory Game',
+    daily:'🎯 Daily Challenge', home:'🏠 Home', back:'⬅️ Back',
+    listen:'🔊 Listen', playThis:'🎮 Play Quiz',
+    findAns:'Find the right answer!', great:'Great job!', retry:'Try again!',
+    midExam:'⭐ Mid Exam (50)', finalExam:'👑 Final Exam (100)',
+    easy:'EASY', med:'MEDIUM', hard:'HARD',
+    whereIs:'Where is', countQ:'How many? Count!', matchQ:'Find opposite word',
+    bigQ:'Which number is BIGGEST?', smallQ:'Which number is SMALLEST?',
+    r1:'points left (First Gift 🎁)', r2:'points left (Gold Medal 🥇)',
+    r3:'points left (Super Champion 👑)', r4:'You are Super Champion! 👑'
+  }
+};
+
+var state = {
+  pts:0, streak:0, av:'🐰', lang:'gu', musicOn:true,
+  prog:{picture:0, count:0, kakko:0, abcd:0, puzzle:0, match:0}
+};
 try {
-  var saved = localStorage.getItem('mp_all_v1');
-  if(saved) state = JSON.parse(saved);
+  var saved = localStorage.getItem('mp_100lvl_v1');
+  if(saved) {
+    var parsed = JSON.parse(saved);
+    if(parsed && parsed.prog) state = parsed;
+  }
 } catch(e){}
 
-var curLearn='kakko', curCh='picture', audioCtx=null, bgmTimer=null, melIdx=0;
+var curLearn='kakko', curCh='picture', curLvl=1, lastQKey='';
+var examMode=false, examStep=0, examTotal=0, examScore=0;
+var audioCtx=null, bgmTimer=null, melIdx=0;
 var MELODY = [261.6, 329.6, 392.0, 329.6, 293.7, 349.2, 440.0, 349.2];
 
+function t(key){ return (UI[state.lang] && UI[state.lang][key]) || UI.gu[key]; }
+
 function save(){
-  try { localStorage.setItem('mp_all_v1', JSON.stringify(state)); } catch(e){}
+  try { localStorage.setItem('mp_100lvl_v1', JSON.stringify(state)); } catch(e){}
   document.getElementById('ptsVal').textContent = state.pts;
   document.getElementById('streakVal').textContent = state.streak;
 
@@ -426,10 +607,9 @@ function save(){
     var p = state.pts;
     var target = p < 100 ? 100 : (p < 200 ? 200 : 500);
     rb.style.width = Math.min(100, Math.round((p / target) * 100)) + '%';
-    rt.textContent = p < 100 ? (100 - p) + ' પોઇન્ટ બાકી (પહેલું ઇનામ 🎁)' :
-                     p < 200 ? (200 - p) + ' પોઇન્ટ બાકી (ગોલ્ડ મેડલ 🥇)' :
-                     p < 500 ? (500 - p) + ' પોઇન્ટ બાકી (સુપર ચેમ્પિયન 👑)' :
-                     'તમે સુપર ચેમ્પિયન છો! 👑';
+    rt.textContent = p < 100 ? (100 - p) + ' ' + t('r1') :
+                     p < 200 ? (200 - p) + ' ' + t('r2') :
+                     p < 500 ? (500 - p) + ' ' + t('r3') : t('r4');
   }
   renderChallenges();
 }
@@ -441,11 +621,29 @@ function setLang(l){
     var el = document.getElementById('lb-'+ks[i]);
     if(el) el.classList.toggle('active', ks[i]===l);
   }
-  document.getElementById('appTitle').textContent = l==='gu'?'મસ્તી પાઠશાળા':(l==='hi'?'मस्ती पाठशाला':'Masti Pathshala');
-  document.getElementById('whoLbl').textContent = l==='gu'?'કોણ રમે છે?':(l==='hi'?'कौन खेल रहा है?':'Who is playing?');
-  document.getElementById('ptsLbl').textContent = l==='gu'?'પોઇન્ટ':(l==='hi'?'पॉइंट':'Points');
-  document.getElementById('dayLbl').textContent = l==='gu'?'દિવસ':(l==='hi'?'दिन':'Days');
-  document.getElementById('dailyBtn').textContent = l==='gu'?'🎯 આજની ચેલેન્જ':(l==='hi'?'🎯 आज की चुनौती':'🎯 Daily Challenge');
+  document.getElementById('appTitle').textContent = t('title');
+  document.getElementById('whoLbl').textContent = t('who');
+  document.getElementById('ptsLbl').textContent = t('pts');
+  document.getElementById('dayLbl').textContent = t('day');
+  document.getElementById('learnSecLbl').textContent = t('learnSec');
+  document.getElementById('gameSecLbl').textContent = t('gameSec');
+  document.getElementById('cKakko').textContent = t('kakko');
+  document.getElementById('cAbcd').textContent = t('abcd');
+  document.getElementById('cAnim').textContent = t('anim');
+  document.getElementById('cFruit').textContent = t('fruit');
+  document.getElementById('cVeh').textContent = t('veh');
+  document.getElementById('cVeg').textContent = t('veg');
+  document.getElementById('cBird').textContent = t('bird');
+  document.getElementById('cNums').textContent = t('nums');
+  document.getElementById('cCol').textContent = t('col');
+  document.getElementById('cShape').textContent = t('shape');
+  document.getElementById('memBtn').textContent = t('mem');
+  document.getElementById('dailyBtn').textContent = t('daily');
+  document.getElementById('backHomeBtn').textContent = t('home');
+  document.getElementById('listenBtn').textContent = t('listen');
+  document.getElementById('playLearnBtn').textContent = t('playThis');
+  document.getElementById('mapBackBtn').textContent = t('back');
+  document.getElementById('gameBackBtn').textContent = t('back');
   save();
 }
 
@@ -505,17 +703,34 @@ function speak(text){
 }
 
 function toast(msg){
-  var t = document.getElementById('toast');
-  t.textContent = msg; t.style.display = 'block';
-  clearTimeout(t._t); t._t = setTimeout(function(){ t.style.display='none'; }, 1300);
+  var el = document.getElementById('toast');
+  el.textContent = msg; el.style.display = 'block';
+  clearTimeout(el._t); el._t = setTimeout(function(){ el.style.display='none'; }, 1500);
 }
 function setTeacher(msg){ document.getElementById('teacherMsg').textContent = msg; }
 function showScreen(id){
   var sc = document.querySelectorAll('.screen');
   for(var i=0; i<sc.length; i++) sc[i].classList.remove('active');
   document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
 }
-function goHome(){ sfx(420); showScreen('screen-home'); }
+function goHome(){ sfx(420); examMode=false; showScreen('screen-home'); }
+function backFromGame(){
+  sfx(420); examMode=false;
+  if(document.getElementById('levelBadge').textContent.indexOf('Memory') !== -1) goHome();
+  else openLevelMap(curCh);
+}
+
+function pickUnique(arr, keyFn){
+  if(!arr || arr.length === 0) return null;
+  var tries = 0, item;
+  do {
+    item = arr[Math.floor(Math.random() * arr.length)];
+    tries++;
+  } while(tries < 15 && keyFn(item) === lastQKey);
+  lastQKey = keyFn(item);
+  return item;
+}
 
 function renderChallenges(){
   var html = '';
@@ -523,10 +738,10 @@ function renderChallenges(){
     var c = CHALLENGES[i];
     var p = (state.prog && state.prog[c.id]) || 0;
     var pct = Math.min(100, Math.round((p/c.max)*100));
-    html += '<div class="ch-card" style="--bar:' + c.bar + '" onclick="openChallenge(\'' + c.id + '\')">' +
+    html += '<div class="ch-card" style="--bar:' + c.bar + '" onclick="openLevelMap(\'' + c.id + '\')">' +
       '<div class="ch-icon">' + c.icon + '</div>' +
       '<div class="ch-info">' +
-        '<div class="ch-title">' + c.title[state.lang] + ' (' + p + '/' + c.max + ')</div>' +
+        '<div class="ch-title"><span>' + c.title[state.lang] + '</span><span class="ch-sub">' + p + ' / ' + c.max + '</span></div>' +
         '<div class="ch-prog"><div class="ch-fill" style="width:' + pct + '%"></div></div>' +
       '</div></div>';
   }
@@ -537,41 +752,55 @@ function openLearn(type){
   sfx(500); curLearn = type; showScreen('screen-learn');
   var body = document.getElementById('learnBody');
   var title = document.getElementById('learnTitle');
-  var l = state.lang, h = '', i;
+  var l = state.lang, h = '', i, x;
+
   if(type==='kakko'){
-    title.textContent='🔤 કક્કો';
+    title.textContent = t('kakko');
     h = '<div class="item-grid-3">';
     for(i=0; i<KAKKO.length; i++){
-      var x = KAKKO[i];
-      h += '<div class="item-tile" onclick="sfx(560);speak(\'' + x.l + ' ' + x.w + '\')"><div class="tile-big">' + x.l + '</div><div class="tile-emoji">' + x.e + '</div></div>';
+      x = KAKKO[i];
+      h += '<div class="item-tile" onclick="sfx(560);speak(\'' + x.l + ' ' + x.w + '\')"><div class="tile-big">' + x.l + '</div><div class="tile-emoji">' + x.e + '</div><div class="tile-lbl">' + x.w + '</div></div>';
     }
     body.innerHTML = h + '</div>';
-  } else if(type==='animals'){
-    title.textContent=l==='gu'?'🐶 પ્રાણીઓ':(l==='hi'?'🐶 जानवर':'🐶 Animals');
+  } else if(type==='abcd'){
+    title.textContent = t('abcd');
     h = '<div class="item-grid-3">';
-    for(i=0; i<ANIMALS.length; i++){
-      var a = ANIMALS[i];
-      h += '<div class="item-tile" onclick="sfx(560);speak(\'' + a[l] + '\')"><div class="tile-emoji">' + a.e + '</div><div class="tile-lbl">' + a[l] + '</div></div>';
+    for(i=0; i<ABCD.length; i++){
+      x = ABCD[i];
+      h += '<div class="item-tile" onclick="sfx(560);speak(\'' + x.l + ' for ' + x.w + '\')"><div class="tile-big">' + x.l + '</div><div class="tile-emoji">' + x.e + '</div><div class="tile-lbl">' + x.w + '</div></div>';
+    }
+    body.innerHTML = h + '</div>';
+  } else if(type==='animals' || type==='fruits' || type==='vehicles' || type==='veggies' || type==='birds'){
+    var map = {
+      animals: {t:'anim', d:ANIMALS}, fruits: {t:'fruit', d:FRUITS},
+      vehicles: {t:'veh', d:VEHICLES}, veggies: {t:'veg', d:VEGGIES}, birds: {t:'bird', d:BIRDS}
+    };
+    title.textContent = t(map[type].t);
+    var list = map[type].d;
+    h = '<div class="item-grid-3">';
+    for(i=0; i<list.length; i++){
+      x = list[i];
+      h += '<div class="item-tile" onclick="sfx(560);speak(\'' + x[l] + '\')"><div class="tile-emoji">' + x.e + '</div><div class="tile-lbl">' + x[l] + '</div></div>';
     }
     body.innerHTML = h + '</div>';
   } else if(type==='colors'){
-    title.textContent=l==='gu'?'🌈 રંગ':(l==='hi'?'🌈 रंग':'🌈 Colors');
+    title.textContent = t('col');
     h = '<div class="item-grid-3">';
     for(i=0; i<COLORS.length; i++){
-      var c = COLORS[i];
-      h += '<div class="item-tile" onclick="sfx(560);speak(\'' + c[l] + '\')"><div class="color-dot" style="background:' + c.c + '"></div><div class="tile-lbl">' + c[l] + '</div></div>';
+      x = COLORS[i];
+      h += '<div class="item-tile" onclick="sfx(560);speak(\'' + x[l] + '\')"><div class="color-dot" style="background:' + x.c + '"></div><div class="tile-lbl">' + x[l] + '</div></div>';
     }
     body.innerHTML = h + '</div>';
   } else if(type==='shapes'){
-    title.textContent=l==='gu'?'🔺 આકાર':(l==='hi'?'🔺 आकार':'🔺 Shapes');
+    title.textContent = t('shape');
     h = '<div class="item-grid-3">';
     for(i=0; i<SHAPES.length; i++){
-      var s = SHAPES[i];
-      h += '<div class="item-tile" onclick="sfx(560);speak(\'' + s[l] + '\')"><svg class="shape-svg" viewBox="0 0 100 100">' + s.svg + '</svg><div class="tile-lbl">' + s[l] + '</div></div>';
+      x = SHAPES[i];
+      h += '<div class="item-tile" onclick="sfx(560);speak(\'' + x[l] + '\')"><svg class="shape-svg" viewBox="0 0 100 100">' + x.svg + '</svg><div class="tile-lbl">' + x[l] + '</div></div>';
     }
     body.innerHTML = h + '</div>';
   } else if(type==='nums'){
-    title.textContent='🔢 ૧ થી ૧૦૦';
+    title.textContent = t('nums');
     h = '<div class="num-grid-4">';
     for(i=1; i<=100; i++){
       h += '<div class="num-tile" onclick="sfx(' + (400+(i%10)*30) + ');speak(\'' + i + '\')">' + i + '</div>';
@@ -581,19 +810,249 @@ function openLearn(type){
 }
 
 function playFromLearn(){
-  if(curLearn==='kakko') openChallenge('kakko');
-  else if(curLearn==='nums') openChallenge('count');
-  else if(curLearn==='shapes') openChallenge('puzzle');
-  else openChallenge('picture');
+  if(curLearn==='kakko') openLevelMap('kakko');
+  else if(curLearn==='abcd') openLevelMap('abcd');
+  else if(curLearn==='nums') openLevelMap('count');
+  else if(curLearn==='shapes') openLevelMap('puzzle');
+  else openLevelMap('picture');
+}
+
+function openChallenge(id){
+  sfx(500);
+  if(id==='daily'){
+    var list=['picture','count','kakko','abcd','puzzle','match'];
+    curCh = list[Math.floor(Math.random()*list.length)];
+    curLvl = (state.prog[curCh] || 0) + 1;
+    if(curLvl > 100) curLvl = 100;
+    startLevel(curCh, curLvl);
+  } else {
+    openLevelMap(id);
+  }
+}
+
+function openLevelMap(id){
+  sfx(480); curCh = id;
+  var info = CHALLENGES[0];
+  for(var i=0; i<CHALLENGES.length; i++) if(CHALLENGES[i].id===id) info = CHALLENGES[i];
+  document.getElementById('mapTitle').textContent = info.icon + ' ' + info.title[state.lang] + ' (100)';
+  var unlocked = (state.prog[id] || 0) + 1;
+  var h = '';
+  for(var lv=1; lv<=100; lv++){
+    var isExam = (lv === 50 || lv === 100);
+    var cls = 'lvl-btn';
+    if(isExam) cls += ' exam';
+    if(lv < unlocked) cls += ' done';
+    else if(lv === unlocked) cls += ' cur';
+    var lbl = lv === 50 ? '50★' : (lv === 100 ? '100👑' : lv);
+    h += '<div class="' + cls + '" onclick="startLevel(\'' + id + '\',' + lv + ')">' + lbl + '</div>';
+  }
+  document.getElementById('lvlGrid').innerHTML = h;
+  showScreen('screen-map');
+}
+
+function startLevel(id, lv){
+  var unlocked = (state.prog[id] || 0) + 1;
+  if(lv > unlocked){
+    toast('🔒 Level ' + unlocked + ' First!');
+    sfx(220, 0.15, 'sawtooth');
+    return;
+  }
+  curCh = id; curLvl = lv;
+  if(lv === 50 || lv === 100){
+    examMode = true; examStep = 1; examScore = 0;
+    examTotal = (lv === 50) ? 5 : 10;
+  } else {
+    examMode = false;
+  }
+  showScreen('screen-game');
+  renderRound();
+}
+
+function updateLevelHeader(){
+  var dp = document.getElementById('diffPill');
+  if(examMode){
+    dp.className = 'diff-pill diff-exam';
+    dp.textContent = (curLvl === 50 ? t('midExam') : t('finalExam')) + ' (' + examStep + '/' + examTotal + ')';
+    document.getElementById('levelBadge').textContent = 'Level ' + curLvl + ' / 100';
+  } else {
+    document.getElementById('levelBadge').textContent = 'Level ' + curLvl + ' / 100';
+    if(curLvl <= 33){ dp.className = 'diff-pill diff-easy'; dp.textContent = t('easy'); }
+    else if(curLvl <= 49){ dp.className = 'diff-pill diff-med'; dp.textContent = t('med'); }
+    else { dp.className = 'diff-pill diff-hard'; dp.textContent = t('hard'); }
+  }
+}
+
+function renderRound(){
+  updateLevelHeader();
+  setTeacher(t('findAns'));
+  if(curCh==='picture') genPicture();
+  else if(curCh==='count') genCount();
+  else if(curCh==='kakko') genKakkoQ();
+  else if(curCh==='abcd') genAbcd();
+  else if(curCh==='puzzle') genPuzzle();
+  else if(curCh==='match') genMatch();
+}
+
+function winRound(){
+  sfx(820);
+  setTeacher(t('great')); speak(t('great'));
+  if(state.streak === 0) state.streak = 1;
+
+  if(examMode){
+    examScore++;
+    if(examStep < examTotal){
+      examStep++;
+      state.pts += 10; save(); toast('+10 ⭐');
+      setTimeout(renderRound, 850);
+    } else {
+      var bonus = (curLvl === 50) ? 50 : 100;
+      state.pts += bonus;
+      if(curLvl > (state.prog[curCh] || 0)) state.prog[curCh] = curLvl;
+      save();
+      toast('🎉 EXAM PASS! +' + bonus + ' ⭐');
+      examMode = false;
+      setTimeout(function(){ openLevelMap(curCh); }, 1500);
+    }
+    return;
+  }
+
+  state.pts += 10;
+  if(curLvl > (state.prog[curCh] || 0)) state.prog[curCh] = curLvl;
+  save(); toast('+10 ⭐');
+  if(curLvl < 100){
+    curLvl++;
+    if(curLvl === 50 || curLvl === 100){
+      setTimeout(function(){ startLevel(curCh, curLvl); }, 950);
+    } else {
+      setTimeout(renderRound, 850);
+    }
+  } else {
+    setTimeout(function(){ openLevelMap(curCh); }, 1200);
+  }
+}
+
+function wrongRound(btn){
+  sfx(220, 0.2, 'sawtooth');
+  btn.classList.add('wrong');
+  setTeacher(t('retry')); speak(t('retry'));
+}
+function chk(btn, val, ans){
+  if(String(val) === String(ans)){ btn.classList.add('correct'); winRound(); }
+  else wrongRound(btn);
+}
+
+function genPicture(){
+  var l = state.lang;
+  var pool = curLvl <= 33 ? ANIMALS.slice(0,15).concat(FRUITS.slice(0,10)) :
+             (curLvl <= 49 ? ANIMALS.concat(FRUITS, VEHICLES) : ALL_PIC_ITEMS);
+  var ans = pickUnique(pool, function(x){ return x.en; });
+  var opts = [ans];
+  var optCount = curLvl <= 15 ? 2 : 4;
+  while(opts.length < optCount){
+    var r = pool[Math.floor(Math.random()*pool.length)];
+    if(opts.indexOf(r) === -1) opts.push(r);
+  }
+  opts.sort(function(){ return Math.random()-0.5; });
+  var q = l==='en' ? (t('whereIs') + ' ' + ans.en + '?') : (ans[l] + ' ' + t('whereIs'));
+  var h = '<div class="q-prompt">' + q + '</div><div class="opts-2">';
+  for(var i=0; i<opts.length; i++){
+    h += '<button class="opt-card opt-c' + (i%4) + '" onclick="chk(this,\'' + opts[i].en + '\',\'' + ans.en + '\')"><span style="font-size:50px">' + opts[i].e + '</span></button>';
+  }
+  document.getElementById('gameBody').innerHTML = h + '</div>';
+  speak(q);
+}
+
+function genCount(){
+  var maxN = curLvl <= 33 ? 6 : (curLvl <= 49 ? 10 : 15);
+  var n = Math.floor(Math.random()*maxN) + 1;
+  var em = ['🥭','🍌','🍎','⭐','🚗','🎈'][Math.floor(Math.random()*6)];
+  var opts = [n];
+  while(opts.length < 4){
+    var r = Math.max(1, n + Math.floor(Math.random()*7) - 3);
+    if(opts.indexOf(r) === -1) opts.push(r);
+  }
+  opts.sort(function(){ return Math.random()-0.5; });
+  var str = ''; for(var k=0; k<n; k++) str += em;
+  var q = t('countQ');
+  var h = '<div class="q-prompt">' + q + '</div><div class="q-big" style="font-size:' + (n>9?'34px':'42px') + '">' + str + '</div><div class="opts-2">';
+  for(var i=0; i<opts.length; i++){
+    h += '<button class="opt-card opt-c' + i + '" onclick="chk(this,\'' + opts[i] + '\',\'' + n + '\')">' + opts[i] + '</button>';
+  }
+  document.getElementById('gameBody').innerHTML = h + '</div>';
+  speak(q);
+}
+
+function genKakkoQ(){
+  var ans = pickUnique(KAKKO, function(x){ return x.l; });
+  var opts = [ans];
+  while(opts.length < 4){
+    var r = KAKKO[Math.floor(Math.random()*KAKKO.length)];
+    if(opts.indexOf(r) === -1) opts.push(r);
+  }
+  opts.sort(function(){ return Math.random()-0.5; });
+  var h = '<div class="q-big" style="font-size:64px;margin:14px 0 18px;">' + ans.l + '</div><div class="opts-2">';
+  for(var i=0; i<opts.length; i++){
+    h += '<button class="opt-card opt-c' + i + '" onclick="chk(this,\'' + opts[i].l + '\',\'' + ans.l + '\')"><span style="font-size:48px">' + opts[i].e + '</span></button>';
+  }
+  document.getElementById('gameBody').innerHTML = h + '</div>';
+  speak(ans.l);
+}
+
+function genAbcd(){
+  var ans = pickUnique(ABCD, function(x){ return x.l; });
+  var opts = [ans];
+  while(opts.length < 4){
+    var r = ABCD[Math.floor(Math.random()*ABCD.length)];
+    if(opts.indexOf(r) === -1) opts.push(r);
+  }
+  opts.sort(function(){ return Math.random()-0.5; });
+  var h = '<div class="q-big" style="font-size:64px;margin:14px 0 18px;">' + ans.l + '</div><div class="opts-2">';
+  for(var i=0; i<opts.length; i++){
+    h += '<button class="opt-card opt-c' + i + '" onclick="chk(this,\'' + opts[i].l + '\',\'' + ans.l + '\')"><span style="font-size:48px">' + opts[i].e + '</span></button>';
+  }
+  document.getElementById('gameBody').innerHTML = h + '</div>';
+  speak(ans.l);
+}
+
+function genMatch(){
+  var l = state.lang;
+  var p = pickUnique(PAIRS, function(x){ return x.q.en; });
+  var q = t('matchQ');
+  var h = '<div class="q-prompt">' + q + '</div><div class="q-big" style="font-size:38px;">' + p.q[l] + '</div><div class="opts-2">';
+  for(var i=0; i<p.o.length; i++){
+    h += '<button class="opt-card opt-c' + i + '" style="font-size:20px" onclick="chk(this,\'' + p.o[i].en + '\',\'' + p.a.en + '\')">' + p.o[i][l] + '</button>';
+  }
+  document.getElementById('gameBody').innerHTML = h + '</div>';
+  speak(q + ' ' + p.q[l]);
+}
+
+function genPuzzle(){
+  var maxN = curLvl <= 33 ? 20 : (curLvl <= 49 ? 50 : 100);
+  var askBig = (curLvl <= 49) ? true : (Math.random() > 0.5);
+  var nums = [];
+  while(nums.length < 4){
+    var r = Math.floor(Math.random()*maxN) + 1;
+    if(nums.indexOf(r) === -1) nums.push(r);
+  }
+  var target = askBig ? Math.max.apply(null, nums) : Math.min.apply(null, nums);
+  var q = askBig ? t('bigQ') : t('smallQ');
+  var h = '<div class="q-prompt">' + q + '</div><div class="opts-2">';
+  for(var i=0; i<nums.length; i++){
+    h += '<button class="opt-card opt-c' + i + '" onclick="chk(this,\'' + nums[i] + '\',\'' + target + '\')">' + nums[i] + '</button>';
+  }
+  document.getElementById('gameBody').innerHTML = h + '</div>';
+  speak(q);
 }
 
 var mF=null, mL=false, mM=0;
 function openMemory(){
   sfx(500); showScreen('screen-game');
   document.getElementById('levelBadge').textContent = '🧠 Memory';
-  setTeacher(state.lang==='gu'?'સરખી જોડી શોધો':'Find Pairs!');
-  var d=['🐱','🐐','🦁','🍎','🚗','⭐'];
-  var deck=d.concat(d).sort(function(){ return Math.random()-0.5; });
+  document.getElementById('diffPill').className = 'diff-pill diff-easy';
+  document.getElementById('diffPill').textContent = t('mem');
+  setTeacher(t('findAns'));
+  var d = ['🐱','🦁','🍎','🚗','🦜','⭐'];
+  var deck = d.concat(d).sort(function(){ return Math.random()-0.5; });
   mF=null; mL=false; mM=0;
   var h = '<div class="mem-grid">';
   for(var i=0; i<deck.length; i++){
@@ -602,146 +1061,23 @@ function openMemory(){
   document.getElementById('gameBody').innerHTML = h + '</div>';
 }
 function flipMem(el){
-  if(mL||el.classList.contains('open')||el.classList.contains('matched')) return;
-  sfx(540); el.classList.add('open'); el.textContent=el.dataset.ic;
-  if(!mF){ mF=el; } else {
-    mL=true;
-    if(mF.dataset.ic===el.dataset.ic){
-      sfx(780); speak('વાહ!');
+  if(mL || el.classList.contains('open') || el.classList.contains('matched')) return;
+  sfx(540); el.classList.add('open'); el.textContent = el.dataset.ic;
+  if(!mF){ mF = el; } else {
+    mL = true;
+    if(mF.dataset.ic === el.dataset.ic){
+      sfx(780); speak(t('great'));
       mF.classList.add('matched'); el.classList.add('matched');
       mM++; mF=null; mL=false;
-      if(mM===6){ state.pts+=15; save(); toast('+15 ⭐'); setTimeout(openMemory,1400); }
+      if(mM === 6){ state.pts += 20; save(); toast('+20 ⭐'); setTimeout(openMemory, 1300); }
     } else {
-      sfx(220,0.2,'sawtooth');
+      sfx(220, 0.2, 'sawtooth');
       setTimeout(function(){ mF.classList.remove('open'); el.classList.remove('open'); mF.textContent='?'; el.textContent='?'; mF=null; mL=false; }, 650);
     }
   }
 }
 
-function openChallenge(id){
-  sfx(500);
-  if(id==='daily'){
-    var list=['picture','count','kakko','puzzle','match','abcd'];
-    curCh=list[Math.floor(Math.random()*list.length)];
-  } else curCh=id;
-  if(curCh==='puzzle'){ openPuzzleMap(); return; }
-  showScreen('screen-game'); renderChallenge();
-}
-function openPuzzleMap(){
-  showScreen('screen-map');
-  var cur=(state.prog.puzzle||0)+1;
-  var h='';
-  for(var i=1;i<=50;i++){
-    var cls=i<cur?'lvl-btn done':(i===cur?'lvl-btn cur':'lvl-btn');
-    h+='<div class="' + cls + '" onclick="showScreen(\'screen-game\');curCh=\'puzzle\';renderChallenge()">' + i + '</div>';
-  }
-  document.getElementById('lvlGrid').innerHTML=h;
-}
-function renderChallenge(){
-  var info=CHALLENGES[0];
-  for(var i=0;i<CHALLENGES.length;i++) if(CHALLENGES[i].id===curCh) info=CHALLENGES[i];
-  var lvl=(state.prog[curCh]||0)+1;
-  document.getElementById('levelBadge').textContent=lvl + ' / ' + info.max;
-  setTeacher(state.lang==='gu'?'ચાલો, જવાબ શોધો':(state.lang==='hi'?'चलो, जवाब ढूंढो':'Find the answer!'));
-  if(curCh==='picture') genPicture();
-  else if(curCh==='count') genCount();
-  else if(curCh==='kakko') genKakkoQ();
-  else if(curCh==='puzzle') genPuzzle();
-  else if(curCh==='match') genMatch();
-  else if(curCh==='abcd') genAbcd();
-}
-function winRound(){
-  sfx(820);
-  var okMsg = state.lang==='gu'?'ખૂબ સરસ!':(state.lang==='hi'?'बहुत बढ़िया!':'Great job!');
-  setTeacher(okMsg); speak(okMsg);
-  state.pts+=10; state.prog[curCh]=(state.prog[curCh]||0)+1;
-  if(state.streak===0) state.streak=1;
-  save(); toast('+10 ⭐');
-  setTimeout(renderChallenge, 950);
-}
-function wrongRound(btn){
-  sfx(220,0.2,'sawtooth'); btn.classList.add('wrong');
-  var wMsg = state.lang==='gu'?'ફરી પ્રયત્ન કરો':(state.lang==='hi'?'फिर कोशिश करो':'Try again!');
-  setTeacher(wMsg); speak(wMsg);
-}
-function chk(btn, val, ans){ if(String(val)===String(ans)){ btn.classList.add('correct'); winRound(); } else wrongRound(btn); }
-
-function genPicture(){
-  var l=state.lang;
-  var ans=ANIMALS[Math.floor(Math.random()*ANIMALS.length)];
-  var opts=[ans];
-  while(opts.length<4){ var r=ANIMALS[Math.floor(Math.random()*ANIMALS.length)]; if(opts.indexOf(r)===-1) opts.push(r); }
-  opts.sort(function(){ return Math.random()-0.5; });
-  var q = l==='gu'?(ans.gu+' ક્યાં છે?'):(l==='hi'?(ans.hi+' कहाँ है?'):('Where is '+ans.en+'?'));
-  var h='<div class="q-prompt">' + q + '</div><div class="opts-2">';
-  for(var i=0;i<opts.length;i++){
-    h+='<button class="opt-card opt-c' + i + '" onclick="chk(this,\'' + opts[i].en + '\',\'' + ans.en + '\')"><span style="font-size:50px">' + opts[i].e + '</span></button>';
-  }
-  document.getElementById('gameBody').innerHTML=h+'</div>';
-  speak(q);
-}
-function genCount(){
-  var n=Math.floor(Math.random()*6)+1;
-  var em=['🥭','🍌','🍎','⭐'][Math.floor(Math.random()*4)];
-  var opts=[n];
-  while(opts.length<4){ var r=Math.floor(Math.random()*7)+1; if(opts.indexOf(r)===-1) opts.push(r); }
-  opts.sort(function(){ return Math.random()-0.5; });
-  var q = state.lang==='gu'?'કેટલાં છે? ગણો':(state.lang==='hi'?'कितने हैं? गिनो':'How many?');
-  var str=''; for(var k=0;k<n;k++) str+=em;
-  var h='<div class="q-prompt">' + q + '</div><div class="q-big">' + str + '</div><div class="opts-2">';
-  for(var i=0;i<opts.length;i++){
-    h+='<button class="opt-card opt-c' + i + '" onclick="chk(this,\'' + opts[i] + '\',\'' + n + '\')">' + opts[i] + '</button>';
-  }
-  document.getElementById('gameBody').innerHTML=h+'</div>';
-  speak(q);
-}
-function genKakkoQ(){
-  var ans=KAKKO[Math.floor(Math.random()*KAKKO.length)];
-  var opts=[ans];
-  while(opts.length<4){ var r=KAKKO[Math.floor(Math.random()*KAKKO.length)]; if(opts.indexOf(r)===-1) opts.push(r); }
-  opts.sort(function(){ return Math.random()-0.5; });
-  var h='<div class="q-prompt">' + ans.l + ' - ' + ans.w + '</div><div class="q-big">' + ans.l + '</div><div class="opts-2">';
-  for(var i=0;i<opts.length;i++){
-    h+='<button class="opt-card opt-c' + i + '" onclick="chk(this,\'' + opts[i].l + '\',\'' + ans.l + '\')"><span style="font-size:48px">' + opts[i].e + '</span></button>';
-  }
-  document.getElementById('gameBody').innerHTML=h+'</div>';
-  speak(ans.l + ' ' + ans.w);
-}
-function genAbcd(){
-  var ans=ABCD[Math.floor(Math.random()*ABCD.length)];
-  var opts=[ans];
-  while(opts.length<4){ var r=ABCD[Math.floor(Math.random()*ABCD.length)]; if(opts.indexOf(r)===-1) opts.push(r); }
-  opts.sort(function(){ return Math.random()-0.5; });
-  var h='<div class="q-prompt">' + ans.l + ' - ' + ans.w + '</div><div class="q-big">' + ans.l + '</div><div class="opts-2">';
-  for(var i=0;i<opts.length;i++){
-    h+='<button class="opt-card opt-c' + i + '" onclick="chk(this,\'' + opts[i].l + '\',\'' + ans.l + '\')"><span style="font-size:48px">' + opts[i].e + '</span></button>';
-  }
-  document.getElementById('gameBody').innerHTML=h+'</div>';
-  speak(ans.l + ' for ' + ans.w);
-}
-function genMatch(){
-  var p=PAIRS[Math.floor(Math.random()*PAIRS.length)];
-  var h='<div class="q-prompt">જોડી શોધો</div><div class="q-big" style="font-size:40px">' + p.q + '</div><div class="opts-2">';
-  for(var i=0;i<p.o.length;i++){
-    h+='<button class="opt-card opt-c' + i + '" style="font-size:22px" onclick="chk(this,\'' + p.o[i] + '\',\'' + p.a + '\')">' + p.o[i] + '</button>';
-  }
-  document.getElementById('gameBody').innerHTML=h+'</div>';
-  speak('જોડી શોધો ' + p.q);
-}
-function genPuzzle(){
-  var nums=[];
-  while(nums.length<4){ var r=Math.floor(Math.random()*9)+1; if(nums.indexOf(r)===-1) nums.push(r); }
-  var max=Math.max.apply(null, nums);
-  var q=state.lang==='gu'?'સૌથી મોટો આંકડો કયો?':(state.lang==='hi'?'सबसे बड़ा नंबर कौन सा है?':'Which is biggest?');
-  var h='<div class="q-prompt">' + q + '</div><div class="opts-2">';
-  for(var i=0;i<nums.length;i++){
-    h+='<button class="opt-card opt-c' + i + '" onclick="chk(this,\'' + nums[i] + '\',\'' + max + '\')">' + nums[i] + '</button>';
-  }
-  document.getElementById('gameBody').innerHTML=h+'</div>';
-  speak(q);
-}
-
-save();
+setLang(state.lang || 'gu');
 </script>
 </body>
 </html>
