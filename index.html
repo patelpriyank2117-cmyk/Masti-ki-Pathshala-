@@ -536,4 +536,212 @@ function renderChallenges(){
 function openLearn(type){
   sfx(500); curLearn = type; showScreen('screen-learn');
   var body = document.getElementById('learnBody');
-  var title = document.getElementById('le
+  var title = document.getElementById('learnTitle');
+  var l = state.lang, h = '', i;
+  if(type==='kakko'){
+    title.textContent='🔤 કક્કો';
+    h = '<div class="item-grid-3">';
+    for(i=0; i<KAKKO.length; i++){
+      var x = KAKKO[i];
+      h += '<div class="item-tile" onclick="sfx(560);speak(\'' + x.l + ' ' + x.w + '\')"><div class="tile-big">' + x.l + '</div><div class="tile-emoji">' + x.e + '</div></div>';
+    }
+    body.innerHTML = h + '</div>';
+  } else if(type==='animals'){
+    title.textContent=l==='gu'?'🐶 પ્રાણીઓ':(l==='hi'?'🐶 जानवर':'🐶 Animals');
+    h = '<div class="item-grid-3">';
+    for(i=0; i<ANIMALS.length; i++){
+      var a = ANIMALS[i];
+      h += '<div class="item-tile" onclick="sfx(560);speak(\'' + a[l] + '\')"><div class="tile-emoji">' + a.e + '</div><div class="tile-lbl">' + a[l] + '</div></div>';
+    }
+    body.innerHTML = h + '</div>';
+  } else if(type==='colors'){
+    title.textContent=l==='gu'?'🌈 રંગ':(l==='hi'?'🌈 रंग':'🌈 Colors');
+    h = '<div class="item-grid-3">';
+    for(i=0; i<COLORS.length; i++){
+      var c = COLORS[i];
+      h += '<div class="item-tile" onclick="sfx(560);speak(\'' + c[l] + '\')"><div class="color-dot" style="background:' + c.c + '"></div><div class="tile-lbl">' + c[l] + '</div></div>';
+    }
+    body.innerHTML = h + '</div>';
+  } else if(type==='shapes'){
+    title.textContent=l==='gu'?'🔺 આકાર':(l==='hi'?'🔺 आकार':'🔺 Shapes');
+    h = '<div class="item-grid-3">';
+    for(i=0; i<SHAPES.length; i++){
+      var s = SHAPES[i];
+      h += '<div class="item-tile" onclick="sfx(560);speak(\'' + s[l] + '\')"><svg class="shape-svg" viewBox="0 0 100 100">' + s.svg + '</svg><div class="tile-lbl">' + s[l] + '</div></div>';
+    }
+    body.innerHTML = h + '</div>';
+  } else if(type==='nums'){
+    title.textContent='🔢 ૧ થી ૧૦૦';
+    h = '<div class="num-grid-4">';
+    for(i=1; i<=100; i++){
+      h += '<div class="num-tile" onclick="sfx(' + (400+(i%10)*30) + ');speak(\'' + i + '\')">' + i + '</div>';
+    }
+    body.innerHTML = h + '</div>';
+  }
+}
+
+function playFromLearn(){
+  if(curLearn==='kakko') openChallenge('kakko');
+  else if(curLearn==='nums') openChallenge('count');
+  else if(curLearn==='shapes') openChallenge('puzzle');
+  else openChallenge('picture');
+}
+
+var mF=null, mL=false, mM=0;
+function openMemory(){
+  sfx(500); showScreen('screen-game');
+  document.getElementById('levelBadge').textContent = '🧠 Memory';
+  setTeacher(state.lang==='gu'?'સરખી જોડી શોધો':'Find Pairs!');
+  var d=['🐱','🐐','🦁','🍎','🚗','⭐'];
+  var deck=d.concat(d).sort(function(){ return Math.random()-0.5; });
+  mF=null; mL=false; mM=0;
+  var h = '<div class="mem-grid">';
+  for(var i=0; i<deck.length; i++){
+    h += '<div class="mem-card" data-ic="' + deck[i] + '" onclick="flipMem(this)">?</div>';
+  }
+  document.getElementById('gameBody').innerHTML = h + '</div>';
+}
+function flipMem(el){
+  if(mL||el.classList.contains('open')||el.classList.contains('matched')) return;
+  sfx(540); el.classList.add('open'); el.textContent=el.dataset.ic;
+  if(!mF){ mF=el; } else {
+    mL=true;
+    if(mF.dataset.ic===el.dataset.ic){
+      sfx(780); speak('વાહ!');
+      mF.classList.add('matched'); el.classList.add('matched');
+      mM++; mF=null; mL=false;
+      if(mM===6){ state.pts+=15; save(); toast('+15 ⭐'); setTimeout(openMemory,1400); }
+    } else {
+      sfx(220,0.2,'sawtooth');
+      setTimeout(function(){ mF.classList.remove('open'); el.classList.remove('open'); mF.textContent='?'; el.textContent='?'; mF=null; mL=false; }, 650);
+    }
+  }
+}
+
+function openChallenge(id){
+  sfx(500);
+  if(id==='daily'){
+    var list=['picture','count','kakko','puzzle','match','abcd'];
+    curCh=list[Math.floor(Math.random()*list.length)];
+  } else curCh=id;
+  if(curCh==='puzzle'){ openPuzzleMap(); return; }
+  showScreen('screen-game'); renderChallenge();
+}
+function openPuzzleMap(){
+  showScreen('screen-map');
+  var cur=(state.prog.puzzle||0)+1;
+  var h='';
+  for(var i=1;i<=50;i++){
+    var cls=i<cur?'lvl-btn done':(i===cur?'lvl-btn cur':'lvl-btn');
+    h+='<div class="' + cls + '" onclick="showScreen(\'screen-game\');curCh=\'puzzle\';renderChallenge()">' + i + '</div>';
+  }
+  document.getElementById('lvlGrid').innerHTML=h;
+}
+function renderChallenge(){
+  var info=CHALLENGES[0];
+  for(var i=0;i<CHALLENGES.length;i++) if(CHALLENGES[i].id===curCh) info=CHALLENGES[i];
+  var lvl=(state.prog[curCh]||0)+1;
+  document.getElementById('levelBadge').textContent=lvl + ' / ' + info.max;
+  setTeacher(state.lang==='gu'?'ચાલો, જવાબ શોધો':(state.lang==='hi'?'चलो, जवाब ढूंढो':'Find the answer!'));
+  if(curCh==='picture') genPicture();
+  else if(curCh==='count') genCount();
+  else if(curCh==='kakko') genKakkoQ();
+  else if(curCh==='puzzle') genPuzzle();
+  else if(curCh==='match') genMatch();
+  else if(curCh==='abcd') genAbcd();
+}
+function winRound(){
+  sfx(820);
+  var okMsg = state.lang==='gu'?'ખૂબ સરસ!':(state.lang==='hi'?'बहुत बढ़िया!':'Great job!');
+  setTeacher(okMsg); speak(okMsg);
+  state.pts+=10; state.prog[curCh]=(state.prog[curCh]||0)+1;
+  if(state.streak===0) state.streak=1;
+  save(); toast('+10 ⭐');
+  setTimeout(renderChallenge, 950);
+}
+function wrongRound(btn){
+  sfx(220,0.2,'sawtooth'); btn.classList.add('wrong');
+  var wMsg = state.lang==='gu'?'ફરી પ્રયત્ન કરો':(state.lang==='hi'?'फिर कोशिश करो':'Try again!');
+  setTeacher(wMsg); speak(wMsg);
+}
+function chk(btn, val, ans){ if(String(val)===String(ans)){ btn.classList.add('correct'); winRound(); } else wrongRound(btn); }
+
+function genPicture(){
+  var l=state.lang;
+  var ans=ANIMALS[Math.floor(Math.random()*ANIMALS.length)];
+  var opts=[ans];
+  while(opts.length<4){ var r=ANIMALS[Math.floor(Math.random()*ANIMALS.length)]; if(opts.indexOf(r)===-1) opts.push(r); }
+  opts.sort(function(){ return Math.random()-0.5; });
+  var q = l==='gu'?(ans.gu+' ક્યાં છે?'):(l==='hi'?(ans.hi+' कहाँ है?'):('Where is '+ans.en+'?'));
+  var h='<div class="q-prompt">' + q + '</div><div class="opts-2">';
+  for(var i=0;i<opts.length;i++){
+    h+='<button class="opt-card opt-c' + i + '" onclick="chk(this,\'' + opts[i].en + '\',\'' + ans.en + '\')"><span style="font-size:50px">' + opts[i].e + '</span></button>';
+  }
+  document.getElementById('gameBody').innerHTML=h+'</div>';
+  speak(q);
+}
+function genCount(){
+  var n=Math.floor(Math.random()*6)+1;
+  var em=['🥭','🍌','🍎','⭐'][Math.floor(Math.random()*4)];
+  var opts=[n];
+  while(opts.length<4){ var r=Math.floor(Math.random()*7)+1; if(opts.indexOf(r)===-1) opts.push(r); }
+  opts.sort(function(){ return Math.random()-0.5; });
+  var q = state.lang==='gu'?'કેટલાં છે? ગણો':(state.lang==='hi'?'कितने हैं? गिनो':'How many?');
+  var str=''; for(var k=0;k<n;k++) str+=em;
+  var h='<div class="q-prompt">' + q + '</div><div class="q-big">' + str + '</div><div class="opts-2">';
+  for(var i=0;i<opts.length;i++){
+    h+='<button class="opt-card opt-c' + i + '" onclick="chk(this,\'' + opts[i] + '\',\'' + n + '\')">' + opts[i] + '</button>';
+  }
+  document.getElementById('gameBody').innerHTML=h+'</div>';
+  speak(q);
+}
+function genKakkoQ(){
+  var ans=KAKKO[Math.floor(Math.random()*KAKKO.length)];
+  var opts=[ans];
+  while(opts.length<4){ var r=KAKKO[Math.floor(Math.random()*KAKKO.length)]; if(opts.indexOf(r)===-1) opts.push(r); }
+  opts.sort(function(){ return Math.random()-0.5; });
+  var h='<div class="q-prompt">' + ans.l + ' - ' + ans.w + '</div><div class="q-big">' + ans.l + '</div><div class="opts-2">';
+  for(var i=0;i<opts.length;i++){
+    h+='<button class="opt-card opt-c' + i + '" onclick="chk(this,\'' + opts[i].l + '\',\'' + ans.l + '\')"><span style="font-size:48px">' + opts[i].e + '</span></button>';
+  }
+  document.getElementById('gameBody').innerHTML=h+'</div>';
+  speak(ans.l + ' ' + ans.w);
+}
+function genAbcd(){
+  var ans=ABCD[Math.floor(Math.random()*ABCD.length)];
+  var opts=[ans];
+  while(opts.length<4){ var r=ABCD[Math.floor(Math.random()*ABCD.length)]; if(opts.indexOf(r)===-1) opts.push(r); }
+  opts.sort(function(){ return Math.random()-0.5; });
+  var h='<div class="q-prompt">' + ans.l + ' - ' + ans.w + '</div><div class="q-big">' + ans.l + '</div><div class="opts-2">';
+  for(var i=0;i<opts.length;i++){
+    h+='<button class="opt-card opt-c' + i + '" onclick="chk(this,\'' + opts[i].l + '\',\'' + ans.l + '\')"><span style="font-size:48px">' + opts[i].e + '</span></button>';
+  }
+  document.getElementById('gameBody').innerHTML=h+'</div>';
+  speak(ans.l + ' for ' + ans.w);
+}
+function genMatch(){
+  var p=PAIRS[Math.floor(Math.random()*PAIRS.length)];
+  var h='<div class="q-prompt">જોડી શોધો</div><div class="q-big" style="font-size:40px">' + p.q + '</div><div class="opts-2">';
+  for(var i=0;i<p.o.length;i++){
+    h+='<button class="opt-card opt-c' + i + '" style="font-size:22px" onclick="chk(this,\'' + p.o[i] + '\',\'' + p.a + '\')">' + p.o[i] + '</button>';
+  }
+  document.getElementById('gameBody').innerHTML=h+'</div>';
+  speak('જોડી શોધો ' + p.q);
+}
+function genPuzzle(){
+  var nums=[];
+  while(nums.length<4){ var r=Math.floor(Math.random()*9)+1; if(nums.indexOf(r)===-1) nums.push(r); }
+  var max=Math.max.apply(null, nums);
+  var q=state.lang==='gu'?'સૌથી મોટો આંકડો કયો?':(state.lang==='hi'?'सबसे बड़ा नंबर कौन सा है?':'Which is biggest?');
+  var h='<div class="q-prompt">' + q + '</div><div class="opts-2">';
+  for(var i=0;i<nums.length;i++){
+    h+='<button class="opt-card opt-c' + i + '" onclick="chk(this,\'' + nums[i] + '\',\'' + max + '\')">' + nums[i] + '</button>';
+  }
+  document.getElementById('gameBody').innerHTML=h+'</div>';
+  speak(q);
+}
+
+save();
+</script>
+</body>
+</html>
