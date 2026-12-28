@@ -332,7 +332,285 @@ function toast(msg){
 }
 
 function startApp(){
-  initAudio(); sfxClick();
   document.getElementById('splash').style.display = 'none';
+  try {
+    document.getElementById('muteBtn').textContent = state.muted ? '🔇' : '🔊';
+    document.getElementById('musicBtn').textContent = state.musicOn ? 'ON 🎵' : 'OFF 🔇';
+    setLang(state.lang || 'en');
+    saveState();
+    initAudio();
+    sfxClick();
+    startMusic();
+    speak('Welcome to Masti Pathshala', 'en');
+  } catch(e){}
+}
+
+function setLang(l){
+  state.lang = l; sfxClick(); saveState();
+  ['en','hi','gu'].forEach(k=>{
+    const el = document.getElementById('lang-'+k);
+    if(el) el.classList.toggle('active', k === l);
+  });
+  document.getElementById('greeting').textContent = UI[l].hello;
+  document.getElementById('dailyText').textContent = UI[l].daily;
+  renderModes();
+}
+
+function renderModes(){
+  const g = document.getElementById('modeGrid');
+  g.innerHTML = MODES.map(m => `
+    <div class="mode-card" style="background:${m.bg}" onclick="openMode('${m.id}','${m.act}')">
+      <span class="mode-icon">${m.icon}</span>
+      <span class="mode-title">${m.title[state.lang]}</span>
+    </div>
+  `).join('');
+}
+
+function renderBadges(){
+  const g = document.getElementById('badgeGrid');
+  if(!g) return;
+  g.innerHTML = UI[state.lang].badges.map(b => {
+    const ok = state.stars >= b.req;
+    return `<div class="mode-card" style="opacity:${ok?1:0.45}">
+      <span class="mode-icon">${b.icon}</span>
+      <span class="mode-title">${b.t}</span>
+    </div>`;
+  }).join('');
+}
+
+function toggleMute(){
+  state.muted = !state.muted;
   document.getElementById('muteBtn').textContent = state.muted ? '🔇' : '🔊';
-  
+  saveState();
+  if(!state.muted && state.musicOn) startMusic();
+}
+
+function setVolume(v){ state.vol = parseFloat(v); saveState(); }
+
+function claimDaily(){
+  const today = new Date().toDateString();
+  if(state.lastDaily === today){ toast('Already claimed today! ✅'); return; }
+  state.lastDaily = today; state.streak++;
+  addReward(5, 50);
+  sfxCorrect();
+  toast('+5 Stars Daily Reward! 🎁');
+}
+
+function resetProgress(){
+  if(confirm('Reset all progress?')){ localStorage.removeItem('mp2_state'); location.reload(); }
+}
+
+function showTab(tab, btn){
+  sfxClick();
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('screen-'+tab).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  document.getElementById('backBtn').style.display = tab === 'home' ? 'none' : 'grid';
+}
+
+function goHome(){ showTab('home', document.querySelectorAll('.nav-item')[0]); }
+
+function openMode(id, act){
+  sfxClick(); curMode = id; curIndex = 0;
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('backBtn').style.display = 'grid';
+  if(act === 'learn'){
+    document.getElementById('screen-learn').classList.add('active');
+    renderLearn();
+  } else if(act === 'nums'){
+    document.getElementById('screen-learn').classList.add('active');
+    renderNumbers();
+  } else {
+    document.getElementById('screen-game').classList.add('active');
+    if(act === 'quiz') renderQuiz();
+    else if(act === 'count') renderCountGame();
+    else if(act === 'memory') renderMemory();
+  }
+}
+
+function renderLearn(){
+  const list = DATA[curMode];
+  const item = list[curIndex];
+  const isLangList = (curMode === 'en' || curMode === 'hi' || curMode === 'gu');
+  const title = isLangList ? item.n : item[state.lang];
+  const symbol = isLangList ? `<div class="big-symbol">${item.s}</div>` : '';
+  const listenText = UI[state.lang].listen;
+  document.getElementById('learnContainer').innerHTML = `
+    <div class="learn-card">
+      <div style="font-weight:800; color:#636E72;">${curIndex+1} / ${list.length}</div>
+      ${symbol}
+      <div class="big-emoji">${item.e}</div>
+      <div class="item-label">${title}</div>
+      <div class="nav-row">
+        <button class="btn-3d" style="background:#4ECDC4" onclick="prevItem()">⬅️</button>
+        <button class="btn-3d" style="background:#FF6B6B" onclick="speakCurrent()">🔊 ${listenText}</button>
+        <button class="btn-3d" style="background:#00B894" onclick="nextItem()">➡️</button>
+      </div>
+    </div>
+  `;
+  speakCurrent();
+}
+
+function speakCurrent(){
+  const item = DATA[curMode][curIndex];
+  if(curMode === 'en' || curMode === 'hi' || curMode === 'gu'){
+    speak(item.say, curMode);
+  } else if(curMode === 'animals'){
+    const name = item[state.lang];
+    speak(state.lang === 'en' ? `${name}, sound is ${item.sound}` : name, state.lang);
+  } else {
+    speak(item[state.lang], state.lang);
+  }
+}
+
+function nextItem(){
+  sfxClick();
+  curIndex = (curIndex + 1) % DATA[curMode].length;
+  addReward(0, 2);
+  renderLearn();
+}
+function prevItem(){
+  sfxClick();
+  curIndex = (curIndex - 1 + DATA[curMode].length) % DATA[curMode].length;
+  renderLearn();
+}
+
+function renderNumbers(){
+  const btns = [];
+  for(let i=1; i<=100; i++){
+    btns.push(`<button class="num-btn" id="nb-${i}" onclick="pickNum(${i})">${i}</button>`);
+  }
+  document.getElementById('learnContainer').innerHTML = `
+    <div class="num-preview">
+      <div class="num-preview-big" id="numBig">1</div>
+      <div class="num-preview-txt" id="numTxt">${UI[state.lang].numHint}</div>
+    </div>
+    <h3 style="text-align:center; margin:6px 0;">${UI[state.lang].tapNum} 🔊</h3>
+    <div class="num-grid">${btns.join('')}</div>
+  `;
+}
+
+function pickNum(n){
+  playTone(400 + (n % 12) * 35, 0.12, 'triangle', 0.15);
+  document.querySelectorAll('.num-btn.active').forEach(b=>b.classList.remove('active'));
+  const btn = document.getElementById('nb-'+n);
+  if(btn) btn.classList.add('active');
+  document.getElementById('numBig').textContent = n;
+  document.getElementById('numTxt').textContent = `${n}`;
+  speak(String(n), state.lang);
+}
+
+function addReward(s, p){ state.stars += s; state.points += p; saveState(); }
+
+function renderQuiz(){
+  const pool = [...DATA.animals, ...DATA.fruits, ...DATA.colors, ...DATA.shapes];
+  const ans = pool[Math.floor(Math.random()*pool.length)];
+  const opts = [ans];
+  while(opts.length < 4){
+    const r = pool[Math.floor(Math.random()*pool.length)];
+    if(!opts.includes(r)) opts.push(r);
+  }
+  opts.sort(()=>Math.random()-0.5);
+  const ansName = ans[state.lang];
+  document.getElementById('gameContainer').innerHTML = `
+    <div class="learn-card">
+      <h3>${UI[state.lang].whichOne} ${ansName}?</h3>
+      <div style="font-size:64px; margin:10px 0;">❓</div>
+      <div class="quiz-options">
+        ${opts.map(o=>`<button class="opt-btn" onclick="checkQuiz(this,'${o[state.lang]}','${ansName}')">
+          <div style="font-size:38px;">${o.e}</div>
+          <div style="font-size:15px; margin-top:4px;">${o[state.lang]}</div>
+        </button>`).join('')}
+      </div>
+    </div>
+  `;
+  speak(`${UI[state.lang].whichOne} ${ansName}`, state.lang);
+}
+
+function checkQuiz(btn, c, a){
+  if(c === a){
+    btn.classList.add('correct'); sfxCorrect();
+    state.quizzes++; addReward(2, 20);
+    toast('Great Job! ⭐ +2');
+    setTimeout(()=>{ if(curMode==='quiz') renderQuiz(); else renderCountGame(); }, 900);
+  } else {
+    btn.classList.add('wrong'); sfxWrong();
+    toast('Try again!');
+  }
+}
+
+function renderCountGame(){
+  const n = Math.floor(Math.random()*8)+1;
+  const emojis = ['🍎','⭐','🎈','🚗','🐶','🌸'];
+  const em = emojis[Math.floor(Math.random()*emojis.length)];
+  const opts = [n];
+  while(opts.length < 4){
+    const r = Math.floor(Math.random()*9)+1;
+    if(!opts.includes(r)) opts.push(r);
+  }
+  opts.sort(()=>Math.random()-0.5);
+  document.getElementById('gameContainer').innerHTML = `
+    <div class="learn-card">
+      <h3>${UI[state.lang].howMany}</h3>
+      <div style="font-size:44px; margin:14px 0; line-height:1.3;">${em.repeat(n)}</div>
+      <div class="quiz-options">
+        ${opts.map(o=>`<button class="opt-btn" onclick="checkQuiz(this,'${o}','${n}')">${o}</button>`).join('')}
+      </div>
+    </div>
+  `;
+  speak(UI[state.lang].howMany, state.lang);
+}
+
+let mF=null, mL=false, mM=0;
+function renderMemory(){
+  const d = ['🦁','🍎','🚗','⭐','🎈','🐶'];
+  const deck = [...d, ...d].sort(()=>Math.random()-0.5);
+  mF = null; mL = false; mM = 0;
+  document.getElementById('gameContainer').innerHTML = `
+    <div class="learn-card">
+      <h3>${UI[state.lang].findPairs}</h3>
+      <div class="mem-grid">
+        ${deck.map(ic=>`<div class="mem-card" data-ic="${ic}" onclick="flipMem(this)">?</div>`).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function flipMem(el){
+  if(mL || el.classList.contains('open') || el.classList.contains('matched')) return;
+  sfxClick();
+  el.classList.add('open');
+  el.textContent = el.dataset.ic;
+  if(!mF){
+    mF = el;
+  } else {
+    mL = true;
+    if(mF.dataset.ic === el.dataset.ic){
+      sfxCorrect();
+      mF.classList.add('matched');
+      el.classList.add('matched');
+      mM++;
+      mF = null;
+      mL = false;
+      if(mM === 6){
+        addReward(3, 30);
+        toast(UI[state.lang].allMatched);
+        setTimeout(renderMemory, 1500);
+      }
+    } else {
+      sfxWrong();
+      setTimeout(()=>{
+        mF.classList.remove('open');
+        el.classList.remove('open');
+        mF.textContent = '?';
+        el.textContent = '?';
+        mF = null;
+        mL = false;
+      }, 650);
+    }
+  }
+}
+</script>
+</body>
+</html>
