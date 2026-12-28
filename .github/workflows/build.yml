@@ -1,79 +1,938 @@
-name: Build Android APK
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="theme-color" content="#0D2235" />
+<title>Masti Pathshala</title>
+<style>
+  :root {
+    --bg: #0D2235;
+    --card: #16324A;
+    --card-2: #1E3F5B;
+    --yellow: #FFD23F;
+    --yellow-shadow: #C79B00;
+    --orange: #FF8C1A;
+    --orange-shadow: #C46000;
+    --text: #FFFFFF;
+    --green: #22C55E;
+    --red: #EF4444;
+    --blue: #38BDF8;
+    --purple: #A78BFA;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+  body {
+    margin: 0;
+    font-family: 'Noto Sans Gujarati', 'Noto Sans Devanagari', 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  .screen { display: none; padding: 14px; max-width: 480px; margin: 0 auto; padding-bottom: 65px; }
+  .screen.active { display: block; }
+  .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 8px; }
+  .btn-back {
+    background: var(--orange);
+    color: #fff;
+    border: none;
+    border-radius: 14px;
+    padding: 9px 14px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--orange-shadow);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .btn-back:active { transform: translateY(2px); }
+  .level-badge { font-size: 14px; font-weight: 900; color: #E2ECF5; text-align: right; }
 
-on:
-  workflow_dispatch:
+  .hero { text-align: center; padding: 4px 0; }
+  .logo-box {
+    width: 88px;
+    height: 88px;
+    margin: 0 auto 8px;
+    border-radius: 24px;
+    background: linear-gradient(135deg, #2563EB, #38BDF8);
+    display: grid;
+    place-items: center;
+    font-size: 50px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(37,99,235,0.45);
+    border: 3px solid rgba(255,255,255,0.25);
+  }
+  .logo-box img { width: 100%; height: 100%; object-fit: cover; }
+  .app-title { font-size: 26px; font-weight: 900; margin: 0 0 8px; }
 
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
+  .lang-row { display: flex; justify-content: center; gap: 8px; margin-bottom: 10px; }
+  .lang-btn {
+    background: var(--card);
+    color: #fff;
+    border: 2px solid #2A4F6E;
+    border-radius: 12px;
+    padding: 7px 14px;
+    font-weight: 800;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .lang-btn.active { background: var(--yellow); color: #1E293B; border-color: var(--yellow); }
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
+  .audio-bar {
+    background: var(--card);
+    border: 1.5px solid #2A4F6E;
+    border-radius: 16px;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    font-weight: 800;
+  }
+  .audio-bar input[type=range] { flex: 1; accent-color: var(--yellow); }
+  .icon-pill {
+    background: var(--card-2);
+    border: 1.5px solid #38BDF8;
+    color: #fff;
+    border-radius: 10px;
+    padding: 5px 10px;
+    font-weight: 800;
+    font-size: 12px;
+    cursor: pointer;
+  }
 
-      - name: Setup Java 21
-        uses: actions/setup-java@v4
-        with:
-          distribution: 'temurin'
-          java-version: '21'
+  .stats-row { display: flex; justify-content: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+  .pill {
+    background: var(--card);
+    border: 1.5px solid #2A4F6E;
+    border-radius: 999px;
+    padding: 6px 13px;
+    font-weight: 800;
+    font-size: 13px;
+  }
 
-      - name: Setup Capacitor, TTS, App Back Button, Lion Icon & AdMob
-        run: |
-          mkdir -p www
-          cp index.html www/
-          cp icon.png www/
-          npm init -y
-          npm install @capacitor/core @capacitor/cli @capacitor/android @capacitor/app@6 @capacitor-community/admob @capacitor-community/text-to-speech
-          npx cap init "Masti Pathshala" "com.mastipathshala.game" --web-dir www
-          npx cap add android
-          mkdir -p assets
-          cp icon.png assets/icon.png
-          npx @capacitor/assets generate --android
-          npx cap sync android
+  .section-lbl { font-size: 13px; font-weight: 900; color: #94A3B8; margin: 14px 0 8px 2px; text-transform: uppercase; letter-spacing: 0.4px; }
 
-      - name: Inject AdMob App ID into AndroidManifest.xml
-        run: |
-          sed -i 's|</application>|    <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-6015581605898036~9755635870"/>\n</application>|' android/app/src/main/AndroidManifest.xml
+  .btn-yellow {
+    width: 100%;
+    background: var(--yellow);
+    color: #1E293B;
+    border: none;
+    border-radius: 18px;
+    padding: 13px;
+    font-size: 16px;
+    font-weight: 900;
+    cursor: pointer;
+    margin-bottom: 10px;
+    box-shadow: 0 5px 0 var(--yellow-shadow);
+  }
+  .btn-yellow:active { transform: translateY(2px); }
 
-      - name: Inject AdMob Banner Script into index.html
-        run: |
-          cat << 'EOF' >> www/index.html
-          <script>
-          window.addEventListener('load', async function() {
-            setTimeout(async function() {
-              try {
-                if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AdMob) {
-                  const { AdMob, BannerAdSize, BannerAdPosition } = window.Capacitor.Plugins;
-                  await AdMob.initialize({ requestTrackingAuthorization: false });
-                  await AdMob.showBanner({
-                    adId: 'ca-app-pub-6015581605898036/4080094500',
-                    adSize: BannerAdSize.ADAPTIVE_BANNER,
-                    position: BannerAdPosition.BOTTOM_CENTER,
-                    margin: 0
-                  });
-                }
-              } catch (e) {
-                console.log('AdMob init error:', e);
-              }
-            }, 2000);
-          });
-          </script>
-          EOF
-          npx cap copy android
+  .btn-blue { background: #38BDF8; box-shadow: 0 5px 0 #0284C7; color: #0F172A; }
+  .btn-purple { background: #A78BFA; box-shadow: 0 5px 0 #6D28D9; color: #0F172A; }
+  .btn-green { background: #4ADE80; box-shadow: 0 5px 0 #15803D; color: #0F172A; }
 
-      - name: Build Debug APK
-        run: |
-          cd android
-          chmod +x gradlew
-          ./gradlew assembleDebug
+  .cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-bottom: 10px; }
+  .cat-card {
+    background: var(--card);
+    border: 1.5px solid #234766;
+    border-radius: 15px;
+    padding: 13px 6px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #081623;
+  }
+  .cat-card:active { transform: translateY(2px); }
 
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: Masti-Pathshala-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
-          
+  .learn-title { text-align: center; font-size: 22px; font-weight: 900; margin: 4px 0 10px; }
+  .item-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+  .item-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+  .item-tile {
+    background: var(--card);
+    border: 2px solid #234766;
+    border-radius: 16px;
+    padding: 12px 5px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #081623;
+  }
+  .item-tile:active { transform: scale(0.95); background: #264B6B; border-color: var(--yellow); }
+  .tile-big { font-size: 28px; font-weight: 900; margin-bottom: 2px; }
+  .tile-emoji { font-size: 38px; line-height: 1.1; }
+  .tile-lbl { font-size: 12px; font-weight: 800; margin-top: 5px; color: #E2ECF5; }
+  .color-dot { width: 42px; height: 42px; border-radius: 50%; margin: 0 auto 7px; border: 2px solid rgba(255,255,255,0.25); }
+  .shape-svg { width: 44px; height: 44px; margin: 0 auto; display: block; fill: #6366F1; }
+
+  .ekda-nav { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .num-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+  .num-tile {
+    background: var(--card);
+    border: 2px solid #234766;
+    border-radius: 14px;
+    padding: 16px 6px;
+    text-align: center;
+    font-size: 26px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #081623;
+  }
+  .num-tile:active { background: var(--yellow); color: #1E293B; }
+
+  .diff-pill { display: inline-block; padding: 5px 14px; border-radius: 999px; font-size: 12px; font-weight: 900; margin-bottom: 10px; }
+  .diff-normal { background: #14532D; color: #86EFAC; }
+  .diff-exam { background: #4C1D95; color: #DDD6FE; border: 2px solid #FFD23F; }
+
+  .teacher-card {
+    background: var(--card);
+    border: 2px solid #284D6E;
+    border-radius: 20px;
+    padding: 11px 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    cursor: pointer;
+  }
+  .teacher-av { font-size: 36px; }
+  .teacher-msg { font-size: 16px; font-weight: 800; }
+
+  .q-prompt { text-align: center; font-size: 20px; font-weight: 900; margin: 6px 0 8px; }
+  .q-big { text-align: center; font-size: 56px; font-weight: 900; margin: 6px 0 14px; line-height: 1.2; cursor: pointer; }
+  .opts-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; }
+  .opt-card {
+    border: none;
+    border-radius: 20px;
+    padding: 18px 8px;
+    text-align: center;
+    cursor: pointer;
+    font-size: 20px;
+    font-weight: 900;
+    color: #1E293B;
+    box-shadow: 0 5px 0 rgba(0,0,0,0.22);
+    min-height: 92px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
+  .opt-c0 { background: #FEF3A3; }
+  .opt-c1 { background: #FFD6E0; }
+  .opt-c2 { background: #D1F7DC; }
+  .opt-c3 { background: #E3DBFF; }
+  .opt-card.correct { background: #4ADE80 !important; }
+  .opt-card.wrong { background: #475569 !important; color: #fff; opacity: 0.7; }
+
+  .match-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .match-btn {
+    background: var(--card);
+    border: 2px solid #2A4F6E;
+    border-radius: 16px;
+    padding: 14px 8px;
+    font-size: 20px;
+    font-weight: 900;
+    color: #fff;
+    cursor: pointer;
+    text-align: center;
+    min-height: 68px;
+    display: grid;
+    place-items: center;
+  }
+  .match-btn.sel { border-color: var(--yellow); background: #264B6B; }
+  .match-btn.done { background: #14532D; border-color: #22C55E; opacity: 0.6; pointer-events: none; }
+
+  .mem-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+  .mem-card {
+    aspect-ratio: 1 / 1;
+    background: var(--card);
+    border: 2px solid #2A4F6E;
+    border-radius: 16px;
+    display: grid;
+    place-items: center;
+    font-size: 36px;
+    color: #EF4444;
+    font-weight: 900;
+    cursor: pointer;
+  }
+  .mem-card.open, .mem-card.matched { background: #264B6B; color: #fff; border-color: var(--yellow); }
+
+  #toast {
+    position: fixed; top: 18px; left: 50%; transform: translateX(-50%);
+    background: var(--yellow); color: #1E293B; padding: 10px 20px;
+    border-radius: 999px; font-weight: 900; font-size: 15px;
+    display: none; z-index: 999; box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+  }
+</style>
+</head>
+<body>
+<div id="toast"></div>
+
+<div id="screen-home" class="screen active">
+  <div class="hero">
+    <div class="logo-box" onclick="speak('Masti Pathshala')">
+      <img src="icon.png" alt="Lion" onerror="this.style.display='none';this.parentNode.textContent='🦁';" />
+    </div>
+    <h1 class="app-title" id="appTitle">મસ્તી પાઠશાળા</h1>
+  </div>
+
+  <div class="lang-row">
+    <button class="lang-btn active" id="lb-gu" onclick="setLang('gu')">ગુજરાતી</button>
+    <button class="lang-btn" id="lb-hi" onclick="setLang('hi')">हिन्दी</button>
+    <button class="lang-btn" id="lb-en" onclick="setLang('en')">English</button>
+  </div>
+
+  <div class="audio-bar">
+    <button class="icon-pill" onclick="toggleMusic()" id="musBtn">🎵 ON</button>
+    <button class="icon-pill" onclick="toggleSpeaker()" id="spkBtn">🔊 ON</button>
+    <input type="range" min="0" max="1" step="0.1" value="0.8" id="volSlider" oninput="setVol(this.value)" />
+  </div>
+
+  <div class="stats-row">
+    <div class="pill">⭐ <span id="ptsVal">0</span> <span id="ptsLbl">પોઇન્ટ</span></div>
+    <div class="pill">🏆 Level <span id="homeLvl">1</span></div>
+  </div>
+
+  <div class="section-lbl" id="learnSecLbl">📚 બધા ફોલ્ડર (Touch & Listen)</div>
+  <div class="cat-grid">
+    <div class="cat-card" onclick="openLearn('kakko')" id="cKakko">🔤 કક્કો (34)</div>
+    <div class="cat-card" onclick="openLearn('barakhadi')" id="cBara">📝 બારાક્ષરી</div>
+    <div class="cat-card" onclick="openLearn('abcd')" id="cAbcd">🅰️ A to Z (26)</div>
+    <div class="cat-card" onclick="openEkda(0)" id="cNums">🔢 ૧ થી ૧૦૦+ એકડા</div>
+    <div class="cat-card" onclick="openLearn('animals')" id="cAnim">🐶 પ્રાણીઓ (35)</div>
+    <div class="cat-card" onclick="openLearn('veggies')" id="cVeg">🥦 શાકભાજી (20)</div>
+    <div class="cat-card" onclick="openLearn('birds')" id="cBird">🦜 પક્ષીઓ (20)</div>
+    <div class="cat-card" onclick="openLearn('vehicles')" id="cVeh">🚗 વાહનો (22)</div>
+    <div class="cat-card" onclick="openLearn('insects')" id="cIns">🐝 જીવજંતુઓ (16)</div>
+    <div class="cat-card" onclick="openLearn('fruits')" id="cFruit">🍎 ફળો (20)</div>
+    <div class="cat-card" onclick="openLearn('colors')" id="cCol">🌈 રંગ (14)</div>
+    <div class="cat-card" onclick="openLearn('shapes')" id="cShape">🔺 આકાર (8)</div>
+    <div class="cat-card" onclick="openLearn('body')" id="cBody">👀 શરીરના અંગો (16)</div>
+    <div class="cat-card" onclick="openLearn('food')" id="cFood">🍕 ખાવા-પીવાનું (20)</div>
+  </div>
+
+  <div class="section-lbl">🎮 રમત અને પરીક્ષા (Unlimited)</div>
+  <button class="btn-yellow" onclick="startQuiz(true)">🚀 Unlimited Quiz (દર 15 લેવલે Exam)</button>
+  <button class="btn-yellow btn-blue" onclick="openMatchGame()">🔗 જોડકાં જોડો (Matching)</button>
+  <button class="btn-yellow btn-purple" onclick="openMemory()">🧠 જોડી રમત (Memory)</button>
+</div>
+
+<div id="screen-learn" class="screen">
+  <div class="topbar">
+    <button class="btn-back" onclick="handleBackButton()">🏠 ઘર</button>
+    <button class="btn-back" style="background:#2563EB;box-shadow:0 4px 0 #1E40AF;" onclick="speak(document.getElementById('learnTitle').textContent)">🔊 સાંભળો</button>
+  </div>
+  <div class="learn-title" id="learnTitle">શીખો</div>
+  <button class="btn-yellow btn-green" onclick="startCategoryQuiz()">🎮 આ ફોલ્ડરની ગેમ રમો</button>
+  <div id="learnBody"></div>
+</div>
+
+<div id="screen-ekda" class="screen">
+  <div class="topbar">
+    <button class="btn-back" onclick="handleBackButton()">🏠 ઘર</button>
+    <div class="level-badge" id="ekdaRangeTitle">1 થી 10</div>
+  </div>
+  <div class="ekda-nav">
+    <button class="btn-back" onclick="changeEkda(-10)">⬅️ પાછળ</button>
+    <button class="btn-back" style="background:#22C55E;box-shadow:0 4px 0 #15803D;" onclick="changeEkda(10)">આગળ ➡️</button>
+  </div>
+  <div class="num-grid-2" id="ekdaGrid"></div>
+</div>
+
+<div id="screen-game" class="screen">
+  <div class="topbar">
+    <button class="btn-back" onclick="handleBackButton()">🏠 ઘર</button>
+    <div class="level-badge" id="levelBadge">Level 1</div>
+  </div>
+  <div style="text-align:center;"><span id="diffPill" class="diff-pill diff-normal">LEVEL</span></div>
+  <div class="teacher-card" onclick="speak(currentSpeak)">
+    <div class="teacher-av">👩🏻‍🏫</div>
+    <div class="teacher-msg" id="teacherMsg">ચાલો, જવાબ શોધો</div>
+  </div>
+  <div id="gameBody"></div>
+</div>
+
+<script>
+var KAKKO = [
+  {l:'ક', e:'🍌', gu:'ક કેળું', hi:'क से केला', en:'K'}, {l:'ખ', e:'🚚', gu:'ખ ખટારો', hi:'ख से खरगोश', en:'Kh'},
+  {l:'ગ', e:'🐄', gu:'ગ ગાય', hi:'ग से गाय', en:'G'}, {l:'ઘ', e:'🏠', gu:'ઘ ઘર', hi:'घ से घर', en:'Gh'},
+  {l:'ચ', e:'🐦', gu:'ચ ચકલી', hi:'च से चिड़िया', en:'Ch'}, {l:'છ', e:'☂️', gu:'છ છત્રી', hi:'छ से छतरी', en:'Chh'},
+  {l:'જ', e:'🚢', gu:'જ જહાજ', hi:'ज से जहाज', en:'J'}, {l:'ઝ', e:'🚩', gu:'ઝ ઝંડો', hi:'झ से झंडा', en:'Jh'},
+  {l:'ટ', e:'🍅', gu:'ટ ટામેટું', hi:'ट से टमाटर', en:'T'}, {l:'ઠ', e:'🧊', gu:'ઠ ઠંડી', hi:'ठ से ठंड', en:'Th'},
+  {l:'ડ', e:'🥁', gu:'ડ ડમરુ', hi:'ड से डमरू', en:'D'}, {l:'ઢ', e:'🛡️', gu:'ઢ ઢાલ', hi:'ढ से ढाल', en:'Dh'},
+  {l:'ણ', e:'🦌', gu:'ણ હરણ', hi:'ण', en:'N'}, {l:'ત', e:'🍉', gu:'ત તરબૂચ', hi:'त से तरबूज', en:'T'},
+  {l:'થ', e:'🎒', gu:'થ થેલી', hi:'थ से थैली', en:'Th'}, {l:'દ', e:'🚪', gu:'દ દરવાજો', hi:'द से दरवाजा', en:'D'},
+  {l:'ધ', e:'🏹', gu:'ધ ધનુષ', hi:'ध से धनुष', en:'Dh'}, {l:'ન', e:'🚰', gu:'ન નળ', hi:'न से नल', en:'N'},
+  {l:'પ', e:'🪁', gu:'પ પતંગ', hi:'प से पतंग', en:'P'}, {l:'ફ', e:'🍎', gu:'ફ ફળ', hi:'फ से फल', en:'F'},
+  {l:'બ', e:'🐐', gu:'બ બકરી', hi:'ब से बकरी', en:'B'}, {l:'ભ', e:'🐃', gu:'ભ ભેંસ', hi:'भ से भैंस', en:'Bh'},
+  {l:'મ', e:'🐟', gu:'મ માછલી', hi:'म से मछली', en:'M'}, {l:'ય', e:'🔥', gu:'ય યજ્ઞ', hi:'य से यज्ञ', en:'Y'},
+  {l:'ર', e:'🚗', gu:'ર રથ', hi:'र से रथ', en:'R'}, {l:'લ', e:'🧄', gu:'લ લસણ', hi:'ल से लहसुन', en:'L'},
+  {l:'વ', e:'🌳', gu:'વ વડ', hi:'व से वट', en:'V'}, {l:'શ', e:'🐚', gu:'શ શંખ', hi:'श से शंख', en:'Sh'},
+  {l:'ષ', e:'⬢', gu:'ષ ષટ્કોણ', hi:'ष से षट्कोण', en:'Sh'}, {l:'સ', e:'🐰', gu:'સ સસલું', hi:'स से ससला', en:'S'},
+  {l:'હ', e:'🐘', gu:'હ હાથી', hi:'ह से हाथी', en:'H'}, {l:'ળ', e:'🍈', gu:'ળ નળિયેર', hi:'ळ', en:'L'},
+  {l:'ક્ષ', e:'⚔️', gu:'ક્ષ ક્ષત્રિય', hi:'क्ष से क्षत्रिय', en:'Ksh'}, {l:'જ્ઞ', e:'📚', gu:'જ્ઞ જ્ઞાન', hi:'ज्ञ से ज्ञान', en:'Gya'}
+];
+
+var ABCD = [
+  {l:'A', e:'🍎', w:'Apple', gu:'A for Apple, સફરજન'}, {l:'B', e:'⚽', w:'Ball', gu:'B for Ball, દડો'},
+  {l:'C', e:'🐱', w:'Cat', gu:'C for Cat, બિલાડી'}, {l:'D', e:'🐶', w:'Dog', gu:'D for Dog, કૂતરો'},
+  {l:'E', e:'🐘', w:'Elephant', gu:'E for Elephant, હાથી'}, {l:'F', e:'🐟', w:'Fish', gu:'F for Fish, માછલી'},
+  {l:'G', e:'🍇', w:'Grapes', gu:'G for Grapes, દ્રાક્ષ'}, {l:'H', e:'🏠', w:'House', gu:'H for House, ઘર'},
+  {l:'I', e:'🍦', w:'Ice cream', gu:'I for Ice cream, આઇસક્રીમ'}, {l:'J', e:'🧃', w:'Juice', gu:'J for Juice, જ્યુસ'},
+  {l:'K', e:'🪁', w:'Kite', gu:'K for Kite, પતંગ'}, {l:'L', e:'🦁', w:'Lion', gu:'L for Lion, સિંહ'},
+  {l:'M', e:'🥭', w:'Mango', gu:'M for Mango, કેરી'}, {l:'N', e:'🪺', w:'Nest', gu:'N for Nest, માળો'},
+  {l:'O', e:'🍊', w:'Orange', gu:'O for Orange, નારંગી'}, {l:'P', e:'🦜', w:'Parrot', gu:'P for Parrot, પોપટ'},
+  {l:'Q', e:'👑', w:'Queen', gu:'Q for Queen, રાણી'}, {l:'R', e:'🐇', w:'Rabbit', gu:'R for Rabbit, સસલું'},
+  {l:'S', e:'☀️', w:'Sun', gu:'S for Sun, સૂર્ય'}, {l:'T', e:'🐯', w:'Tiger', gu:'T for Tiger, વાઘ'},
+  {l:'U', e:'☂️', w:'Umbrella', gu:'U for Umbrella, છત્રી'}, {l:'V', e:'🚐', w:'Van', gu:'V for Van, વાન'},
+  {l:'W', e:'⌚', w:'Watch', gu:'W for Watch, ઘડિયાળ'}, {l:'X', e:'🎄', w:'X-mas', gu:'X for X-mas, ક્રિસમસ'},
+  {l:'Y', e:'🐃', w:'Yak', gu:'Y for Yak, યાક'}, {l:'Z', e:'🦓', w:'Zebra', gu:'Z for Zebra, ઝીબ્રા'}
+];
+
+var ANIMALS = [
+  {e:'🐶', gu:'કૂતરો', hi:'कुत्ता', en:'Dog'}, {e:'🐱', gu:'બિલાડી', hi:'बिल्ली', en:'Cat'},
+  {e:'🐄', gu:'ગાય', hi:'गाय', en:'Cow'}, {e:'🐃', gu:'ભેંસ', hi:'भैंस', en:'Buffalo'},
+  {e:'🐐', gu:'બકરી', hi:'बकरी', en:'Goat'}, {e:'🐑', gu:'ઘેટું', hi:'भेड़', en:'Sheep'},
+  {e:'🐴', gu:'ઘોડો', hi:'घोड़ा', en:'Horse'}, {e:'🐪', gu:'ઊંટ', hi:'ऊंट', en:'Camel'},
+  {e:'🐘', gu:'હાથી', hi:'हाथी', en:'Elephant'}, {e:'🦁', gu:'સિંહ', hi:'शेर', en:'Lion'},
+  {e:'🐯', gu:'વાઘ', hi:'बाघ', en:'Tiger'}, {e:'🐆', gu:'ચિત્તો', hi:'चीता', en:'Cheetah'},
+  {e:'🐻', gu:'રીંછ', hi:'भालू', en:'Bear'}, {e:'🐼', gu:'પાંડા', hi:'पांडा', en:'Panda'},
+  {e:'🐒', gu:'વાંદરો', hi:'बंदर', en:'Monkey'}, {e:'🐰', gu:'સસલું', hi:'खरगोश', en:'Rabbit'},
+  {e:'🦌', gu:'હરણ', hi:'हिरण', en:'Deer'}, {e:'🦊', gu:'શિયાળ', hi:'लोमड़ी', en:'Fox'},
+  {e:'🦓', gu:'ઝીબ્રા', hi:'ज़ेबरा', en:'Zebra'}, {e:'🦒', gu:'જિરાફ', hi:'जिराफ़', en:'Giraffe'},
+  {e:'🦏', gu:'ગેંડો', hi:'गैंडा', en:'Rhino'}, {e:'🦛', gu:'હિપ્પો', hi:'दरियाई घोड़ा', en:'Hippo'},
+  {e:'🦘', gu:'કાંગારુ', hi:'कंगारू', en:'Kangaroo'}, {e:'🐨', gu:'કોઆલા', hi:'कोआला', en:'Koala'},
+  {e:'🐷', gu:'ભૂંડ', hi:'सूअर', en:'Pig'}, {e:'🐭', gu:'ઉંદર', hi:'चूहा', en:'Mouse'},
+  {e:'🐿️', gu:'ખિસકોલી', hi:'गिलहरी', en:'Squirrel'}, {e:'🐸', gu:'દેડકો', hi:'मेंढक', en:'Frog'},
+  {e:'🐢', gu:'કાચબો', hi:'कछुआ', en:'Turtle'}, {e:'🐊', gu:'મગર', hi:'मगरमच्छ', en:'Crocodile'},
+  {e:'🐍', gu:'સાપ', hi:'सांप', en:'Snake'}, {e:'🐬', gu:'ડોલ્ફિન', hi:'डॉल्फ़िन', en:'Dolphin'},
+  {e:'🐋', gu:'વ્હેલ', hi:'व्हेल', en:'Whale'}, {e:'🦈', gu:'શાર્ક', hi:'शार्क', en:'Shark'},
+  {e:'🐙', gu:'ઓક્ટોપસ', hi:'ऑक्टोपस', en:'Octopus'}
+];
+
+var VEGGIES = [
+  {e:'🥔', gu:'બટાકા', hi:'आलू', en:'Potato'}, {e:'🧅', gu:'ડુંગળી', hi:'प्याज', en:'Onion'},
+  {e:'🥕', gu:'ગાજર', hi:'गाजर', en:'Carrot'}, {e:'🍆', gu:'રીંગણ', hi:'बैंगन', en:'Brinjal'},
+  {e:'🥒', gu:'કાકડી', hi:'खीरा', en:'Cucumber'}, {e:'🌽', gu:'મકાઈ', hi:'मक्का', en:'Corn'},
+  {e:'🥦', gu:'બ્રોકોલી', hi:'ब्रोकली', en:'Broccoli'}, {e:'🥬', gu:'કોબી', hi:'पत्ता गोभी', en:'Cabbage'},
+  {e:'🌶️', gu:'મરચું', hi:'मिर्च', en:'Chilli'}, {e:'🧄', gu:'લસણ', hi:'लहसुन', en:'Garlic'},
+  {e:'🫑', gu:'કેપ્સિકમ', hi:'शिमला मिर्च', en:'Capsicum'}, {e:'🍅', gu:'ટામેટું', hi:'टमाटर', en:'Tomato'},
+  {e:'🎃', gu:'કોળું', hi:'कद्दू', en:'Pumpkin'}, {e:'🍄', gu:'મશરૂમ', hi:'मशरूम', en:'Mushroom'},
+  {e:'🫛', gu:'વટાણા', hi:'मटर', en:'Peas'}, {e:'🍠', gu:'શક્કરિયું', hi:'शकरकंद', en:'Sweet Potato'},
+  {e:'🥑', gu:'એવોકાડો', hi:'एवोकाडो', en:'Avocado'}, {e:'🫒', gu:'ઓલિવ', hi:'जैतून', en:'Olive'},
+  {e:'🥗', gu:'સલાડ', hi:'सलाद', en:'Salad'}, {e:'🫘', gu:'રાજમા', hi:'राजमा', en:'Beans'}
+];
+
+var BIRDS = [
+  {e:'🦚', gu:'મોર', hi:'मोर', en:'Peacock'}, {e:'🦜', gu:'પોપટ', hi:'तोता', en:'Parrot'},
+  {e:'🕊️', gu:'કબૂતર', hi:'कबूतर', en:'Pigeon'}, {e:'🐦', gu:'ચકલી', hi:'चिड़िया', en:'Sparrow'},
+  {e:'🐦‍⬛', gu:'કાગડો', hi:'कौआ', en:'Crow'}, {e:'🦆', gu:'બતક', hi:'बत्तख', en:'Duck'},
+  {e:'🦉', gu:'ઘુવડ', hi:'उल्लू', en:'Owl'}, {e:'🦅', gu:'ગરુડ', hi:'गरुड़', en:'Eagle'},
+  {e:'🦢', gu:'હંસ', hi:'हंस', en:'Swan'}, {e:'🐓', gu:'કૂકડો', hi:'मुर्गा', en:'Rooster'},
+  {e:'🦩', gu:'ફ્લેમિંગો', hi:'राजहंस', en:'Flamingo'}, {e:'🐧', gu:'પેંગ્વિન', hi:'पेंगुइन', en:'Penguin'},
+  {e:'🐔', gu:'મરઘી', hi:'मुर्गी', en:'Hen'}, {e:'🐥', gu:'બચ્ચું', hi:'चूजा', en:'Chick'},
+  {e:'🦃', gu:'ટર્કી', hi:'टर्की', en:'Turkey'}, {e:'🪿', gu:'હંસડી', hi:'हंसी', en:'Goose'},
+  {e:'🦇', gu:'ચામાચીડિયું', hi:'चमगादड़', en:'Bat'}, {e:'🪶', gu:'પીંછું', hi:'पंख', en:'Feather'},
+  {e:'🪺', gu:'માળો', hi:'घोंसला', en:'Nest'}, {e:'🥚', gu:'ઈંડું', hi:'अंडा', en:'Egg'}
+];
+
+var VEHICLES = [
+  {e:'🚗', gu:'કાર', hi:'कार', en:'Car'}, {e:'🚌', gu:'બસ', hi:'बस', en:'Bus'},
+  {e:'🚆', gu:'ટ્રેન', hi:'ट्रेन', en:'Train'}, {e:'✈️', gu:'વિમાન', hi:'हवाई जहाज', en:'Airplane'},
+  {e:'🚁', gu:'હેલિકોપ્ટર', hi:'हेलीकॉप्टर', en:'Helicopter'}, {e:'🚲', gu:'સાયકલ', hi:'साइकिल', en:'Bicycle'},
+  {e:'🏍️', gu:'બાઇક', hi:'बाइक', en:'Bike'}, {e:'🛺', gu:'રિક્ષા', hi:'रिक्शा', en:'Rickshaw'},
+  {e:'🚚', gu:'ટ્રક', hi:'ट्रक', en:'Truck'}, {e:'🚜', gu:'ટ્રેક્ટર', hi:'ट्रैक्टर', en:'Tractor'},
+  {e:'🚑', gu:'એમ્બ્યુલન્સ', hi:'एम्बुलेंस', en:'Ambulance'}, {e:'🚒', gu:'ફાયર બ્રિગેડ', hi:'दमकल', en:'Fire Truck'},
+  {e:'🚓', gu:'પોલીસ કાર', hi:'पुलिस कार', en:'Police Car'}, {e:'🚕', gu:'ટેક્સી', hi:'टैक्सी', en:'Taxi'},
+  {e:'🚐', gu:'વાન', hi:'वैन', en:'Van'}, {e:'🛵', gu:'સ્કૂટર', hi:'स्कूटर', en:'Scooter'},
+  {e:'🚢', gu:'જહાજ', hi:'जहाज', en:'Ship'}, {e:'⛵', gu:'હોડી', hi:'नाव', en:'Boat'},
+  {e:'🚀', gu:'રોકેટ', hi:'रॉकेट', en:'Rocket'}, {e:'🚂', gu:'એન્જિન', hi:'इंजन', en:'Engine'},
+  {e:'SUB', gu:'સબમરીન', hi:'पनडुब्बी', en:'Submarine'}, {e:'🚜', gu:'જેસીબી', hi:'जेसीबी', en:'JCB'}
+];
+
+var INSECTS = [
+  {e:'🐝', gu:'મધમાખી', hi:'मधुमक्खी', en:'Honeybee'}, {e:'🦋', gu:'પતંગિયું', hi:'तितली', en:'Butterfly'},
+  {e:'🐜', gu:'કીડી', hi:'चींटी', en:'Ant'}, {e:'🐞', gu:'લેડીબગ', hi:'लेडीबग', en:'Ladybug'},
+  {e:'🕷️', gu:'કરોળિયો', hi:'मकड़ी', en:'Spider'}, {e:'🦟', gu:'મચ્છર', hi:'मच्छर', en:'Mosquito'},
+  {e:'🪲', gu:'ભમરો', hi:'भौंरा', en:'Beetle'}, {e:'🐛', gu:'ઈયળ', hi:'इल्ली', en:'Caterpillar'},
+  {e:'🦗', gu:'તીડ', hi:'टिड्डा', en:'Grasshopper'}, {e:'🦂', gu:'વીંછી', hi:'बिच्छू', en:'Scorpion'},
+  {e:'🪰', gu:'માખી', hi:'मक्खी', en:'Fly'}, {e:'🪳', gu:'વંદો', hi:'कॉकरोच', en:'Cockroach'},
+  {e:'🐌', gu:'ગોકળગાય', hi:'घोंघा', en:'Snail'}, {e:'🪱', gu:'અળસિયું', hi:'केंचुआ', en:'Earthworm'},
+  {e:'🕸️', gu:'જાળું', hi:'जाला', en:'Web'}, {e:'🐚', gu:'શંખ', hi:'शंख', en:'Shell'}
+];
+
+var FRUITS = [
+  {e:'🥭', gu:'કેરી', hi:'आम', en:'Mango'}, {e:'🍎', gu:'સફરજન', hi:'सेब', en:'Apple'},
+  {e:'🍌', gu:'કેળું', hi:'केला', en:'Banana'}, {e:'🍇', gu:'દ્રાક્ષ', hi:'अंगूर', en:'Grapes'},
+  {e:'🍉', gu:'તરબૂચ', hi:'तरबूज', en:'Watermelon'}, {e:'🍊', gu:'નારંગી', hi:'संतरा', en:'Orange'},
+  {e:'🍍', gu:'અનાનસ', hi:'अनानास', en:'Pineapple'}, {e:'🍓', gu:'સ્ટ્રોબેરી', hi:'स्ट्रॉबेरी', en:'Strawberry'},
+  {e:'🥥', gu:'નાળિયેર', hi:'नारियल', en:'Coconut'}, {e:'🍋', gu:'લીંબુ', hi:'नींबू', en:'Lemon'},
+  {e:'🍏', gu:'લીલું સફરજન', hi:'हरा सेब', en:'Green Apple'}, {e:'🍐', gu:'નાસપતી', hi:'नाशपाती', en:'Pear'},
+  {e:'🍑', gu:'આડુ', hi:'आड़ू', en:'Peach'}, {e:'🍒', gu:'ચેરી', hi:'चेरी', en:'Cherry'},
+  {e:'🥝', gu:'કીવી', hi:'कीवी', en:'Kiwi'}, {e:'🍈', gu:'ટેટી', hi:'खरबूजा', en:'Melon'},
+  {e:'🫐', gu:'બ્લુબેરી', hi:'ब्लूबेरी', en:'Blueberry'}, {e:'🍋‍🟩', gu:'મીઠું લીંબુ', hi:'मोसंबी', en:'Lime'},
+  {e:'🍇', gu:'જાંબુ', hi:'जामुन', en:'Blackberry'}, {e:'🥭', gu:'પપૈયું', hi:'पपीता', en:'Papaya'}
+];
+
+var COLORS = [
+  {c:'#EF4444', gu:'લાલ', hi:'लाल', en:'Red'}, {c:'#3B82F6', gu:'વાદળી', hi:'नीला', en:'Blue'},
+  {c:'#22C55E', gu:'લીલો', hi:'हरा', en:'Green'}, {c:'#FACC15', gu:'પીળો', hi:'पीला', en:'Yellow'},
+  {c:'#F97316', gu:'નારંગી', hi:'नारंगी', en:'Orange'}, {c:'#EC4899', gu:'ગુલાબી', hi:'गुलाबी', en:'Pink'},
+  {c:'#A855F7', gu:'જાંબલી', hi:'बैंगनी', en:'Purple'}, {c:'#000000', gu:'કાળો', hi:'काला', en:'Black'},
+  {c:'#FFFFFF', gu:'સફેદ', hi:'सफ़ेद', en:'White'}, {c:'#92400E', gu:'કથ્થઈ', hi:'भूरा', en:'Brown'},
+  {c:'#64748B', gu:'રાખોડી', hi:'स्लेटी', en:'Grey'}, {c:'#06B6D4', gu:'આસમાની', hi:'आसमानी', en:'Cyan'},
+  {c:'#84CC16', gu:'પોપટી', hi:'तोता हरा', en:'Lime'}, {c:'#F59E0B', gu:'સોનેરી', hi:'सुनहरा', en:'Gold'}
+];
+
+var SHAPES = [
+  {s:'circle', gu:'ગોળ', hi:'गोला', en:'Circle'}, {s:'square', gu:'ચોરસ', hi:'वर्ग', en:'Square'},
+  {s:'triangle', gu:'ત્રિકોણ', hi:'त्रिभुज', en:'Triangle'}, {s:'star', gu:'તારો', hi:'तारा', en:'Star'},
+  {s:'rect', gu:'લંબચોરસ', hi:'आयत', en:'Rectangle'}, {s:'diamond', gu:'હીરો', hi:'हीरा', en:'Diamond'},
+  {s:'heart', gu:'દિલ', hi:'दिल', en:'Heart'}, {s:'oval', gu:'અંડાકાર', hi:'अंडाकार', en:'Oval'}
+];
+
+var BODY = [
+  {e:'👀', gu:'આંખો', hi:'आंखें', en:'Eyes'}, {e:'👃', gu:'નાક', hi:'नाक', en:'Nose'},
+  {e:'👂', gu:'કાન', hi:'कान', en:'Ear'}, {e:'👄', gu:'મોઢું', hi:'मुंह', en:'Mouth'},
+  {e:'👅', gu:'જીભ', hi:'जीभ', en:'Tongue'}, {e:'🦷', gu:'દાંત', hi:'दांत', en:'Tooth'},
+  {e:'✋', gu:'હાથ', hi:'हाथ', en:'Hand'}, {e:'🦶', gu:'પગ', hi:'पैर', en:'Foot'},
+  {e:'🦵', gu:'ટાંટિયો', hi:'टांग', en:'Leg'}, {e:'💪', gu:'બાવડું', hi:'बाजू', en:'Arm'},
+  {e:'🧠', gu:'મગજ', hi:'दिमाग', en:'Brain'}, {e:'🫀', gu:'હૃદય', hi:'दिल', en:'Heart'},
+  {e:'🦴', gu:'હાડકું', hi:'हड्डी', en:'Bone'}, {e:'👍', gu:'અંગૂઠો', hi:'अंगूठा', en:'Thumb'},
+  {e:'🤏', gu:'આંગળી', hi:'उंगली', en:'Finger'}, {e:'👁️', gu:'આંખ', hi:'आंख', en:'Eye'}
+];
+
+var FOOD = [
+  {e:'🥛', gu:'દૂધ', hi:'दूध', en:'Milk'}, {e:'💧', gu:'પાણી', hi:'पानी', en:'Water'},
+  {e:'🍞', gu:'બ્રેડ', hi:'ब्रेड', en:'Bread'}, {e:'🍚', gu:'ભાત', hi:'चावल', en:'Rice'},
+  {e:'🍕', gu:'પીઝા', hi:'पिज़्ज़ा', en:'Pizza'}, {e:'🍔', gu:'બર્ગર', hi:'बर्गर', en:'Burger'},
+  {e:'🍟', gu:'ફ્રેન્ચ ફ્રાઈસ', hi:'फ्राइज़', en:'Fries'}, {e:'🥪', gu:'સેન્ડવિચ', hi:'सैंडविच', en:'Sandwich'},
+  {e:'🍿', gu:'પોપકોર્ન', hi:'पॉपकॉर्न', en:'Popcorn'}, {e:'🍦', gu:'આઇસક્રીમ', hi:'आइसक्रीम', en:'Ice Cream'},
+  {e:'🎂', gu:'કેક', hi:'केक', en:'Cake'}, {e:'🍪', gu:'બિસ્કિટ', hi:'बिस्कुट', en:'Cookie'},
+  {e:'🍫', gu:'ચોકલેટ', hi:'चॉकलेट', en:'Chocolate'}, {e:'🍬', gu:'ચોકલેટ ગોળી', hi:'टॉफी', en:'Candy'},
+  {e:'🍩', gu:'ડોનટ', hi:'डोनट', en:'Donut'}, {e:'🍯', gu:'મધ', hi:'शहद', en:'Honey'},
+  {e:'🧈', gu:'માખણ', hi:'मक्खन', en:'Butter'}, {e:'🧀', gu:'ચીઝ', hi:'चीज़', en:'Cheese'},
+  {e:'🧃', gu:'જ્યુસ', hi:'जूस', en:'Juice'}, {e:'☕', gu:'ચા', hi:'चाय', en:'Tea'}
+];
+
+var BARA_MATRA = ['', 'ા', 'િ', 'ી', 'ુ', 'ૂ', 'ે', 'ૈ', 'ો', 'ૌ', 'ં', 'ઃ'];
+var BARA_LETTERS = ['ક','ખ','ગ','ઘ','ચ','છ','જ','ઝ','ટ','ઠ','ડ','ઢ','ત','થ','દ','ધ','ન','પ','ફ','બ','ભ','મ','ય','ર','લ','વ','શ','સ','હ'];
+
+var state = {
+  lang: 'gu',
+  pts: parseInt(localStorage.getItem('mp_pts') || '0'),
+  level: parseInt(localStorage.getItem('mp_lvl') || '1'),
+  musicOn: true,
+  speakerOn: true,
+  vol: 0.8,
+  ekdaStart: 1,
+  curLearn: 'animals',
+  curPool: []
+};
+var currentSpeak = '';
+var audioCtx = null;
+var bgTimer = null;
+var screenHistory = ['screen-home'];
+
+function setLang(l) {
+  state.lang = l;
+  ['gu','hi','en'].forEach(function(x){ document.getElementById('lb-'+x).classList.toggle('active', x === l); });
+  speak(l === 'gu' ? 'ગુજરાતી પસંદ કર્યું' : l === 'hi' ? 'हिन्दी चुना गया' : 'English selected');
+}
+
+function toggleSpeaker() {
+  state.speakerOn = !state.speakerOn;
+  document.getElementById('spkBtn').textContent = state.speakerOn ? '🔊 ON' : '🔇 OFF';
+}
+
+function setVol(v) {
+  state.vol = parseFloat(v);
+}
+
+function toggleMusic() {
+  state.musicOn = !state.musicOn;
+  document.getElementById('musBtn').textContent = state.musicOn ? '🎵 ON' : '🎵 OFF';
+  if (state.musicOn) startMusic(); else stopMusic();
+}
+
+function startMusic() {
+  stopMusic();
+  if (!state.musicOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    var notes = [261.6, 293.7, 329.6, 392.0, 440.0, 392.0, 329.6, 293.7];
+    var i = 0;
+    bgTimer = setInterval(function() {
+      if (!state.musicOn || state.vol <= 0) return;
+      var osc = audioCtx.createOscillator();
+      var g = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = notes[i % notes.length];
+      g.gain.value = 0.04 * state.vol;
+      osc.connect(g); g.connect(audioCtx.destination);
+      osc.start(); osc.stop(audioCtx.currentTime + 0.35);
+      i++;
+    }, 550);
+  } catch(e){}
+}
+
+function stopMusic() { if (bgTimer) { clearInterval(bgTimer); bgTimer = null; } }
+
+function speak(text) {
+  if (!state.speakerOn || !text) return;
+  currentSpeak = text;
+  var langCode = state.lang === 'gu' ? 'gu-IN' : state.lang === 'hi' ? 'hi-IN' : 'en-IN';
+  try {
+    if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.TextToSpeech) {
+      window.Capacitor.Plugins.TextToSpeech.speak({
+        text: String(text),
+        lang: langCode,
+        rate: 0.9,
+        pitch: 1.0,
+        volume: state.vol
+      }).catch(function(){ fallbackSpeak(text, langCode); });
+      return;
+    }
+  } catch(e){}
+  fallbackSpeak(text, langCode);
+}
+
+function fallbackSpeak(text, langCode) {
+  try {
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(String(text));
+    u.lang = langCode;
+    u.rate = 0.9;
+    u.volume = state.vol;
+    window.speechSynthesis.speak(u);
+  } catch(e){}
+}
+
+function showToast(msg) {
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.display = 'block';
+  setTimeout(function(){ t.style.display = 'none'; }, 1400);
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(function(s){ s.classList.remove('active'); });
+  document.getElementById(id).classList.add('active');
+  document.getElementById('ptsVal').textContent = state.pts;
+  document.getElementById('homeLvl').textContent = state.level;
+
+  if (id === 'screen-home') {
+    screenHistory = ['screen-home'];
+  } else if (screenHistory[screenHistory.length - 1] !== id) {
+    screenHistory.push(id);
+  }
+}
+
+function handleBackButton() {
+  if (screenHistory.length > 1) {
+    screenHistory.pop();
+    var prev = screenHistory[screenHistory.length - 1] || 'screen-home';
+    document.querySelectorAll('.screen').forEach(function(s){ s.classList.remove('active'); });
+    document.getElementById(prev).classList.add('active');
+    document.getElementById('ptsVal').textContent = state.pts;
+    document.getElementById('homeLvl').textContent = state.level;
+  } else {
+    if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App) {
+      window.Capacitor.Plugins.App.exitApp();
+    }
+  }
+}
+
+window.addEventListener('load', function() {
+  if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App) {
+    window.Capacitor.Plugins.App.addListener('backButton', function() {
+      handleBackButton();
+    });
+  }
+});
+
+function getLabel(obj) {
+  return obj[state.lang] || obj.gu || obj.en || obj.w || '';
+}
+
+function speakItem(obj) {
+  var name = getLabel(obj);
+  if (state.lang === 'gu') speak('આ ' + name + ' છે');
+  else if (state.lang === 'hi') speak('यह ' + name + ' है');
+  else speak('This is ' + name);
+}
+
+function openLearn(cat) {
+  state.curLearn = cat;
+  var body = document.getElementById('learnBody');
+  var title = document.getElementById('learnTitle');
+  body.innerHTML = '';
+
+  if (cat === 'kakko') {
+    title.textContent = '🔤 કક્કો (34)';
+    body.className = 'item-grid-3';
+    KAKKO.forEach(function(item) {
+      var d = document.createElement('div');
+      d.className = 'item-tile';
+      d.innerHTML = '<div class="tile-big">' + item.l + '</div><div class="tile-emoji">' + item.e + '</div><div class="tile-lbl">' + item.gu + '</div>';
+      d.onclick = function() { speak(item[state.lang] || item.gu); };
+      body.appendChild(d);
+    });
+  } else if (cat === 'barakhadi') {
+    title.textContent = '📝 બારાક્ષરી';
+    body.className = 'item-grid-3';
+    BARA_LETTERS.forEach(function(ch) {
+      BARA_MATRA.slice(0, 6).forEach(function(m) {
+        var txt = ch + m;
+        var d = document.createElement('div');
+        d.className = 'item-tile';
+        d.innerHTML = '<div class="tile-big">' + txt + '</div>';
+        d.onclick = function() { speak(txt); };
+        body.appendChild(d);
+      });
+    });
+  } else if (cat === 'abcd') {
+    title.textContent = '🅰️ A to Z (26)';
+    body.className = 'item-grid-3';
+    ABCD.forEach(function(item) {
+      var d = document.createElement('div');
+      d.className = 'item-tile';
+      d.innerHTML = '<div class="tile-big">' + item.l + '</div><div class="tile-emoji">' + item.e + '</div><div class="tile-lbl">' + item.w + '</div>';
+      d.onclick = function() { speak(item.l + ' for ' + item.w); };
+      body.appendChild(d);
+    });
+  } else if (cat === 'colors') {
+    title.textContent = '🌈 રંગો (14)';
+    body.className = 'item-grid-3';
+    COLORS.forEach(function(item) {
+      var d = document.createElement('div');
+      d.className = 'item-tile';
+      d.innerHTML = '<div class="color-dot" style="background:' + item.c + '"></div><div class="tile-lbl">' + getLabel(item) + '</div>';
+      d.onclick = function() { speakItem(item); };
+      body.appendChild(d);
+    });
+  } else if (cat === 'shapes') {
+    title.textContent = '🔺 આકારો (8)';
+    body.className = 'item-grid-2';
+    SHAPES.forEach(function(item) {
+      var svg = item.s === 'circle' ? '<circle cx="24" cy="24" r="20"/>' :
+                item.s === 'square' ? '<rect x="6" y="6" width="36" height="36" rx="4"/>' :
+                item.s === 'triangle' ? '<polygon points="24,4 44,42 4,42"/>' :
+                item.s === 'rect' ? '<rect x="4" y="12" width="40" height="24" rx="3"/>' :
+                item.s === 'diamond' ? '<polygon points="24,2 44,24 24,46 4,24"/>' :
+                item.s === 'heart' ? '<path d="M24 42 C24 42 4 28 4 14 C4 8 9 4 15 4 C19 4 22 6 24 10 C26 6 29 4 33 4 C39 4 44 8 44 14 C44 28 24 42 24 42 Z"/>' :
+                item.s === 'oval' ? '<ellipse cx="24" cy="24" rx="20" ry="12"/>' :
+                '<polygon points="24,2 30,17 46,18 34,29 38,45 24,36 10,45 14,29 2,18 18,17"/>';
+      var d = document.createElement('div');
+      d.className = 'item-tile';
+      d.innerHTML = '<svg viewBox="0 0 48 48" class="shape-svg">' + svg + '</svg><div class="tile-lbl">' + getLabel(item) + '</div>';
+      d.onclick = function() { speakItem(item); };
+      body.appendChild(d);
+    });
+  } else {
+    var map = { animals: ANIMALS, veggies: VEGGIES, birds: BIRDS, vehicles: VEHICLES, insects: INSECTS, fruits: FRUITS, body: BODY, food: FOOD };
+    var list = map[cat] || ANIMALS;
+    title.textContent = cat.toUpperCase() + ' (' + list.length + ')';
+    body.className = 'item-grid-3';
+    list.forEach(function(item) {
+      var d = document.createElement('div');
+      d.className = 'item-tile';
+      d.innerHTML = '<div class="tile-emoji">' + (item.e === 'SUB' ? '🚤' : item.e) + '</div><div class="tile-lbl">' + getLabel(item) + '</div>';
+      d.onclick = function() { speakItem(item); };
+      body.appendChild(d);
+    });
+  }
+  showScreen('screen-learn');
+}
+
+function openEkda(delta) {
+  if (delta === 0) state.ekdaStart = 1;
+  var start = state.ekdaStart;
+  var end = start + 9;
+  document.getElementById('ekdaRangeTitle').textContent = start + ' થી ' + end;
+  var grid = document.getElementById('ekdaGrid');
+  grid.innerHTML = '';
+  for (var n = start; n <= end; n++) {
+    (function(num) {
+      var d = document.createElement('div');
+      d.className = 'num-tile';
+      d.textContent = num;
+      d.onclick = function() { speak(String(num)); };
+      grid.appendChild(d);
+    })(n);
+  }
+  showScreen('screen-ekda');
+}
+
+function changeEkda(step) {
+  state.ekdaStart = Math.max(1, state.ekdaStart + step);
+  openEkda(1);
+}
+
+function getAllItems() {
+  return [].concat(ANIMALS, VEGGIES, BIRDS, VEHICLES, INSECTS, FRUITS, BODY, FOOD);
+}
+
+function startCategoryQuiz() {
+  var map = { animals: ANIMALS, veggies: VEGGIES, birds: BIRDS, vehicles: VEHICLES, insects: INSECTS, fruits: FRUITS, body: BODY, food: FOOD };
+  state.curPool = map[state.curLearn] || getAllItems();
+  startQuiz(false);
+}
+
+function startQuiz(useAll) {
+  if (useAll) state.curPool = getAllItems();
+  var isExam = (state.level % 15 === 0);
+  document.getElementById('levelBadge').textContent = 'Level ' + state.level;
+  var dp = document.getElementById('diffPill');
+  dp.textContent = isExam ? '👑 EXAM LEVEL ' + state.level : '🎯 LEVEL ' + state.level;
+  dp.className = isExam ? 'diff-pill diff-exam' : 'diff-pill diff-normal';
+
+  var pool = state.curPool.length >= 4 ? state.curPool : getAllItems();
+  var target = pool[Math.floor(Math.random() * pool.length)];
+  var opts = [target];
+  while (opts.length < 4) {
+    var r = pool[Math.floor(Math.random() * pool.length)];
+    if (opts.indexOf(r) === -1) opts.push(r);
+  }
+  opts.sort(function() { return Math.random() - 0.5; });
+
+  var qTxt = getLabel(target);
+  document.getElementById('teacherMsg').textContent = 'આમાંથી "' + qTxt + '" શોધો!';
+  speak(qTxt);
+
+  var body = document.getElementById('gameBody');
+  body.innerHTML = '<div class="q-prompt">સાચો જવાબ પસંદ કરો:</div><div class="q-big" onclick="speak(\'' + qTxt + '\')">🔊 ' + qTxt + '</div><div class="opts-2" id="qOpts"></div>';
+  var qOpts = document.getElementById('qOpts');
+
+  opts.forEach(function(o, idx) {
+    var b = document.createElement('button');
+    b.className = 'opt-card opt-c' + (idx % 4);
+    b.innerHTML = '<span style="font-size:44px;">' + (o.e === 'SUB' ? '🚤' : o.e) + '</span><span>' + getLabel(o) + '</span>';
+    b.onclick = function() {
+      speakItem(o);
+      if (o === target) {
+        b.classList.add('correct');
+        state.pts += isExam ? 50 : 10;
+        state.level += 1;
+        localStorage.setItem('mp_pts', state.pts);
+        localStorage.setItem('mp_lvl', state.level);
+        showToast(isExam ? '👑 EXAM PASS +50!' : '✅ સાચું! +10');
+        setTimeout(function() { startQuiz(useAll); }, 900);
+      } else {
+        b.classList.add('wrong');
+        showToast('❌ ફરી પ્રયત્ન કરો!');
+      }
+    };
+    qOpts.appendChild(b);
+  });
+  showScreen('screen-game');
+}
+
+function openMatchGame() {
+  document.getElementById('levelBadge').textContent = 'જોડકાં જોડો';
+  document.getElementById('diffPill').textContent = '🔗 MATCHING';
+  document.getElementById('teacherMsg').textContent = 'ચિત્ર અને નામની જોડી બનાવો!';
+  var pool = getAllItems().sort(function() { return Math.random() - 0.5; }).slice(0, 4);
+  var right = pool.slice().sort(function() { return Math.random() - 0.5; });
+  var selLeft = null, matched = 0;
+
+  var body = document.getElementById('gameBody');
+  body.innerHTML = '<div class="match-cols"><div id="mLeft" style="display:flex;flex-direction:column;gap:9px;"></div><div id="mRight" style="display:flex;flex-direction:column;gap:9px;"></div></div>';
+  var mL = document.getElementById('mLeft'), mR = document.getElementById('mRight');
+
+  pool.forEach(function(item) {
+    var b = document.createElement('button');
+    b.className = 'match-btn';
+    b.style.fontSize = '36px';
+    b.textContent = (item.e === 'SUB' ? '🚤' : item.e);
+    b.onclick = function() {
+      speakItem(item);
+      document.querySelectorAll('#mLeft .match-btn').forEach(function(x){ x.classList.remove('sel'); });
+      b.classList.add('sel');
+      selLeft = { item: item, el: b };
+    };
+    mL.appendChild(b);
+  });
+
+  right.forEach(function(item) {
+    var b = document.createElement('button');
+    b.className = 'match-btn';
+    b.textContent = getLabel(item);
+    b.onclick = function() {
+      speak(getLabel(item));
+      if (!selLeft) return;
+      if (selLeft.item === item) {
+        selLeft.el.classList.add('done');
+        b.classList.add('done');
+        selLeft = null;
+        matched++;
+        state.pts += 10;
+        localStorage.setItem('mp_pts', state.pts);
+        if (matched === pool.length) {
+          showToast('🎉 બધી જોડી મળી ગઈ! +40');
+          setTimeout(openMatchGame, 1200);
+        }
+      } else {
+        showToast('❌ ખોટી જોડી!');
+      }
+    };
+    mR.appendChild(b);
+  });
+  showScreen('screen-game');
+}
+
+function openMemory() {
+  document.getElementById('levelBadge').textContent = 'Memory Game';
+  document.getElementById('diffPill').textContent = '🧠 MEMORY';
+  document.getElementById('teacherMsg').textContent = 'એક સરખા ચિત્રો શોધો!';
+  var pick = getAllItems().sort(function() { return Math.random() - 0.5; }).slice(0, 6);
+  var deck = [].concat(pick, pick).sort(function() { return Math.random() - 0.5; });
+  var first = null, lock = false, found = 0;
+
+  var body = document.getElementById('gameBody');
+  body.innerHTML = '<div class="mem-grid" id="memGrid"></div>';
+  var g = document.getElementById('memGrid');
+
+  deck.forEach(function(item) {
+    var c = document.createElement('div');
+    c.className = 'mem-card';
+    c.textContent = '?';
+    c.onclick = function() {
+      if (lock || c.classList.contains('open') || c.classList.contains('matched')) return;
+      c.textContent = (item.e === 'SUB' ? '🚤' : item.e);
+      c.classList.add('open');
+      speakItem(item);
+      if (!first) { first = { el: c, item: item }; return; }
+      lock = true;
+      if (first.item === item) {
+        first.el.classList.add('matched');
+        c.classList.add('matched');
+        first = null; lock = false; found++;
+        state.pts += 15;
+        localStorage.setItem('mp_pts', state.pts);
+        if (found === pick.length) {
+          showToast('🎉 જીતી ગયા!');
+          setTimeout(openMemory, 1200);
+        }
+      } else {
+        setTimeout(function() {
+          first.el.textContent = '?'; c.textContent = '?';
+          first.el.classList.remove('open'); c.classList.remove('open');
+          first = null; lock = false;
+        }, 700);
+      }
+    };
+    g.appendChild(c);
+  });
+  showScreen('screen-game');
+}
+
+startMusic();
+</script>
+</body>
+</html>
