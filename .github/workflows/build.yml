@@ -65,8 +65,8 @@ jobs:
           </script>
           EOF
           npx cap copy android
-
-          - name: Build Signed Release APK
+        
+      - name: Build Signed Release APK
         run: |
           cd android
           chmod +x gradlew
